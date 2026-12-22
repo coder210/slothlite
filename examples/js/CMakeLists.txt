@@ -1,10 +1,10 @@
 # JS 版：宿主一百来行，游戏逻辑在 src/main.js。
 if(NOT TARGET sloth_module_js)
-    message(WARNING "example_js 已跳过：本次配置没有启用 SlothLite 的 js 模块")
+    message(WARNING "example_js 已跳过：本次配置没有启用 slothlite 的 js 模块")
     return()
 endif()
 
-# 注入的 SlothLite 引擎源码收在 Sloth\... 下（source_group 只在当前目录生效）
+# 注入的 slothlite 引擎源码收在 Sloth\... 下（source_group 只在当前目录生效）
 sloth_ide_source_groups()
 
 # 本示例真正的游戏代码在真实 src/ 目录里；脚本不参与编译，但要在 VS 中可见。

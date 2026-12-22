@@ -539,7 +539,7 @@ void sloth_core_log_title(int type)
 		sloth_core_log_info("-------------------------------------------------------");
 	}
 	else {
-		sloth_core_log_info("SlothLite");
+		sloth_core_log_info("slothlite");
 	}
 }
 
@@ -1620,7 +1620,7 @@ uint64_t sloth_core_timer_get_elapsed(sloth_timer_p jtimer)
  * 目标：输入消费方不必接触 SDL_Event。宿主把 SDL 事件翻译成标量喂进来，
  * 四端（C++ / Lua / JS / C#）用同一组纯标量 getter 查询当前状态。
  *
- * 语义：进程级单例输入流，与 SlothLite 的单窗口模型一致。这里不提供句柄，
+ * 语义：进程级单例输入流，与 slothlite 的单窗口模型一致。这里不提供句柄，
  * 也不假装支持多实例；若将来支持多窗口，再把状态挂到窗口对象上。
  *
  * 状态分两类：持续状态（is_key_down / mouse_x 等）与帧级边沿
@@ -1696,7 +1696,7 @@ const char* sloth_core_input_get_text(void)
 
 /* 软键盘 / IME：Android 上没有实体键盘，不显式 StartTextInput 就不会弹输入法
  * （SDL 也就不会创建 InputConnection，连合成按键事件都没有）。
- * 优先用键盘焦点窗口，没有时退回进程内第一个窗口（SlothLite 是单窗口模型）。 */
+ * 优先用键盘焦点窗口，没有时退回进程内第一个窗口（slothlite 是单窗口模型）。 */
 static SDL_Window* input_text_window(void)
 {
 	SDL_Window* win = SDL_GetKeyboardFocus();
@@ -1777,7 +1777,7 @@ float sloth_core_input_get_wheel(void)   { return s_wheel; }
  *
  * 之所以不在 getter 里直接 SDL_GetGamepads：脚本侧一帧会读多个轴和按键，
  * 每次枚举/打开设备既浪费又会让同帧状态不一致。这里最多缓存 8 只手柄，
- * 与 SlothLite 的单窗口/单玩家模型一致；多手柄场景可按 index 扩展。
+ * 与 slothlite 的单窗口/单玩家模型一致；多手柄场景可按 index 扩展。
  * ============================================================ */
 #define SLOTH_GAMEPAD_MAX 8
 

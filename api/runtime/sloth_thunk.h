@@ -1,7 +1,7 @@
 /* ============================================================
- * SlothLite 共享绑定运行层：thunk 签名与注册表
+ * slothlite 共享绑定运行层：thunk 签名与注册表
  *
- * 每个开放的 SlothLite API 对应一个纯 C thunk：sloth_value[] 进、sloth_value 出。
+ * 每个开放的 slothlite API 对应一个纯 C thunk：sloth_value[] 进、sloth_value 出。
  * 三个脚本后端将来只需把本语言的值转成 sloth_value 再查这张表。
  * ============================================================ */
 #ifndef SLOTH_API_THUNK_H

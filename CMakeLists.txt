@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
 
 # ============================================================
-# SlothLite 构建入口
+# slothlite 构建入口
 #
 # 两种用法：
-#   1) 作为子模块（推荐）：调用方 add_subdirectory(<SlothLite 目录>)
+#   1) 作为子模块（推荐）：调用方 add_subdirectory(<slothlite 目录>)
 #      然后 target_link_libraries(<宿主> PRIVATE sloth::all)。
 #      第三方 msgpack / spine / SDL 由调用方自行 add_subdirectory，
 #      本文件不重复添加，避免同名 target 冲突。
@@ -15,7 +15,7 @@ cmake_minimum_required(VERSION 3.16)
 # ============================================================
 
 if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
-    project(SlothLite C CXX)
+    project(slothlite C CXX)
 
     # 顶层启用 CTest：examples/ 子目录里的 enable_testing() 只在该目录生效，
     # 不会生成根 CTestTestfile.cmake，导致 `ctest --test-dir build` 报
@@ -48,7 +48,7 @@ endif()
 
 # ============================================================
 # 总开关：是否构建 examples（cpp / lua / js / csharp 四语言示例）。
-# 默认 OFF —— 把 SlothLite 作为子项目时只拿到引擎本身，不引入任何示例。
+# 默认 OFF —— 把 slothlite 作为子项目时只拿到引擎本身，不引入任何示例。
 # 打开：-DSLOTH_BUILD_EXAMPLES=ON，或在 cmake-gui 里勾选。
 #
 # 必须放在 include(SlothTargets.cmake) 之前：SlothTargets 会 foreach(lua js cs)

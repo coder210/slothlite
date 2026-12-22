@@ -2405,7 +2405,7 @@ void sloth_scene_tilemap_render_destroy(sloth_tilemap_render_p r)
 Copyright: 2021-2028, lanchong.xyz/Ltd.
 File name: jprocmap.c
 Description: 程序化地图生成（BSP 房间 + 门洞版）实现
-Author: ydlc / SlothLite
+Author: ydlc / slothlite
 Date: 2026.8.29
 History:
         2026.8.29  从 project_proxy3d/shared/systems/procedural_map.h 迁移并参数化。

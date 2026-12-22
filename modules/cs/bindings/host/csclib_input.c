@@ -1,4 +1,4 @@
-/* C# → SlothLite 胶水层：输入状态桥。
+/* C# → slothlite 胶水层：输入状态桥。
  *
  * 宿主(main.c)持有 SDL 事件循环，把键鼠状态写进引擎层输入快照；C# 侧
  * 通过 Sloth.Input 的 internal call 轮询同一份状态。这样 C# 不需要理解

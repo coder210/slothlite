@@ -178,7 +178,7 @@ function buildVtableHeader(entries) {
 }
 
 /* math 域纯标量接口：shim 直接调真实 C 函数，不再经 sloth_api_call 的按名线性查表 +
- * sloth_value 装箱。与 emit_cs.js 的 isDirectMath 保持同一规则；符号都在 SlothLite 核心库里，
+ * sloth_value 装箱。与 emit_cs.js 的 isDirectMath 保持同一规则；符号都在 slothlite 核心库里，
  * 链接期即可解析，因此 vtable 使用者（C++ 游戏层等）调用 math 不再有派发开销。 */
 function isDirectMath(e) {
   if (!e.name || e.name.indexOf('sloth_math_') !== 0) return false;

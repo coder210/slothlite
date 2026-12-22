@@ -1,20 +1,20 @@
 # ============================================================
-# SlothLite 四语言示例的共享构建入口
+# slothlite 四语言示例的共享构建入口
 #
 # 四个 target：example_cpp / example_csharp / example_lua / example_js
 # 功能完全相同（见 README.md），只是业务逻辑分别用 C++ / C# / Lua / JS 写。
 #
-# 两种用法（是否启用由 SlothLite 仓根 CMakeLists.txt 的 SLOTH_BUILD_EXAMPLES 决定）：
-#   1) 从 SlothLite 仓根构建：-DSLOTH_BUILD_EXAMPLES=ON，根 CMakeLists 会
+# 两种用法（是否启用由 slothlite 仓根 CMakeLists.txt 的 SLOTH_BUILD_EXAMPLES 决定）：
+#   1) 从 slothlite 仓根构建：-DSLOTH_BUILD_EXAMPLES=ON，根 CMakeLists 会
 #      add_subdirectory(examples)，此时 sloth::all 已存在。
-#   2) 独立构建：cmake -S examples -B build/examples，本文件会自行把 SlothLite 与
+#   2) 独立构建：cmake -S examples -B build/examples，本文件会自行把 slothlite 与
 #      三个第三方拉进来（不经过总开关，默认就构建全部示例）。
 # ============================================================
 cmake_minimum_required(VERSION 3.16)
 project(sloth_examples C CXX)
 
 # 标记「examples 已被引入」：独立构建时本文件是顶层，随后会 add_subdirectory
-# (SlothLite 根)；根 CMakeLists 靠这个标记避免再次 add_subdirectory(examples)。
+# (slothlite 根)；根 CMakeLists 靠这个标记避免再次 add_subdirectory(examples)。
 set(SLOTH_EXAMPLES_ACTIVE ON)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIG>")
@@ -36,7 +36,7 @@ elseif(UNIX AND NOT ANDROID)
     set(CMAKE_BUILD_RPATH "\$ORIGIN")
 endif()
 
-set(SLOTH_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." CACHE PATH "SlothLite 仓根目录")
+set(SLOTH_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." CACHE PATH "slothlite 仓根目录")
 
 # Web：照 sloth_topdown_template 让 emcc 直接产出 .html。Emscripten 工具链默认
 # 的 CMAKE_EXECUTABLE_SUFFIX 是 .js，只会有 example_*.js/.wasm/.data，站点
@@ -50,8 +50,8 @@ if(NOT TARGET sloth::all)
     # Emscripten / iOS 不支持动态链接。msgpack 默认建 SHARED 库，wasm 上会报
     # "ADD_LIBRARY called with SHARED option but the target platform does not
     # support dynamic linking"（Web CI 首次运行就卡在这里）。
-    # SlothLite 根 CMakeLists 与 sloth_topdown_template 根 CMakeLists 都有同样的设置，
-    # 但那段只在「SlothLite 根是顶层项目」时执行；web.yml 用 -S examples，本文件才是
+    # slothlite 根 CMakeLists 与 sloth_topdown_template 根 CMakeLists 都有同样的设置，
+    # 但那段只在「slothlite 根是顶层项目」时执行；web.yml 用 -S examples，本文件才是
     # 顶层，所以必须在 add_subdirectory 之前再设一次。
     if(EMSCRIPTEN OR (APPLE AND NOT CMAKE_SYSTEM_NAME MATCHES "Darwin"))
         set(BUILD_SHARED_LIBS OFF CACHE INTERNAL "")
@@ -62,7 +62,7 @@ if(NOT TARGET sloth::all)
     add_subdirectory("${SLOTH_ROOT}/spine"   "${CMAKE_BINARY_DIR}/spine")
     add_subdirectory("${SLOTH_ROOT}/SDL"     "${CMAKE_BINARY_DIR}/SDL")
 
-    # ---- C# 示例需要的 CLR 开发包：默认取 SlothLite 仓自带的 runtimes/ ----
+    # ---- C# 示例需要的 CLR 开发包：默认取 slothlite 仓自带的 runtimes/ ----
     # 缺失时只关掉 cs 模块（csharp 示例不生成），不让 lua / js / cpp 一起失败。
     if(NOT MONO_INCLUDE_DIR OR NOT MONO_LIBRARIES)
         set(_clr_root "${SLOTH_ROOT}/runtimes")
@@ -123,17 +123,17 @@ if(NOT TARGET sloth::all)
     if(MONO_INCLUDE_DIR AND EXISTS "${MONO_INCLUDE_DIR}"
        AND NOT EMSCRIPTEN AND (NOT ANDROID OR MONO_LIBRARIES))
         set(_sloth_modules cs lua js)
-        message(STATUS "SlothLite examples: 开启 cs / lua / js 三个后端")
+        message(STATUS "slothlite examples: 开启 cs / lua / js 三个后端")
     else()
         set(_sloth_modules lua js)
         message(WARNING
-            "SlothLite examples: 未找到 CLR 开发包（MONO_INCLUDE_DIR / MONO_LIBRARIES），"
+            "slothlite examples: 未找到 CLR 开发包（MONO_INCLUDE_DIR / MONO_LIBRARIES），"
             "本次只构建 cpp / lua / js 三个示例；要用 csharp 示例请设 "
             "-DMONO_INCLUDE_DIR=<.../include/mono-2.0> -DMONO_LIBRARIES=<.../coreclr.import.lib>")
     endif()
     set_property(GLOBAL PROPERTY SLOTH_REQUESTED_MODULES ${_sloth_modules})
     set(SLOTH_EXAMPLES_CLR_OK ${_sloth_modules} MATCHES "cs")
-    add_subdirectory("${SLOTH_ROOT}" "${CMAKE_BINARY_DIR}/SlothLite")
+    add_subdirectory("${SLOTH_ROOT}" "${CMAKE_BINARY_DIR}/slothlite")
 endif()
 
 # 四份实现共用的资源（图片 / 字体）。缺失时各示例走纯色 + 无文字退化路径。

@@ -1,20 +1,20 @@
 if(EMSCRIPTEN)
     # MonoVM 没有 wasm 运行时（iOS 禁 JIT、wasm 需专门 runtime）；
     # Web 只构建 cpp/lua/js 三个后端，这里不定义 example_csharp target。
-    message(STATUS "SlothLite examples: EMSCRIPTEN 跳过 csharp（MonoVM 无 wasm 运行时）")
+    message(STATUS "slothlite examples: EMSCRIPTEN 跳过 csharp（MonoVM 无 wasm 运行时）")
     return()
 endif()
 
 # C# 示例的 native 宿主：只做窗口/主循环/事件泵，游戏逻辑在 ../csharp/SlothGame.csproj
 # 产出的 SlothGame.dll 里。这里刻意与 C# 项目分目录，避免 MSBuild 的默认 None
 # glob 把 main.cpp / CMakeLists.txt 挂进 SlothGame 项目节点。
-# 需要 SlothLite 的 cs 模块（SLOTH_REQUESTED_MODULES 含 cs）与 CLR 开发包。
+# 需要 slothlite 的 cs 模块（SLOTH_REQUESTED_MODULES 含 cs）与 CLR 开发包。
 if(NOT TARGET sloth_module_cs)
-    message(WARNING "example_csharp 已跳过：本次配置没有启用 SlothLite 的 cs 模块")
+    message(WARNING "example_csharp 已跳过：本次配置没有启用 slothlite 的 cs 模块")
     return()
 endif()
 
-# 注入的 SlothLite 引擎源码收在 Sloth\... 下（source_group 只在当前目录生效）
+# 注入的 slothlite 引擎源码收在 Sloth\... 下（source_group 只在当前目录生效）
 sloth_ide_source_groups()
 
 # 宿主代码在本目录 src/；C# 游戏逻辑在 ../csharp/ 的 SlothGame.csproj（game/ runtime/ test/）
@@ -43,7 +43,7 @@ set(_cs_proj "${CMAKE_CURRENT_LIST_DIR}/../csharp/SlothGame.csproj")
 # dotnet restore 会递归还原 ProjectReference 的 Sloth.csproj。
 add_custom_target(example_csharp_restore
     COMMAND dotnet restore "${_cs_proj}"
-    COMMENT "dotnet restore examples/csharp (+ SlothLite)"
+    COMMENT "dotnet restore examples/csharp (+ slothlite)"
     VERBATIM)
 
 add_custom_target(example_csharp_managed

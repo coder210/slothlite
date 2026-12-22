@@ -70,7 +70,7 @@ function toNew(n) {
 
 /* 采集公开头里所有 _t/_p 标识符 */
 function collectTypeNames() {
-  const dir = P('include/SlothLite');
+  const dir = P('include/sloth');
   const out = new Set();
   for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.h'))) {
     /* 只清注释字符、保留换行（不影响后续按行原位替换）；注释里的笔误旧称不应
@@ -121,7 +121,7 @@ function buildPrivateMap(publicMap) {
       } else if (/\.(c|h|cpp|hpp|js|cs|idl|json|md)$/.test(x.name)) outside.push(fp);
     }
   };
-  for (const d of ['include/SlothLite','api/generated','api/idl','api/tools','api/runtime','examples','modules']) walk(P(d));
+  for (const d of ['include/sloth','api/generated','api/idl','api/tools','api/runtime','examples','modules']) walk(P(d));
   const text = outside.map(f => { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } }).join('\n');
   const map = {};
   for (const n of [...defined.keys()].sort()) {
@@ -208,7 +208,7 @@ function doReplace(src, map, tags) {
 
 /* struct tag：只在 `typedef struct TAG` 与 `struct TAG` 上下文出现，单独成表 */
 function buildTagMap() {
-  const dir = P('include/SlothLite');
+  const dir = P('include/sloth');
   const out = new Set();
   for (const f of ['types.h', 'defs.h', 'math.h']) {
     const fp = path.join(dir, f);

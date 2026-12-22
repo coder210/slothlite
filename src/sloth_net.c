@@ -2054,7 +2054,7 @@ void sloth_net_netmessage_free_data(sloth_net_message_p msg)
 }
 
 /* 消息对象：脚本层轮询前必须先有一个可写入的消息槽。
- * poll_message 只覆盖结构体内容（data 由 SlothLite 分配），故 data 仍由
+ * poll_message 只覆盖结构体内容（data 由 slothlite 分配），故 data 仍由
  * sloth_net_netmessage_free_data 释放；结构体本身归 create/destroy。 */
 sloth_net_message_p sloth_net_netmessage_create(void)
 {

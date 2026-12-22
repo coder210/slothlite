@@ -22,7 +22,7 @@
  *      带 SLOTH_API 与否都检查：生成链不收的声明同样不能放错位置。
  *
  * 范围：api/generated/ 生成物、external/ 第三方、examples/、modules/、SDL/ 等
- * 不属于「SlothLite 手写域实现」，不参与本规则，仍由各自清单管理。
+ * 不属于「slothlite 手写域实现」，不参与本规则，仍由各自清单管理。
  *
  * 用法： node api/tools/audit_domain_layout.js
  * 退出码：0 = 全部通过；1 = 存在违规（可直接用于 CI 门禁）。
@@ -73,7 +73,7 @@ function findDefs(src) {
 }
 
 if (!fs.existsSync(SRC)) {
-  console.error('找不到 src/ 目录，请在 SlothLite 仓库根目录运行');
+  console.error('找不到 src/ 目录，请在 slothlite 仓库根目录运行');
   process.exit(2);
 }
 

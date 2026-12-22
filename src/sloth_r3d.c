@@ -4513,7 +4513,7 @@ void sloth_r3d_light_render(sloth_light_sys_p s, sloth_r2d_p r2d){
 
 /* ==================== 合并自 src/jgltf.c ==================== */
 /******************************************************************************
- * jgltf —— SlothLite 的 glTF/glb 加载 + CPU 骨骼蒙皮动画 + 绘制模块（始终编译）
+ * jgltf —— slothlite 的 glTF/glb 加载 + CPU 骨骼蒙皮动画 + 绘制模块（始终编译）
  *
  * 渲染：降级路径——每帧用 sloth_r3d_mesh_custom_lit 按新顶点重建 lit mesh、
  *      sloth_r3d_draw_mesh_lit 绘制（r3d_mesh_skinned_* 动态蒙皮接口从未实现，

@@ -1,5 +1,5 @@
 # ============================================================
-# SlothLite 模块：Lua 脚本后端
+# slothlite 模块：Lua 脚本后端
 #
 # 统一模块契约：始终提供 sloth_module_lua（INTERFACE），对外只暴露 sloth_lua.h。
 # 源码经 target_sources(INTERFACE) 直接编入调用方 target，不建库、不产 DLL/LIB。

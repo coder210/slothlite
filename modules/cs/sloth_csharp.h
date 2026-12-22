@@ -2,7 +2,7 @@
 #define SLOTH_CSHARP_H
 
 /*
- * sloth_csharp —— SlothLite 的可选 C# 脚本后端对外唯一入口。
+ * sloth_csharp —— slothlite 的可选 C# 脚本后端对外唯一入口。
  *
  * 该模块不构建独立的库 / DLL：选中 MODULES cs 后，sloth_add.cmake 会把
  * modules/cs 下的源码（含 bindings/ 胶水）直接编入调用方 target。
@@ -11,7 +11,7 @@
  * 未启用模块时，stub.c 依据 ENABLED_CS_SCRIPT 提供空实现，
  * 下述函数依然可编译、可链接（创建必然失败）。
  *
- * 依赖：SlothLite 公共 API <sloth/sloth.h>；Mono 开发包仅模块内部源码需要。
+ * 依赖：slothlite 公共 API <sloth/sloth.h>；Mono 开发包仅模块内部源码需要。
  */
 
 #include <stdbool.h>

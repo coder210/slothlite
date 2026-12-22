@@ -1,12 +1,12 @@
 # ============================================================
-# SlothLite 的构建契约：源码注入，唯一入口 sloth::all
+# slothlite 的构建契约：源码注入，唯一入口 sloth::all
 #
 # 故意不建静态库。公开头里有编译期可配置的 inline 契约：
 #   include/sloth/defs.h 的 PIXELS_PER_METER（#ifndef 可覆盖）与
 #   meters_to_pixels / pixels_to_meters（static inline，每个 TU 各编一份）。
-# 这类契约要求 SlothLite 的 .c 与宿主的 .c 看到同一组编译宏。做成静态库后，
+# 这类契约要求 slothlite 的 .c 与宿主的 .c 看到同一组编译宏。做成静态库后，
 # 库内按默认值固化、宿主按自己的 PRIVATE -D 固化，同一进程会出现两套换算。
-# 源码注入让宿主的编译定义自然作用于 SlothLite 源码，这也是旧 sloth_add_sources()
+# 源码注入让宿主的编译定义自然作用于 slothlite 源码，这也是旧 sloth_add_sources()
 # 一直以来的语义，外部消费方无需改动。
 #
 # 与旧实现方式的区别只有一处：源码来自 cmake/SlothSources.cmake 的显式清单，
@@ -31,7 +31,7 @@ sloth_collect_sources(_sloth_sources)
 # 挂进 VS 筛选器（否则解决方案里只有 .c，看不到配套头与公开声明）。
 sloth_collect_headers(_sloth_headers)
 
-# api/ 的运行层与生成 thunk：调用 sloth.h 里的 C 函数，必须与 SlothLite 源码同 target。
+# api/ 的运行层与生成 thunk：调用 sloth.h 里的 C 函数，必须与 slothlite 源码同 target。
 set(_sloth_api_sources
     "${SLOTH_ROOT}/api/runtime/sloth_value.c"
     "${SLOTH_ROOT}/api/runtime/sloth_obj.c"
@@ -71,10 +71,10 @@ endif()
 
 # spine 分片无条件编译：spine 源码随仓库分发（根 CMakeLists 会 add_subdirectory(spine)），
 # 骨骼动画属于 r2d 的常规能力，不再做成默认 OFF 的开关。
-# 作为子模块使用时，调用方必须先 add_subdirectory(<SlothLite 目录>/spine) 提供 spine-c。
+# 作为子模块使用时，调用方必须先 add_subdirectory(<slothlite 目录>/spine) 提供 spine-c。
 if(NOT TARGET spine-c)
     message(FATAL_ERROR
-        "SlothLite 需要 spine-c 目标：请先 add_subdirectory(<SlothLite 目录>/spine) 再 add_subdirectory(SlothLite)")
+        "slothlite 需要 spine-c 目标：请先 add_subdirectory(<slothlite 目录>/spine) 再 add_subdirectory(slothlite)")
 endif()
 target_compile_definitions(sloth_all INTERFACE SLOTH_USE_SPINE)
 target_link_libraries(sloth_all INTERFACE spine-c)
@@ -184,12 +184,12 @@ foreach(_sloth_mod IN ITEMS lua js cs)
 endforeach()
 
 # ------------------------------------------------------------ IDE 源码分组
-# sloth::all 用 INTERFACE 源码注入，SlothLite 的 .c 会直接编进消费方 target。
+# sloth::all 用 INTERFACE 源码注入，slothlite 的 .c 会直接编进消费方 target。
 # source_group 是「目录作用域」的，模块目录里定义的规则传不到消费方，
-# 结果 VS 里几十个 SlothLite 源码全平铺在 Source Files 下。
+# 结果 VS 里几十个 slothlite 源码全平铺在 Source Files 下。
 #
 # 消费方在**创建自己 target 的那个目录**调用一次 sloth_ide_source_groups()，
-# 即按 SlothLite 仓真实目录树（src/ api/ external/ modules/...）生成筛选器。
+# 即按 slothlite 仓真实目录树（src/ api/ external/ modules/...）生成筛选器。
 # 父目录调用不会传到子目录，必须每个定义 target 的目录各调一次。
 set_property(GLOBAL PROPERTY SLOTH_ROOT_DIR "${SLOTH_ROOT}")
 
@@ -215,7 +215,7 @@ function(_sloth_collect_interface_sources _target)
 endfunction()
 
 function(sloth_ide_source_groups)
-    # 用全局属性取 SlothLite 仓根：本函数可能在调用方目录执行，那里不一定有
+    # 用全局属性取 slothlite 仓根：本函数可能在调用方目录执行，那里不一定有
     # SLOTH_ROOT（add_subdirectory 的普通变量不会传回父目录）。
     get_property(_sloth_tree GLOBAL PROPERTY SLOTH_ROOT_DIR)
     if(NOT _sloth_tree)
@@ -230,7 +230,7 @@ function(sloth_ide_source_groups)
     if(NOT _files)
         return()
     endif()
-    # 只保留 SlothLite 仓内的真实文件：source_group(TREE) 要求 FILES 都位于 TREE 根下，
+    # 只保留 slothlite 仓内的真实文件：source_group(TREE) 要求 FILES 都位于 TREE 根下，
     # 生成器表达式和仓外路径必须剔除。
     set(_under_root "")
     foreach(_f IN LISTS _files)
@@ -247,7 +247,7 @@ function(sloth_ide_source_groups)
     endforeach()
     if(_under_root)
         list(REMOVE_DUPLICATES _under_root)
-        # 统一收在 SlothLite 节点下：SlothLite 仓自己的 src/ 会占用顶层 src 筛选器，
+        # 统一收在 slothlite 节点下：slothlite 仓自己的 src/ 会占用顶层 src 筛选器，
         # 那个名字要留给宿主真正的游戏代码（Sloth\src / Sloth\api / ...）。
         source_group(TREE "${_sloth_tree}" PREFIX "sloth" FILES ${_under_root})
     endif()

@@ -1,14 +1,14 @@
 # ============================================================
 # 旧接口兼容层
 #
-# 历史上本文件用 file(GLOB) 把 SlothLite 全部源码直接 target_sources 塞进宿主。
+# 历史上本文件用 file(GLOB) 把 slothlite 全部源码直接 target_sources 塞进宿主。
 # 现在 GLOB 换成 cmake/SlothSources.cmake 的显式清单，但**源码注入的语义不变**：
 # sloth::all 是 INTERFACE target，link 它会把清单里的 .c 编进宿主，
-# 宿主自己的编译定义（如 PIXELS_PER_METER）照常作用于 SlothLite 源码。
+# 宿主自己的编译定义（如 PIXELS_PER_METER）照常作用于 slothlite 源码。
 #
 # 新写法：
 #   set_property(GLOBAL PROPERTY SLOTH_REQUESTED_MODULES cs lua js)
-#   add_subdirectory(<SlothLite 目录>)
+#   add_subdirectory(<slothlite 目录>)
 #   target_link_libraries(<宿主> PRIVATE sloth::all)
 #
 # 保留本文件是为了不破坏仍在调用 sloth_add_sources() 的外部工程。

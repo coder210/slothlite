@@ -1,6 +1,6 @@
 /* ============================================================
  * 自动生成，勿手改：node api/tools/gen_bindings.js --emit
- * 出参 API 的 bundle 结构：thunk 填充后以 SlothLite 句柄返回，适配层按字段读取。
+ * 出参 API 的 bundle 结构：thunk 填充后以 slothlite 句柄返回，适配层按字段读取。
  * ============================================================ */
 #ifndef SLOTH_OUT_TYPES_H
 #define SLOTH_OUT_TYPES_H

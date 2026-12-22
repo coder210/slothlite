@@ -52,7 +52,7 @@ const LAYOUTS = collectStructs();
 function typeInfo(t) { return SCALAR[t] || null; }
 
 /* 裸数组入参在 sloth_value 层就是「一段裸地址」（SLOTH_V_STR 的指针字段），
- * 长度参数仍是普通标量；thunk 把地址 cast 回元素指针后直接传给 SlothLite API。 */
+ * 长度参数仍是普通标量；thunk 把地址 cast 回元素指针后直接传给 slothlite API。 */
 function isRawArrayParam(p) { return !!p.rawArray; }
 function rawArrayElem(p) { return arrayElemInfo(p, LAYOUTS); }
 function paramValueKind(p) {
@@ -283,7 +283,7 @@ function emitThunk(e, dtorName) {
 
 /* 结构体按值参数 / 只读结构体指针参数展开成「按字段顺序排列的标量序列」。
  * 注册表 argc / arg_kinds 用展开后的序列，因此 lua / js / cs 三端适配层
- * 无需改动；thunk 里把字段重新组装成 C 结构体再调用真正的 SlothLite API，
+ * 无需改动；thunk 里把字段重新组装成 C 结构体再调用真正的 slothlite API，
  * const T* 传 &tmp（栈上副本），不修改库对只读视图的语义。 */
 function emitL2Thunk(e, layouts, dtorName) {
   const L = [];
@@ -364,7 +364,7 @@ function emitL2Thunk(e, layouts, dtorName) {
 
 /* ================= 输出参数（非 const 指针）=================
  * 脚本层没有「传指针进来」的概念，因此把出参打包成一块堆上的「出参包」：
- *   thunk 分配 bundle → 调用 API → 把 bundle 注册成 SlothLite 句柄返回。
+ *   thunk 分配 bundle → 调用 API → 把 bundle 注册成 slothlite 句柄返回。
  * 适配层（C#）拿到句柄后逐个读取字段，然后 Release。bundle 的析构是 free。
  * 数组形态（指针后面跟 count/len/max 参数）与字节缓冲（uint8_t*）不在这里处理，
  * 它们需要长度语义，留给后续批次。 */
@@ -743,7 +743,7 @@ function buildOutTypes(entries, layouts) {
   const L = [];
   L.push('/* ============================================================');
   L.push(' * 自动生成，勿手改：node api/tools/gen_bindings.js --emit');
-  L.push(' * 出参 API 的 bundle 结构：thunk 填充后以 SlothLite 句柄返回，适配层按字段读取。');
+  L.push(' * 出参 API 的 bundle 结构：thunk 填充后以 slothlite 句柄返回，适配层按字段读取。');
   L.push(' * ============================================================ */');
   L.push('#ifndef SLOTH_OUT_TYPES_H');
   L.push('#define SLOTH_OUT_TYPES_H');
@@ -783,7 +783,7 @@ function emitSelftest(open, layouts) {
   if (l2.length) L.push('        int i;');
   L.push('');
   L.push('        /* 每条开放的 API 都必须在注册表里且 argc 守卫生效。');
-  L.push('         * 故意传错 argc：thunk 第一行就返回，不执行任何 SlothLite 业务函数，');
+  L.push('         * 故意传错 argc：thunk 第一行就返回，不执行任何 slothlite 业务函数，');
   L.push('         * 因此批量开放有副作用 / 需要上下文的 API 也不会在这里被调用。 */');
   for (const e of open) {
     L.push('        st = SLOTH_OK;');
@@ -794,7 +794,7 @@ function emitSelftest(open, layouts) {
   if (l2.length) {
     L.push('');
     L.push('        /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，');
-    L.push('         * thunk 在类型校验处返回，不会执行任何 SlothLite 业务函数。 */');
+    L.push('         * thunk 在类型校验处返回，不会执行任何 slothlite 业务函数。 */');
     L.push('        for (i = 0; i < ' + maxArgs + '; i++) args[i] = sloth_v_null();');
     for (const e of l2) {
       L.push('        st = SLOTH_OK;');

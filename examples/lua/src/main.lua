@@ -1,5 +1,5 @@
 -- ============================================================
--- SlothLite 示例 · Lua 版
+-- slothlite 示例 · Lua 版
 --
 -- 与 cpp / csharp / js 三个示例功能完全相同：
 --   Menu → Play（WASD 移动 / Space 射击 / 敌人追击 / 碰撞掉血）→ GameOver
@@ -550,7 +550,7 @@ local function smoke_after_tick()
     quit = true
 end
 
--- ---------------- SlothLite 回调 ----------------
+-- ---------------- slothlite 回调 ----------------
 function sloth.init()
     win = Sloth.Core.Window.Create("SlothLite Lua Topdown", W, H)
     ren = Sloth.R2d.R2dRenderer.Create(win)

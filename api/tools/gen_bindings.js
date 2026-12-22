@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * SlothLite 绑定 API 契约工具（P0）
+ * slothlite 绑定 API 契约工具（P0）
  *
  * 只做三件事：解析 DECL_SOURCES 契约头、维护 api/idl/sloth.idl、产出 api/generated/coverage.md。
  * P0 阶段不生成任何会被调用的胶水代码，现有各模块的 bindings 目录一行不动。
@@ -20,7 +20,7 @@ const fs = require('fs');
 const path = require('path');
 
 const HERE = __dirname;                              /* api/tools */
-const SLOTH_REPO = path.resolve(HERE, '..', '..');    /* SlothLite 仓库根 */
+const SLOTH_REPO = path.resolve(HERE, '..', '..');    /* slothlite 仓库根 */
 const SLOTH_API = path.join(SLOTH_REPO, 'api');
 const SLOTH_H = path.join(SLOTH_REPO, 'include/sloth/sloth.h');
 const MATH_H = path.join(SLOTH_REPO, 'include/sloth/math.h');
@@ -457,7 +457,7 @@ function buildReport(entries, meta) {
   const jm = mathMeta();
 
   const L = [];
-  L.push('# SlothLite 绑定 API 覆盖率报告');
+  L.push('# slothlite 绑定 API 覆盖率报告');
   L.push('');
   L.push('> 自动生成，勿手改：由 `api/tools/gen_bindings.js` 从 `include/sloth/{defs,api}.h` + `api/idl/sloth.idl` 产出。');
   L.push('> 生成物（共享 thunk 与 cs 薄适配）覆盖 `status: on` 的 L0/L1，');

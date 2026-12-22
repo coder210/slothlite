@@ -113,7 +113,7 @@ extern "C" {
         /* ---- 动态库加载（宿主侧：加载游戏插件 / 可选扩展模块） ----
          * 语义 = SDL_LoadObject / SDL_LoadFunction / SDL_UnloadObject，
          * 失败时错误串走 sloth_core_get_error()。
-         * 调用方（宿主 exe）必须链接 SlothLite，因此引擎在 exe 与插件里各有一份：
+         * 调用方（宿主 exe）必须链接 slothlite，因此引擎在 exe 与插件里各有一份：
          * 宿主只用这组 API 做加载，不要拿 exe 里那份去创建/操作游戏对象
          * （sloth_obj 句柄表按实例分开，跨副本传句柄无效）。 */
         SLOTH_API sloth_lib_p sloth_core_lib_load(const char* path);
@@ -162,7 +162,7 @@ extern "C" {
          * 消费方用这组纯标量 getter 查询当前状态，不必接触 SDL_Event。
          * 全部是 L0/L1，生成链可直接产出四端绑定；旧的
          * *_process_event(const void*) 暂时保留，新逻辑应走这组 API。
-         * 状态是进程级单例输入流，与 SlothLite 的单窗口模型一致。
+         * 状态是进程级单例输入流，与 slothlite 的单窗口模型一致。
          * input 域已并回 core，声明随 src/sloth_core.h 聚合；source 行号由 --scan 刷新。 */
         SLOTH_API void  sloth_core_input_feed_key(int scancode, bool down);
         SLOTH_API void  sloth_core_input_feed_mouse_move(float x, float y);

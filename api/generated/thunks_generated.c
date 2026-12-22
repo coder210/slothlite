@@ -24555,7 +24555,7 @@ const char* sloth_api_selftest(void)
         int i;
 
         /* 每条开放的 API 都必须在注册表里且 argc 守卫生效。
-         * 故意传错 argc：thunk 第一行就返回，不执行任何 SlothLite 业务函数，
+         * 故意传错 argc：thunk 第一行就返回，不执行任何 slothlite 业务函数，
          * 因此批量开放有副作用 / 需要上下文的 API 也不会在这里被调用。 */
         st = SLOTH_OK;
         sloth_api_call("sloth_core_utils_random_create", NULL, 2, &st);
@@ -28144,7 +28144,7 @@ const char* sloth_api_selftest(void)
         if (st != SLOTH_ERR_ARGC) return "registry/sloth_math_fp_floor_to_int";
 
         /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，
-         * thunk 在类型校验处返回，不会执行任何 SlothLite 业务函数。 */
+         * thunk 在类型校验处返回，不会执行任何 slothlite 业务函数。 */
         for (i = 0; i < 20; i++) args[i] = sloth_v_null();
         st = SLOTH_OK;
         sloth_api_call("sloth_r2d_set_clip_rect", args, 5, &st);

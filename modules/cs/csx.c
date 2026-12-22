@@ -1,4 +1,4 @@
-/* csx.c —— SlothLite 的 C# 运行时宿主（CoreCLR / Godot 模式）。
+/* csx.c —— slothlite 的 C# 运行时宿主（CoreCLR / Godot 模式）。
  *
  * 与旧版（mono_jit_init + mono_add_internal_call）的本质差异：
  *   - 运行时：桌面用 hostfxr 启动真 CoreCLR；Android 用 libmonosgen 的
@@ -432,7 +432,7 @@ static bool csx_init_android(csx_p csx)
         snprintf(_pb, sizeof(_pb), "P4 before mono_jit_init dir=%s", libdir);
         probe(_pb);
 
-        void* domain = mono_jit_init("SlothLite");
+        void* domain = mono_jit_init("slothlite");
         probe("P5 after mono_jit_init");
         if (!domain) {
                 probe("P5-FAIL mono_jit_init returned NULL");
@@ -585,7 +585,7 @@ bool csx_load_assembly(csx_p csx, const char* filename)
                 csx->mono_runtime_invoke(bootstrap, NULL, params, &exc);
                 if (exc) {
                         /* 把托管异常全文弹出来：NativeFuncs.Lookup 缺失名字时抛
-                         * EntryPointNotFoundException("SlothLite internal call not registered: X")，
+                         * EntryPointNotFoundException("slothlite internal call not registered: X")，
                          * 消息里直接带缺失的绑定名，是定位的关键。 */
                         char* msg = csx->mono_string_to_utf8
                                         ? (char*)csx->mono_string_to_utf8(csx->mono_object_to_string(exc, NULL))

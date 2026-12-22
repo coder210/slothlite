@@ -24,7 +24,7 @@
 # __declspec(dllimport)；静态形态由链接器直接解析。
 # ============================================================
 
-# 注入的 SlothLite 引擎源码收在 Sloth\... 下（source_group 只在当前目录生效）
+# 注入的 slothlite 引擎源码收在 Sloth\... 下（source_group 只在当前目录生效）
 sloth_ide_source_groups()
 
 set(_host     "${CMAKE_CURRENT_LIST_DIR}/src/host.cpp")

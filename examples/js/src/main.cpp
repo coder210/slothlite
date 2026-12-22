@@ -1,5 +1,5 @@
 /* ============================================================
- * SlothLite 示例 · JavaScript(duktape) 版宿主
+ * slothlite 示例 · JavaScript(duktape) 版宿主
  *
  * 宿主几乎是空的：窗口、渲染器、游戏状态、绘制全在 src/main.js 里
  *（源码在 src/，构建时铺进运行期资源根的 scripts/main.js；资源根在桌面

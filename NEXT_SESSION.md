@@ -149,13 +149,13 @@ CMake 只把登记进 `target_sources` 的文件列进解决方案资源管理�
 - **不生成编译规则**：`.h` 由 CMake 自动标为 `HEADER_FILE_ONLY`，只影响 IDE。
   实测 `example_cpp.vcxproj` 的 `ClCompile` 仍是 76 项、其中 `.h` 0 个，
   `ClInclude` 由 2 → 19；`.filters` 分组为 `Sloth\src` 10 项、
-  `Sloth\include\SlothLite` 7 项，符合 `source_group(TREE)` 的目录树规则。
+  `Sloth\include\sloth` 7 项，符合 `source_group(TREE)` 的目录树规则。
 - **新增约定**：以后增删 `.h` 必须同步改 `SLOTH_HEADERS_SRC` /
   `SLOTH_HEADERS_PUBLIC`，否则 VS 里又会看不到；`SLOTH_SRC_*` 与头文件清单
   是两份独立清单，别只改一处。已写进 `SlothSources.cmake` 头部注释。
 - 验证：根构建与 `examples/` 独立构建两条路径重新 configure 后，
   cpp / lua / js / csharp_host 四个 target 的 `.vcxproj` 都登记了 17–18 个
-  SlothLite 头；全量 Debug 构建 0 错误、可选模块全开实链 0 错误、`ctest` 4/4、
+  slothlite 头；全量 Debug 构建 0 错误、可选模块全开实链 0 错误、`ctest` 4/4、
   两门禁 + `--check` 全绿、清单与磁盘差集 0、`git diff --check` 0。
 
 ### 关键决策：`src` 文件名由 `SLOTH_<域>.{c,h}` 改回 `j<域>.{c,h}`（2026-11-16，本轮）
@@ -235,7 +235,7 @@ CMake 只把登记进 `target_sources` 的文件列进解决方案资源管理�
 - **`math` 域保留但不再有手写 `.c`**：220 条 `sloth_math_*` 是 `sloth_math_wrap.js`
   从 `math.h` 生成的，实现在 `api/generated/sloth_math_wrappers.c`。
   `naming.js` 的 `DOMAINS` **必须保留 `math`**（否则 `domainOf()` 会把这 220 条
-  回退成 `SlothLite` 域，IDL 全乱）；布局门禁新增 `GENERATED_ONLY_DOMAINS = ['math']`
+  回退成 `slothlite` 域，IDL 全乱）；布局门禁新增 `GENERATED_ONLY_DOMAINS = ['math']`
   豁免 R2/R5，但校验生成物存在、含 `sloth_math_*` 定义且纯域。
 - **门禁 / 配置**：`naming.js` 与 `audit_domain_purity.js` 的 `DOMAINS` 加
   `collision`；`audit_domain_layout.js` 的 `DOMAINS` 用 `collision` 换掉 `math`
@@ -426,7 +426,7 @@ orphan 0、IDL `domain` 里 `ui` 归零（`r2d` 114→332）。
 - Web examples (cpp/lua/js) #60，19:00:50Z 完成。
 
 本机没有 `gh` CLI，用的是公开 Actions REST 接口
-`https://api.github.com/repos/coder210/SlothLite/actions/runs?head_sha=HEAD_SHA`（仓库为 public，
+`https://api.github.com/repos/coder210/slothlite/actions/runs?head_sha=HEAD_SHA`（仓库为 public，
 `head_sha` 必须传完整 40 位，短 SHA 会返回 `total_count: 0`）。
 本项已结；之后纯文档提交也会触发三条 CI，按 §6 仍需确认结果，但不属于本轮遗留待办。
 
@@ -587,7 +587,7 @@ iOS / wasm 静态形态、Android 真机冒烟、C# 在 iOS/wasm（宿主模型�
 ## 5. 验证命令（复制即用）
 
 ```powershell
-cd d:/github/SlothLite
+cd d:/github/slothlite
 
 # 1. 两个域门禁（纯域 + 布局：一域一 .c、每 .c 配同名 .h）
 node api/tools/audit_domain_purity.js        # 退出码 0 = 通过
@@ -619,7 +619,7 @@ git --no-pager diff --check                   # 无输出
 git status -sb                                # 确认 src/ 新文件已 add，不是 ??
 git push origin main                          # 然后等三条 CI 全绿再收工
 # 查 CI：本机未装 gh；用公开 Actions API，head_sha 必须传完整 40 位（短 SHA 返回 0）
-# https://api.github.com/repos/coder210/SlothLite/actions/runs?head_sha=<完整SHA>
+# https://api.github.com/repos/coder210/slothlite/actions/runs?head_sha=<完整SHA>
 ```
 
 ## 6. 协作约定（用户偏好，已被多次强调）

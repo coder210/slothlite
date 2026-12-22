@@ -1,4 +1,4 @@
-# SlothLite 交付记录（已收口）
+# slothlite 交付记录（已收口）
 
 > **换 AI 交接请先读 `NEXT_SESSION.md`**：那里是当前状态、下一步优先级与踩坑清单；
 > 本文（`HANDOFF.md`）是历史交付记录与已知事实的完整来源。
@@ -12,7 +12,7 @@
 
 ## 1. 项目是什么
 
-SlothLite 是一个 C 引擎（`src/` + `include/sloth/`），用 `api/tools/gen_bindings.js` 从
+slothlite 是一个 C 引擎（`src/` + `include/sloth/`），用 `api/tools/gen_bindings.js` 从
 11 个契约头（`defs.h` + 9 个 `src/j<域>.h` + `sloth_math_wrappers.h`）生成四份
 后端的绑定（C++ vtable、C thunk、C# P/Invoke、jmath 包装）；`api.h` 只做聚合。`examples/` 下有 cpp / lua / js / csharp 四份功能相同的示例，**它们同时是
 给以后项目用的模板**，所以改动要按模板标准处理（注释、平台分支、可覆盖参数）。
@@ -45,7 +45,7 @@ API），`status:on` +18 条（这 13 条再加 §3 的 23 修复 `Uint8` 分类
   `sloth_collision_tilemap_sweep_x|y`，全部落在白名单域内，不再依赖豁免；
   `legacy_names.txt` 后已退役：存量全部落在白名单域内，门禁改为全量校验。
 - Android：CI 已多次跑通（`Android APKs` 工作流 `success`），**已产出 4 个 APK**（见 §6）。
-- Web：已部署到 GitHub Pages（`web.yml` 仅 push 触发），站点 https://coder210.github.io/SlothLite/ 可访问。
+- Web：已部署到 GitHub Pages（`web.yml` 仅 push 触发），站点 https://coder210.github.io/slothlite/ 可访问。
 
 ## 3. 已经做完的事（按提交）
 
@@ -58,7 +58,7 @@ API），`status:on` +18 条（这 13 条再加 §3 的 23 修复 `Uint8` 分类
 7. **Web/WASM 走 GitHub Pages**：`web.yml` 改为仅 `push(main)` 触发，`configure-pages` 用
    `enablement:true` 在 Actions 里开 Pages Source=GitHub Actions；Emscripten 构建修复
    `BUILD_SHARED_LIBS=OFF`（msgpack SHARED 在 wasm 不支持）、`CMAKE_EXECUTABLE_SUFFIX=.html`、
-   各后端 `--preload-file` 资源。线上站点 https://coder210.github.io/SlothLite/。
+   各后端 `--preload-file` 资源。线上站点 https://coder210.github.io/slothlite/。
 8. **P0 命名基础设施**：`naming.js` 加 10 域白名单 `DOMAINS` + `ALIASES`（冻结脚本层 PascalCase
    方法名）、`gen_bindings.js` 加 `domainOf()` / `SKIP_DOMAINS` / `--check` lint / `RENAME_MAP`
    继承逻辑；`legacy_names.txt` 冻结存量（后已删除）；`compat.h` 放旧名 `#define` 桥接。
@@ -135,7 +135,7 @@ API），`status:on` +18 条（这 13 条再加 §3 的 23 修复 `Uint8` 分类
    `jgltf.c` 的 `jgltf_*` 5 个、`jspine.c` 的 `jspine_instance_animation`、
    `jui.c` 的 `label_handle_event`/`radio_render`、`jecs.c` 的 `ecs_test`、
    `jtilemap.c` 的 `jtilemap_load_cjson`。
-   - 命名口径：`jgltf_*`/`jspine_*`/`jtilemap_*` 开头的 `j` 视作 SlothLite 缩写，**展开**为
+   - 命名口径：`jgltf_*`/`jspine_*`/`jtilemap_*` 开头的 `j` 视作 slothlite 缩写，**展开**为
      `sloth_gltf_*`/`sloth_spine_*`/`sloth_tilemap_*`（不叠加成 `sloth_jgltf_*`）。
    - `jspine.c` 的 `_spAtlasPage_createTexture`/`_spAtlasPage_disposeTexture`/
      `_spUtil_readFile` 是 spine 第三方回调，**保持原名**。
@@ -578,7 +578,7 @@ thunk/vtable/C# 绑定）。脚本层 PascalCase 方法名由
 ## 5. 如何验证（本机可跑）
 
 ```powershell
-cd d:/github/SlothLite
+cd d:/github/slothlite
 node api/tools/gen_bindings.js --check          # 生成门禁
 cmake -S . -B build                              # 配置
 cmake --build build --config Debug               # 全量构建
@@ -599,12 +599,12 @@ Get-ChildItem build-android/_monovm -Recurse -File     # Android 解包暂存：
 | 项 | 状态 |
 |---|---|
 | Android 交叉编译 | **已多次在 CI 跑通**（`Android APKs` 工作流 `success`）；本机无 NDK，仍靠 CI 验证 |
-| Web / WASM | **已部署 GitHub Pages**（仅 push 触发），站点 https://coder210.github.io/SlothLite/ 可访问；方案 A（只发 cpp/lua/js）已落地 |
+| Web / WASM | **已部署 GitHub Pages**（仅 push 触发），站点 https://coder210.github.io/slothlite/ 可访问；方案 A（只发 cpp/lua/js）已落地 |
 | APK 打包 | **已完成**：`android/app.build.gradle` 4 个 productFlavor，`android.yml` 的 `assembleDebug` 产出 4 个 APK 并校验清单、上传 Artifacts |
 | 根构建的 CLR 探测 | **已修复**（2026-11-10）：根 `CMakeLists.txt` 已与 `examples/CMakeLists.txt` 同步，支持 `SLOTH_CLR_PLATFORM` / Android ABI 映射 / 全部平台库名；`-DSLOTH_CLR_PLATFORM=android-arm64` 在根入口实测能找到 `libmonosgen-2.0.so`。**Android toolchain 真配置仍只能靠 CI** |
 | Android 真机冒烟 | 未做。桌面 `--smoke` 走 dummy 驱动，不能替代 |
 | iOS / wasm（C++/lua/js） | `SLOTH_GAME_STATIC` 静态形态只在桌面验证过，两平台工具链都没跑 |
-| C# 在 iOS / wasm | iOS 禁 JIT。wasm 不是「.NET 8 不支持」：.NET 8 正式支持 `browser-wasm`，但那是 SDK 托管的 interpreter 应用；SlothLite 的 C# 后端是嵌入 MonoVM 的宿主 + `InternalCall` 绑定，宿主模型不兼容。Web 已定方案 A：只发 cpp / lua / js，见 `examples/README.md` 平台矩阵 |
+| C# 在 iOS / wasm | iOS 禁 JIT。wasm 不是「.NET 8 不支持」：.NET 8 正式支持 `browser-wasm`，但那是 SDK 托管的 interpreter 应用；slothlite 的 C# 后端是嵌入 MonoVM 的宿主 + `InternalCall` 绑定，宿主模型不兼容。Web 已定方案 A：只发 cpp / lua / js，见 `examples/README.md` 平台矩阵 |
 | 桌面 `runtimes/<platform>/`（已删除） | 迁移到 CoreCLR 自包含后不再需要：MonoVM 的桌面运行时 + BCL 已移除，桌面运行时改由 `runtimes/nupkg`（CoreCLR 8.0.11）提供 |
 | `src/jgltf.c` | 句柄 typedef 缺失的预存语法错误**已修**（2026-11-13，见 §3 的 31）；但 `SLOTH_ENABLE_GLTF=ON` 实建在链接期仍缺 3 个从未实现的 `r3d_*_skinned*` 符号，属新功能缺口而非改名遗漏，见 `NEXT_SESSION.md` P0-b。默认 OFF，不影响现有构建 |
 
@@ -679,7 +679,7 @@ B 的 26 条里 13 条开放、另 13 条保持 off（11 条返回 `void*` 的 S
 | 继续扩容 `status:on`：L3 出参通道 / 放开 X 级 73 条 / 放开 `void*` 句柄 | 不做。L3 要给 `sloth_value` 加出参通道并四端同步，属于新架构；X 级当初有意排除；`void*` 没有强句柄类型，放开会破坏类型安全 |
 | Android 真机 / iOS / wasm 工具链验证 | 不在本机范围（无 NDK / Xcode / Emscripten），现有 CI 已覆盖能覆盖的部分 |
 | `src/jgltf.c` 修语法错、Windows `coreclr.dll` 换官方包 | 低价值清理，不影响现有构建；等功能真被用到再说 |
-| 6 条 `SlothLite` 域例外、全仓剩余 16 处历史旧名 | **有意保留，不是漏网**，见 §2 / §3 的 13 / §10 |
+| 6 条 `slothlite` 域例外、全仓剩余 16 处历史旧名 | **有意保留，不是漏网**，见 §2 / §3 的 13 / §10 |
 | 再做一轮**函数名** / 文档「收尾」 | 不做。已全仓审计并清完该清的，重复清理只产生噪声。类型名统一是另一件事，见 `TYPE_RENAME_TASK.md` |
 
 **完成判定**：`--check` 通过 + 全量构建 0 错误 + `ctest` 4/4 + CI 三工作流
@@ -736,10 +736,10 @@ success。四项均已满足，所以没有遗留任务。
    去掉 `gen_bindings.js` 里对应的跳过项即可，命名已就位。
 
 8. **本机无 NDK / Emscripten，CI 只能靠 GitHub REST API 查。**
-   `Invoke-RestMethod -Uri "https://api.github.com/repos/coder210/SlothLite/actions/runs?per_page=10"`
+   `Invoke-RestMethod -Uri "https://api.github.com/repos/coder210/slothlite/actions/runs?per_page=10"`
    可看三个构建型工作流（Android APKs / Desktop examples / Web examples）的状态；
    第四个 `cleanup-artifacts.yml` 是定时清理，没有 push 运行记录。出网正常。
-   Web 站点本身用 `Invoke-WebRequest` 直接 GET `https://coder210.github.io/SlothLite/` 验证。
+   Web 站点本身用 `Invoke-WebRequest` 直接 GET `https://coder210.github.io/slothlite/` 验证。
 
 9. **类型名统一（P2）新增的坑**：见 `api/tools/rename_types.js`。
    - 替换工具**必须把自己加入排除名单**：它内含旧映射表字面量，否则 `--write` 会改坏自身。
@@ -781,7 +781,7 @@ success。四项均已满足，所以没有遗留任务。
 
 以下是**有意保留的事实**，别误当成缺陷去「修」：
 
-- 6 条 `SlothLite` 域例外（L3 / `off` / 不暴露）与全仓剩余 16 处历史旧名，见 §2 / §3 的 13。
+- 6 条 `slothlite` 域例外（L3 / `off` / 不暴露）与全仓剩余 16 处历史旧名，见 §2 / §3 的 13。
 - `void*` 返回 / 参数被 `canEmitCs` / `okHandle` / `canOpen` 排除；借用句柄靠 `borrowed` + `dtor=NULL` 实现。
 - mesh 句柄不得比创建它的 r3d 上下文活得久：`sloth_r3d_mesh_destroy_one` 依赖 `m->owner`。
 

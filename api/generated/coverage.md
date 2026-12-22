@@ -1,4 +1,4 @@
-# SlothLite 绑定 API 覆盖率报告
+# slothlite 绑定 API 覆盖率报告
 
 > 自动生成，勿手改：由 `api/tools/gen_bindings.js` 从 `include/sloth/{defs,api}.h` + `api/idl/sloth.idl` 产出。
 > 生成物（共享 thunk 与 cs 薄适配）覆盖 `status: on` 的 L0/L1，

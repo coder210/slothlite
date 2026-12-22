@@ -12,14 +12,14 @@
 #   <stage>/libmonosgen-2.0.so    ← MonoVM 主库
 #   <stage>/libSystem.*.so        ← CoreLib 的 P/Invoke shim（缺任一首次 JIT 闪退）
 
-# 多个 CMakeLists（主工程 / SlothLite 根 / examples）都会 include 本文件，只生效一次。
+# 多个 CMakeLists（主工程 / slothlite 根 / examples）都会 include 本文件，只生效一次。
 if(COMMAND sloth_monovm_stage)
     return()
 endif()
 
 include("${CMAKE_CURRENT_LIST_DIR}/SlothBclWhitelist.cmake")
 
-# SlothLite 仓根目录。必须在文件作用域求值：在 function() 内 CMAKE_CURRENT_LIST_DIR
+# slothlite 仓根目录。必须在文件作用域求值：在 function() 内 CMAKE_CURRENT_LIST_DIR
 # 指向的是**调用方**的 list 文件，会算成主工程目录（踩过）。
 # （CMAKE_CURRENT_FUNCTION_LIST_DIR 是 3.17+，本项目最低 3.16，不能用。）
 get_filename_component(_SLOTH_MONOVM_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)

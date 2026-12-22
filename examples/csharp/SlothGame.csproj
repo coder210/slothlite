@@ -16,12 +16,12 @@
          src/main.cpp 挂进 SlothGame 项目节点。native 宿主已移到 ../csharp_host/，
          本目录只应出现 C# 源码；编译项在下方 ItemGroup 显式列出。 -->
     <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
-    <!-- SlothLite 的 C# 绑定项目位置：本工程位于 <SlothLite>/examples/csharp，
-         绑定模块在 <SlothLite>/modules/cs。 -->
+    <!-- slothlite 的 C# 绑定项目位置：本工程位于 <slothlite>/examples/csharp，
+         绑定模块在 <slothlite>/modules/cs。 -->
     <SlothCSharpDir Condition="'$(SlothCSharpDir)' == ''">$(MSBuildProjectDirectory)/../../modules/cs</SlothCSharpDir>
   </PropertyGroup>
   <ItemGroup>
-    <!-- 所有 Sloth.* 声明由 SlothLite 子项目的 Sloth.csproj 提供（程序集引用） -->
+    <!-- 所有 Sloth.* 声明由 slothlite 子项目的 Sloth.csproj 提供（程序集引用） -->
     <ProjectReference Include="$(SlothCSharpDir)/Sloth.csproj" />
   </ItemGroup>
   <ItemGroup>

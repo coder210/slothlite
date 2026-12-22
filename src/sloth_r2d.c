@@ -2194,10 +2194,10 @@ bool sloth_r2d_particle_is_active(sloth_particle_p p) {
 
 /* ==================== 合并自 src/jspine.c ==================== */
 /******************************************************************************
- * jspine —— SlothLite 的 Spine 骨骼动画模块（无条件编译，spine-c 由 sloth::all 链接）
+ * jspine —— slothlite 的 Spine 骨骼动画模块（无条件编译，spine-c 由 sloth::all 链接）
  *
  * 渲染实现基于 Spine 官方 spine-sdl 封装（spine-runtimes 4.1，spine-sdl/src/spine-sdl-c.c），
- * 移植到 SDL3（SDL_Vertex.color 在 SDL3 是 SDL_FColor）并接入 SlothLite 的 jr2d。
+ * 移植到 SDL3（SDL_Vertex.color 在 SDL3 是 SDL_FColor）并接入 slothlite 的 jr2d。
  *
  * 面向 ECS 的两层结构：
  *   sloth_spine_asset_t    共享资源（atlas + skeletonData + animationStateData），多实体复用
@@ -6533,7 +6533,7 @@ int sloth_r2d_layout_grid_button_row(sloth_layout_grid_t* g,
 
 /* ==================== 合并自 src/jui_im.c ==================== */
 /* ============================================================================
- *  SlothLite 即时模式 UI 层（jui_im.c）
+ *  slothlite 即时模式 UI 层（jui_im.c）
  *
  *  jui 原有控件是 retained 模式，适合固定布局的游戏 HUD；但层级树、控制台、
  *  资源列表这类行数动态变化的界面，retained 需要手工管理每一行的生命周期。

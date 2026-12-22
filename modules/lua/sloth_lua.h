@@ -2,12 +2,12 @@
 #define SLOTH_LUA_H
 
 /*
- * sloth_lua —— SlothLite 的可选 Lua 脚本后端（独立仓库）。
+ * sloth_lua —— slothlite 的可选 Lua 脚本后端（独立仓库）。
  *
- * 从 SlothLite 核心拆出：Lua VM + luaclib 绑定 + lua_cjson + luax 宿主。
- * 只有需要 Lua 脚本驱动引擎的工程才链接本模块；SlothLite 核心不依赖它、也不带 Lua。
+ * 从 slothlite 核心拆出：Lua VM + luaclib 绑定 + lua_cjson + luax 宿主。
+ * 只有需要 Lua 脚本驱动引擎的工程才链接本模块；slothlite 核心不依赖它、也不带 Lua。
  *
- * 依赖：SlothLite 公共 API（<sloth/sloth.h>）、SDL3、msgpack（部分绑定用到）。
+ * 依赖：slothlite 公共 API（<sloth/sloth.h>）、SDL3、msgpack（部分绑定用到）。
  */
 
 #include <stdbool.h>

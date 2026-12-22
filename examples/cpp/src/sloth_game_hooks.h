@@ -42,7 +42,7 @@ typedef struct SlothGameHooks {
         /* 每帧驱动；out->quit=true 表示请求结束进程 */
         void (*on_frame)(void* game, double dt, const SlothInput* input,
                          SlothFrameResult* out);
-        /* 释放全部 SlothLite 句柄；宿主随后卸载 DLL */
+        /* 释放全部 slothlite 句柄；宿主随后卸载 DLL */
         void (*shutdown)(void* game);
 } SlothGameHooks;
 

@@ -2,12 +2,12 @@
 #define SLOTH_JS_H
 
 /*
- * sloth_js —— SlothLite 的可选 JavaScript(duktape) 脚本后端（独立仓库）。
+ * sloth_js —— slothlite 的可选 JavaScript(duktape) 脚本后端（独立仓库）。
  *
- * 从 SlothLite 核心拆出：duktape 引擎 + jsclib 绑定 + jsx 运行时宿主。
- * 只有需要 JS 脚本驱动引擎的工程才链接本模块；SlothLite 核心不依赖它、也不带 duktape。
+ * 从 slothlite 核心拆出：duktape 引擎 + jsclib 绑定 + jsx 运行时宿主。
+ * 只有需要 JS 脚本驱动引擎的工程才链接本模块；slothlite 核心不依赖它、也不带 duktape。
  *
- * 依赖：SlothLite 公共 API（<sloth/sloth.h>）、SDL3、msgpack（jsclib 部分用到）。
+ * 依赖：slothlite 公共 API（<sloth/sloth.h>）、SDL3、msgpack（jsclib 部分用到）。
  */
 
 #include <stdbool.h>

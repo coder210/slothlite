@@ -28,7 +28,7 @@
   在批 2 已达标。
 - **任务书 §5 漏列一处硬编码**：`gen_bindings.js` 的 `SCALARS` 里也有 `fp_t`/`ft_t`，
   已由全词替换同步为 `sloth_fp_t`/`sloth_ft_t`。
-- **struct tag 已于 2026-11-13 补做统一**（用户强调「SlothLite 中的结构体一定 `sloth_*`」）：
+- **struct tag 已于 2026-11-13 补做统一**（用户强调「slothlite 中的结构体一定 `sloth_*`」）：
   当时因「通用词 tag 全词替换会误伤变量」而一刀切未改，实测该风险只对 43 个
   通用词成立，另有 116 个 tag 无同名变量。改用 `(\bstruct\s+)tag` **定向替换**
   （只改 `struct <tag>` 这一模式，不碰同名变量/字段/参数），**147 个 tag /
@@ -262,7 +262,7 @@ function handleClass(ret) { return pascal(ret.replace(/_p$/, '')); }
 §4 的“冻结脚本层类名”只为保证类型改名期间四份示例零改动，该任务已完成。此后做了一次性统一：
 
 - `handle_aliases.json`：29 个 `J*` 句柄别名去掉 J；`sloth_r2d_p` / `sloth_r3d_p` 命名为 `R2dRenderer` / `R3dRenderer`（不能叫 `R2d` / `R3d`：与命名空间 `Sloth.R2d` / `Sloth.R3d` 同名，C# 会解析成命名空间并报 CS0118）。
-- `SlothLite.idl`：265 条 `class` 字段与 6 条 `"class":"Jpm"` 同步改为新类名（`Jpm` → `Pm`）。
+- `slothlite.idl`：265 条 `class` 字段与 6 条 `"class":"Jpm"` 同步改为新类名（`Jpm` → `Pm`）。
 - 四份示例（C# / Lua / JS / C++）、`api/README.md`、`docs/HANDOFF.md` 已同步；生成物由 `--emit` 重建，`--check` 通过。
 - 验证：全量 Debug 构建 0 error、`--smoke 120`、`--net-smoke 60` 通过。
 - 现行规则：**脚本层公开类型名不带 `J` 前缀；句柄类名与 IDL `class` 函数组名必须同名**，否则静态方法会落到旧类名下。

@@ -1,5 +1,5 @@
 # ============================================================
-# SlothLite 模块：C# 脚本后端（CoreCLR / Mono 嵌入）
+# slothlite 模块：C# 脚本后端（CoreCLR / Mono 嵌入）
 #
 # 统一模块契约：始终提供 sloth_module_cs（INTERFACE），对外只暴露 sloth_csharp.h。
 # 源码经 target_sources(INTERFACE) 直接编入调用方 target，不建库、不产 DLL/LIB。
@@ -33,15 +33,15 @@ target_include_directories(sloth_module_cs INTERFACE
 target_sources(sloth_module_cs INTERFACE "${CMAKE_CURRENT_LIST_DIR}/stub.c")
 
 # 导出给调用方，避免把模块内部路径硬编码到主仓 CMakeLists / CI
-set(SLOTH_MODULE_CS_DIR "${CMAKE_CURRENT_LIST_DIR}" CACHE INTERNAL "SlothLite cs 模块目录")
+set(SLOTH_MODULE_CS_DIR "${CMAKE_CURRENT_LIST_DIR}" CACHE INTERNAL "slothlite cs 模块目录")
 set(SLOTH_BINDINGS_CSPROJ "${CMAKE_CURRENT_LIST_DIR}/Sloth.csproj"
-    CACHE FILEPATH "SlothLite 提供的 C# 绑定工程" FORCE)
+    CACHE FILEPATH "slothlite 提供的 C# 绑定工程" FORCE)
 
 if(SLOTH_MODULE_CS)
     # 桌面只需要头文件（模块不再链接 MONO_LIBRARIES）；Android 还需要主库用于打包。
     if(NOT MONO_INCLUDE_DIR OR (ANDROID AND NOT MONO_LIBRARIES))
         message(FATAL_ERROR
-            "SlothLite 模块 cs 需要 CLR 开发包：请设置 MONO_INCLUDE_DIR"
+            "slothlite 模块 cs 需要 CLR 开发包：请设置 MONO_INCLUDE_DIR"
             "（Android 另需 MONO_LIBRARIES 指向 libmonosgen-2.0.so）")
     endif()
 

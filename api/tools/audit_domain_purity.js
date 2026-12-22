@@ -52,7 +52,7 @@ function findDefs(src) {
 
 const srcDir = path.join(ROOT, 'src');
 if (!fs.existsSync(srcDir)) {
-  console.error('找不到 src/ 目录，请在 SlothLite 仓库根目录运行');
+  console.error('找不到 src/ 目录，请在 slothlite 仓库根目录运行');
   process.exit(2);
 }
 

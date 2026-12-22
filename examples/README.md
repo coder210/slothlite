@@ -1,7 +1,7 @@
-# SlothLite 多语言示例：同一款游戏的 4 种写法
+# slothlite 多语言示例：同一款游戏的 4 种写法
 
 本目录有 **4 个功能完全相同的可运行示例**，分别用 C++ / C# / Lua / JavaScript 写成，
-用来对照「同一套 SlothLite API，在不同脚本后端下的写法差异」。
+用来对照「同一套 slothlite API，在不同脚本后端下的写法差异」。
 
 > 这份 README 同时是**交接任务书**：记录目标、现状、约定与验证方式。
 > 接手前请先读完第 1、2、6 节。
@@ -14,7 +14,7 @@
 
 | 目录 | 语言 | 业务逻辑写在哪 | 宿主 |
 |---|---|---|---|
-| `cpp/` | C++ | 编译成原生 DLL，通过宿主注入的 `SlothApi` 函数指针表调 SlothLite | 无脚本 VM，native plugin |
+| `cpp/` | C++ | 编译成原生 DLL，通过宿主注入的 `SlothApi` 函数指针表调 slothlite | 无脚本 VM，native plugin |
 | `csharp/` | C# | `SlothGame.dll`（.NET 程序集） | `modules/cs`（CoreCLR 嵌入） |
 | `lua/` | Lua | `*.lua` | `modules/lua`（Lua 5.4） |
 | `js/` | JavaScript | `*.js` | `modules/js`（duktape） |
@@ -66,7 +66,7 @@ Emscripten 的 `--preload-file` 在**链接期**就要读到源文件，而桌�
 - 缺资源（图片/字体）时退化为纯色矩形 + 关闭文字，不得崩溃。
 
 **允许不同的部分**：各语言的 API 形状没法完全一样——C# 侧有 `Sloth.Draw.fill_rect`
-这种便利包装，Lua/JS 侧是 SlothLite 原生 `sloth.r2d.rectangle`。功能等价即可，
+这种便利包装，Lua/JS 侧是 slothlite 原生 `sloth.r2d.rectangle`。功能等价即可，
 不追求逐行同构。
 
 ## 3. 目录约定
@@ -105,7 +105,7 @@ CI 的 `Verify relative assets from foreign CWD` 就是为此设的门禁。
 已经相对 APK 的 `assets/` 根，写成 `assets/foo` 会去找 `assets/assets/foo`；
 `joy_topdown_template` 也是这套布局。`coreclr.dll` 是原生库，仍留在 exe 旁
 由系统加载器查找，不进资源根。
-VS 里 `src` 筛选器是本示例的游戏代码，注入的 SlothLite 引擎源码统一收在 `sloth\...` 下。
+VS 里 `src` 筛选器是本示例的游戏代码，注入的 slothlite 引擎源码统一收在 `sloth\...` 下。
 
 > **平台边界**：由 `SLOTH_GAME_STATIC` 选择构建形态（`-DSLOTH_GAME_STATIC=ON/OFF`），
 > iOS / wasm 默认开启。动态形态下桌面用 `SDL_LoadObject` 从 `cpp/` 加载；
@@ -306,7 +306,7 @@ C# 是强类型包装 `Sloth.Core.App.GetTicks()`（返回 `Window` / `R2d` / `F
 ## 7. 构建与验证
 
 ```powershell
-# 在 SlothLite 仓根目录
+# 在 slothlite 仓根目录
 cmake -S . -B build
 cmake --build build --config Release
 
@@ -351,8 +351,8 @@ $env:SDL_VIDEODRIVER="dummy"
 
 ## 8. 接手须知
 
-1. **SlothLite 是独立仓**（`https://github.com/coder210/SlothLite.git`），本示例在它的
-   `examples/` 下。改动要在 SlothLite 仓提交推送。
+1. **slothlite 是独立仓**（`https://github.com/coder210/slothlite.git`），本示例在它的
+   `examples/` 下。改动要在 slothlite 仓提交推送。
 2. **不要为了示例改引擎**：例子只调 `include/sloth/*.h` 与 `modules/*/sloth_*.h` 的
    公开接口。确实缺能力时，先在本文件第 5 节记一笔再决定。
 3. **三个生成物门禁**：`node api/tools/gen_bindings.js --check` 必须通过；

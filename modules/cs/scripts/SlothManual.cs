@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-// SlothLite 唯一的手写 C# 绑定文件。
+// slothlite 唯一的手写 C# 绑定文件。
 //
 // 除本文件外，所有 Sloth.<域>.<类>.<方法> 都来自 IDL 生成（Api.generated.cs，
 // 由 api/tools/gen_bindings.js 产出）。这里只保留生成链路覆盖不了的两类：
@@ -51,7 +51,7 @@ namespace Sloth
             try
             {
                 void* fn = s_lookup(p);
-                if (fn == null) throw new EntryPointNotFoundException("SlothLite internal call not registered: " + name);
+                if (fn == null) throw new EntryPointNotFoundException("slothlite internal call not registered: " + name);
                 return fn;
             }
             finally

@@ -1,5 +1,5 @@
 /* ============================================================
- * SlothLite 示例 · C++ 游戏 DLL（native plugin 版）
+ * slothlite 示例 · C++ 游戏 DLL（native plugin 版）
  *
  * 480x320 顶视角小游戏，与 csharp / lua / js 三个示例功能完全相同：
  *   Menu → Play（WASD 移动 / Space 射击 / 敌人追击 / 碰撞掉血）→ GameOver
@@ -931,7 +931,7 @@ static void game_shutdown(void* game)
 
     if (g->img_player.h) g_api->ImageDestroy(g_api->ctx, g->img_player);
     if (g->img_enemy.h)  g_api->ImageDestroy(g_api->ctx, g->img_enemy);
-    /* font 由 SlothLite 内部缓存管理，这里不显式销毁（与 C# 侧一致：句柄随进程退出回收） */
+    /* font 由 slothlite 内部缓存管理，这里不显式销毁（与 C# 侧一致：句柄随进程退出回收） */
 
     if (g->r2d.h)    g_api->R2dDestroy(g_api->ctx, g->r2d);
     if (g->window.h) g_api->DestroyWindow(g_api->ctx, g->window);

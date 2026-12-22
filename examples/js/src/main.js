@@ -1,12 +1,12 @@
 /* ============================================================
- * SlothLite 示例 · JavaScript(duktape) 版
+ * slothlite 示例 · JavaScript(duktape) 版
  *
  * 与 cpp / csharp / lua 三个示例功能完全相同：
  *   Menu → Play（WASD 移动 / Space 射击 / 敌人追击 / 碰撞掉血）→ GameOver
  *
  * 与 Lua 版的两点差异（都是 jsclib 旧胶水的现状，不改引擎）：
  *   1. 模块是**全局对象** r2d / window / keyboard / console，不是 sloth.r2d；
- *      只有生命周期回调挂在全局 SlothLite 对象上（jsx_call_sloth 走这条路）。
+ *      只有生命周期回调挂在全局 slothlite 对象上（jsx_call_sloth 走这条路）。
  *   2. r2d 表里没有图片相关函数（new_image / draw_image / draw_image_ex）。
  *      当前示例已全量改走生成链路：用 Sloth.R2d.Image.Create + Sloth.R2d.Image.DrawRect 画
  *      真实贴图（全标量版，srcrect 固定 NULL），加载失败才退回同尺寸色块。
@@ -521,7 +521,7 @@ function smokeAfterTick() {
     quit = true;
 }
 
-/* ---------------- SlothLite 回调 ---------------- */
+/* ---------------- slothlite 回调 ---------------- */
 sloth.init = function () {
     win = Sloth.Core.Window.Create("SlothLite JS Topdown", W, H);
     ren = Sloth.R2d.R2dRenderer.Create(win);

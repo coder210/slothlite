@@ -1,5 +1,5 @@
 /* ============================================================
- * SlothLite 示例 · C++ 薄宿主（native plugin 模板）
+ * slothlite 示例 · C++ 薄宿主（native plugin 模板）
  *
  * 这里没有游戏逻辑：窗口、场景、物理、绘制全在 game.cpp 里。
  * 宿主只做五件事：
@@ -252,7 +252,7 @@ void SDL_AppQuit(void* appstate, SDL_AppResult result)
     (void)appstate;
     (void)result;
 
-    /* 先让游戏侧释放全部 SlothLite 句柄，再卸载 DLL（静态形态 g_lib 为 NULL，
+    /* 先让游戏侧释放全部 slothlite 句柄，再卸载 DLL（静态形态 g_lib 为 NULL，
      * 自然跳过卸载）；顺序反了会留下悬空调用 */
     if (g_hooks && g_hooks->shutdown) g_hooks->shutdown(g_hooks->game);
     g_hooks = NULL;

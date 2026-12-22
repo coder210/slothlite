@@ -1,4 +1,4 @@
-# SlothLite 绑定 API 契约（P0 / P1 / P2）
+# slothlite 绑定 API 契约（P0 / P1 / P2）
 
 这里放**一份与脚本语言无关的接口清单**，以及维护它的工具。目标是让 Lua / JS / C#
 三个后端共用同一套对象模型、方法名、参数与所有权规则。
@@ -43,7 +43,7 @@
 ## 公开 API 命名规范（P0 起，分阶段迁移）
 
 **目标格式**：`SLOTH_<域>_<动作>[_宾语]`，全小写下划线，例如
-`sloth_core_create_window`、`sloth_net_create_server`。`SlothLite` 是项目命名空间，
+`sloth_core_create_window`、`sloth_net_create_server`。`slothlite` 是项目命名空间，
 `<域>` 必须取自 `api/tools/naming.js` 的封闭白名单 `DOMAINS`（唯一真相源，
 新增域要改它并评审）。
 
@@ -385,7 +385,7 @@ public 签名只有 `string`，不出现 `byte*` / `IntPtr`。vtable 不收录 `
 （`isRetType` 排除），与 `const char*` 入参的处理一致。两条暂未开放：
 `sloth_core_get_clipboard_text`（返回 `malloc` 内存但没有配套 free，绑定层无法表达
 所有权）、`sloth_r2d_spine_asset_data`（返回 spine-c 的 `spSkeletonData*`，没有
-任何 SlothLite API 消费它）。
+任何 slothlite API 消费它）。
 
 ### 无类型指针（`sloth_raw_p` / `sloth_const_raw_p`）
 
@@ -447,7 +447,7 @@ SDL GPU 对象（`load_shader` / `create_pipeline` / `create_*_texture` / `creat
                                               ↓
                                      thunks_generated.c
                                               ↓
-                    sloth_obj（句柄 / refcount / dtor）→ 真正的 SlothLite C API
+                    sloth_obj（句柄 / refcount / dtor）→ 真正的 slothlite C API
 ```
 
 **1178 条 `status:on`**（`sloth.idl` 共 1191 条，`--scan` 的 `open` 即 on 的条数）：
@@ -460,7 +460,7 @@ SDL GPU 对象（`load_shader` / `create_pipeline` / `create_*_texture` / `creat
 
 `sloth_api_selftest()` 对**每一条**开放的 API 故意传错 `argc` 调一次
 `sloth_api_call()`，验证它确实注册在表里且参数守卫生效。thunk 第一行就返回，
-不会执行任何 SlothLite 业务函数，因此批量开放有副作用 / 需要上下文的 API 也不会在
+不会执行任何 slothlite 业务函数，因此批量开放有副作用 / 需要上下文的 API 也不会在
 自检里被真的调用。此外保留 L0 标量往返、create→句柄、句柄参数解引用、错误
 type tag 被拒绝、`release` 后自动析构与计数配平、失效句柄不可复用等深度自检。
 宿主只在 `--smoke` 时调用它，输出 `[api] selftest PASS`。
@@ -484,7 +484,7 @@ type tag 被拒绝、`release` 后自动析构与计数配平、失效句柄不�
 Sloth.Core.App.GetTicks()   ← 三端同名、同参数顺序
   → 后端薄适配（cs: api_generated.c / lua: lapi.c / js: japi.c）
   → sloth_api_call() / e->fn（按注册表）
-  → thunks_generated.c：真正的 SlothLite C API + sloth_obj 句柄
+  → thunks_generated.c：真正的 slothlite C API + sloth_obj 句柄
 ```
 
 Lua / JS 的适配层遍历 `sloth_thunks_table()` 直接注册，**不需要为每条 API 生成
@@ -650,7 +650,7 @@ node third_party/sloth/api/tools/gen_bindings.js --check
   而不是单个对象，参数个数与 `sloth.h` 不一致；三端仍同名、同顺序、同类型。
   展开后参数个数受 `LUAX_MAX_ARGS` / `JSAPI_MAX_ARGS`（32）限制。要恢复「脚本传一个
   对象」需引入 `SLOTH_V_RECORD` 与字段 schema，见主仓 `HANDOFF.md` 第 8 节。
-- 出参用「bundle 句柄」：thunk 堆上分配 `sloth_out_<api>_t` 并注册为 SlothLite 句柄，
+- 出参用「bundle 句柄」：thunk 堆上分配 `sloth_out_<api>_t` 并注册为 slothlite 句柄，
   cs 适配层逐字段读 accessor 后立刻 `Release`；脚本侧只看到普通 `out` 参数。
   标量出参（`int*` / `float*` / `uint8_t*` …）自动识别；**结构体指针出参必须用 IDL 的
   `outStruct` 人工点名**——`T*` 同样可能是只读视图（`sloth_r2d_animation_draw` 的

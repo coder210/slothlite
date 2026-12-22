@@ -1,4 +1,4 @@
-# SlothLite
+# slothlite
 This is an easy game framework.
 
 ## 目录
@@ -37,7 +37,7 @@ This is an easy game framework.
 
 ## 脚本模块
 
-SlothLite 本身不带脚本运行时，语言后端按需启用。`-DSLOTH_BUILD_EXAMPLES=ON` 时
+slothlite 本身不带脚本运行时，语言后端按需启用。`-DSLOTH_BUILD_EXAMPLES=ON` 时
 会按示例实际需要自动勾选 `SLOTH_MODULE_LUA` / `SLOTH_MODULE_JS` / `SLOTH_MODULE_CS`
 （探测到 CLR 才含 cs），不需要再手动勾：
 
@@ -48,9 +48,9 @@ sloth_add_sources(${TARGET_NAME} MODULES lua js)   # 需要 C# 再加 cs
 
 - 三个模块遵循同一契约：各自的 `CMakeLists.txt` 提供 `sloth_module_<name>`（INTERFACE），
   源码经 `target_sources(INTERFACE)` 直接编入调用方 target，不建库、不产 DLL/LIB。
-  三个模块统一分两层：`bindings/` 放「把 SlothLite C API 暴露给该语言」的 C 侧胶水，
+  三个模块统一分两层：`bindings/` 放「把 slothlite C API 暴露给该语言」的 C 侧胶水，
   `scripts/` 放语言侧源码（cs 的 `*.cs`；lua/js 以后按需建立同名目录），
-  根目录只放运行时宿主、模块契约与构建入口；模块内只放 SlothLite 自己的代码。
+  根目录只放运行时宿主、模块契约与构建入口；模块内只放 slothlite 自己的代码。
   第三方 VM 源码在 `external/`，预编译运行时在 `runtimes/`（详见两个目录的 README）。
 - 未启用的模块仍提供 `INTERFACE` 目标，只暴露头文件路径；实现由模块自带的
   `stub.c` 编译出的空函数承担，`luax_*` / `jsx_*` / `csx_*`

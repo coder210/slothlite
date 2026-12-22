@@ -1,5 +1,5 @@
 /* ============================================================
- * SlothLite 示例 · C# 版宿主
+ * slothlite 示例 · C# 版宿主
  *
  * C++ 侧只做窗口 / 主循环 / 事件泵 / 渲染帧边界，游戏逻辑全在
  * SlothGame.dll（game/ 玩法 + runtime/ 骨架 + test/ 冒烟脚本）。
@@ -130,7 +130,7 @@ static bool setup_clr_dirs(void)
     }
     /* SLOTH_CLR_LIB_DIR 由 csx.c 的 Android mono embedding 读取，传给
      * mono_set_assemblies_path 定位 BCL/SlothGame.dll/Sloth.dll；
-     * MONO_PATH / MONO_LIB_DIR 保留给上游 SlothLite 代码，都指向同一解包目录。 */
+     * MONO_PATH / MONO_LIB_DIR 保留给上游 slothlite 代码，都指向同一解包目录。 */
     setenv("SLOTH_CLR_LIB_DIR", pref, 1);
     setenv("MONO_PATH", pref, 1);
     setenv("MONO_LIB_DIR", pref, 1);
