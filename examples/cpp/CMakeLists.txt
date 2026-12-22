@@ -64,6 +64,8 @@ else()
     add_executable(example_cpp ${_host_sources})
 endif()
 target_link_libraries(example_cpp PRIVATE sloth::all)
+# Windows 下把 logo 编进 exe（Android 的 libmain.so / iOS / wasm 自动跳过）
+sloth_attach_executable_icon(example_cpp)
 target_include_directories(example_cpp PRIVATE
     "${SLOTH_ROOT}/api"
     "${CMAKE_CURRENT_LIST_DIR}/src")

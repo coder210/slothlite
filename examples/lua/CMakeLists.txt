@@ -23,6 +23,8 @@ else()
     add_executable(example_lua ${_game_sources})
 endif()
 target_link_libraries(example_lua PRIVATE sloth::all)
+# Windows 下把 logo 编进 exe（Android 的 libmain.so / iOS / wasm 自动跳过）
+sloth_attach_executable_icon(example_lua)
 
 add_custom_command(TARGET example_lua POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory

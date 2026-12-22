@@ -1,3 +1,5 @@
+<p align="center"><img src="slothlite-icon.png" alt="slothlite" width="120" height="120"></p>
+
 # slothlite
 This is an easy game framework.
 

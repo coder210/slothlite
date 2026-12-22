@@ -252,3 +252,32 @@ function(sloth_ide_source_groups)
         source_group(TREE "${_sloth_tree}" PREFIX "sloth" FILES ${_under_root})
     endif()
 endfunction()
+
+# ------------------------------------------------------------ Windows 可执行文件图标
+# 把仓根的 slothlite-icon.ico 编进 PE 的 .rsrc 段：资源管理器、任务栏、文件属性
+# 面板才会显示 logo。SDL_SetWindowIcon 只管窗口，改不了 exe 自身。
+#
+# 只对 Windows 可执行文件生效：Android 出的是 libmain.so（图标走 APK 的
+# mipmap-*），iOS / wasm 没有 PE 资源，直接返回。
+#
+# .rc 在配置期生成到调用方构建目录，ICON 写绝对路径：rc.exe 对相对路径的解析
+# 取决于 CWD / INCLUDE，命令行构建与 IDE 构建并不一致。
+function(sloth_attach_executable_icon _target)
+    if(NOT WIN32 OR EMSCRIPTEN OR ANDROID)
+        return()
+    endif()
+    get_property(_root GLOBAL PROPERTY SLOTH_ROOT_DIR)
+    if(NOT _root)
+        set(_root "${SLOTH_ROOT}")
+    endif()
+    set(_ico "${_root}/slothlite-icon.ico")
+    if(NOT EXISTS "${_ico}")
+        message(WARNING "sloth_attach_executable_icon: 缺图标 ${_ico}")
+        return()
+    endif()
+    file(TO_NATIVE_PATH "${_ico}" _ico_native)
+    set(_rc "${CMAKE_CURRENT_BINARY_DIR}/${_target}_icon.rc")
+    file(WRITE "${_rc}" "1 ICON DISCARDABLE \"${_ico_native}\"\n")
+    target_sources(${_target} PRIVATE "${_rc}")
+    source_group("Resource Files" FILES "${_rc}")
+endfunction()

@@ -30,6 +30,8 @@ else()
     add_executable(example_csharp ${_game_sources})
 endif()
 target_link_libraries(example_csharp PRIVATE sloth::all)
+# Windows 下把 logo 编进 exe（Android 的 libmain.so / iOS / wasm 自动跳过）
+sloth_attach_executable_icon(example_csharp)
 
 # ---- C# 程序集：dotnet build 产出 SlothGame.dll + Sloth.dll ----
 set(_cs_out  "${CMAKE_BINARY_DIR}/csharp")
