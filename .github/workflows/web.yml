@@ -96,8 +96,8 @@ jobs:
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <meta charset="utf-8">
-          <title>sloth examples</title>
-          <h1>sloth examples (Web)</h1>
+          <title>SlothLite examples</title>
+          <h1>SlothLite examples (Web)</h1>
           <ul>
             <li><a href="cpp/">C++</a></li>
             <li><a href="lua/">Lua</a></li>
