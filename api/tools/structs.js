@@ -3,15 +3,15 @@
  * P2-A 试点：值类型结构体布局解析 + 「按字段展开成标量参数」。
  *
  * gen_bindings.js / emit_thunks.js / emit_cs.js 共用这一份，避免三个生成器
- * 各自解析 joy.h 的结构体。放行「叶子字段全是已知标量」的 POD 结构体；
- * 嵌套结构体（joy_circle_t 里的 joy_vec2_t center）递归展开成
+ * 各自解析 sloth.h 的结构体。放行「叶子字段全是已知标量」的 POD 结构体；
+ * 嵌套结构体（sloth_circle_t 里的 sloth_vec2_t center）递归展开成
  * center_x / center_y / radius。数组 / 指针 / 函数指针 / 未知类型仍然
  * 整条判为不可展开，保守地留给手写 thunk。
  */
 const fs = require('fs');
 const path = require('path');
 
-const JOY_DIR = path.resolve(__dirname, '..', '..');
+const SLOTH_DIR = path.resolve(__dirname, '..', '..');
 
 function stripComments(src) {
   return src
@@ -19,11 +19,11 @@ function stripComments(src) {
     .replace(/\/\/[^\n]*/g, '');
 }
 
-/* jmath.h 用宏别名定义标量：#define joy_ft_t float / #define joy_fp_t int64_t。
- * 字段类型必须归一化成生成物里可见的标准 C 类型：joy_api_vtable.h 只 include
- * stdint/stdbool/stddef，看不到别名；而且 SCALARS 不认别名会把 joy_vec2f_t /
- * joy_vec2_t / mat*.h 判成「布局不可展开」。 */
-const TYPE_ALIASES = { 'joy_ft_t': 'float', 'joy_fp_t': 'int64_t' };
+/* math.h 用宏别名定义标量：#define sloth_ft_t float / #define sloth_fp_t int64_t。
+ * 字段类型必须归一化成生成物里可见的标准 C 类型：sloth_api_vtable.h 只 include
+ * stdint/stdbool/stddef，看不到别名；而且 SCALARS 不认别名会把 sloth_vec2f_t /
+ * sloth_vec2_t / mat*.h 判成「布局不可展开」。 */
+const TYPE_ALIASES = { 'sloth_ft_t': 'float', 'sloth_fp_t': 'int64_t' };
 
 function normSpelling(t) {
   return t.replace(/\bconst\b/g, ' ')
@@ -33,7 +33,7 @@ function normSpelling(t) {
 }
 
 /* 归一化后的类型名（别名折叠成标准 C 类型，供布局/等级判定使用）。
- * 字段同时保留 srcCtype（折叠前的拼写，如 joy_fp_t），C# 侧据此把定点数
+ * 字段同时保留 srcCtype（折叠前的拼写，如 sloth_fp_t），C# 侧据此把定点数
  * 显示成 Fp 别名，而不是普通 long。 */
 function normType(t) {
   const n = normSpelling(t);
@@ -51,14 +51,14 @@ const SCALARS = new Set([
 function parseRawStructs() {
   const raw = new Map();
   /* 契约头里的值结构体也要能展开：jr2d/jr3d/jscene/jcollision 里定义了
-   * joy_ui_theme_t / joy_fov_rect / joy_ray2d_t 等，按字段展开后
+   * sloth_ui_theme_t / sloth_fov_rect / sloth_ray2d_t 等，按字段展开后
    * 才能作为「只读结构体入参 / 结构体数组元素」进入绑定。 */
   const files = [
-    'include/joy/jdefs.h', 'include/joy/jtypes.h', 'include/joy/jmath.h',
-    'src/jr2d.h', 'src/jr3d.h', 'src/jscene.h', 'src/jcollision.h', 'src/jnet.h',
+    'include/sloth/defs.h', 'include/sloth/types.h', 'include/sloth/math.h',
+    'src/sloth_r2d.h', 'src/sloth_r3d.h', 'src/sloth_scene.h', 'src/sloth_collision.h', 'src/sloth_net.h',
   ];
   for (const rel of files) {
-    const file = path.join(JOY_DIR, rel);
+    const file = path.join(SLOTH_DIR, rel);
     if (!fs.existsSync(file)) continue;
     const src = stripComments(fs.readFileSync(file, 'utf8'));
     /* 不能要求 `}` 后紧跟 `NAME;`：有一批声明写成 `} NAME_t, *NAME_p;`，
@@ -67,13 +67,13 @@ function parseRawStructs() {
     const re = /typedef\s+struct\s*\w*\s*\{([^}]*)\}\s*([A-Za-z_]\w*)/g;
     let m;
     while ((m = re.exec(src)) !== null) {
-      if (!/^joy_\w+$/.test(m[2])) continue;
+      if (!/^sloth_\w+$/.test(m[2])) continue;
       const fields = [];
       let ok = true;
       for (const part of m[1].split(';')) {
         const line = part.trim();
         if (!line) continue;
-        /* 一行多变量声明：joy_fp_t x, y, z; —— 逗号分隔的各段共享同一 ctype。
+        /* 一行多变量声明：sloth_fp_t x, y, z; —— 逗号分隔的各段共享同一 ctype。
          * 数组 / 指针 / 函数指针字段整条结构体判为不可展开。 */
         const parts = line.split(',').map(s => s.trim()).filter(Boolean);
         const fm = parts[0].match(/^(.*?)([A-Za-z_]\w*)(?:\s*\[\s*(\d+)\s*\])?\s*$/);
@@ -226,7 +226,7 @@ function canExpand(e, layouts) {
 }
 
 /* 出参 / 入参指针后面如果跟着 count/len/capacity 之类的参数，说明它是数组而不是单值。
- * 结构体指针同理：`const joy_vec2_t* points, int count` 是点数组，按单结构体展开
+ * 结构体指针同理：`const sloth_vec2_t* points, int count` 是点数组，按单结构体展开
  * 只会得到一个元素，API 却会读 count 个 → 越界。 */
 const COUNT_NAME = /(^|_)(count|num|len|size|capacity|max|n)$/i;
 function hasCountAfter(after) {
@@ -255,7 +255,7 @@ function structLayoutOf(p, layouts, after) {
 }
 
 /* IDL 人工标注 textCodepoints: [codepoints, count] 表示：脚本侧只传一个 UTF-8
- * 字符串，thunk 调 joy_core_utf8_decode_all 转成码点再调原 API。生成链路里
+ * 字符串，thunk 调 sloth_core_utf8_decode_all 转成码点再调原 API。生成链路里
  * 把它当成「const char* + 其它参数」，两级 API 的 IDL 签名保持不变。
  * 用返回「虚拟条目」的方式统一转换，避免每个生成器各自解析标注。 */
 function effectiveEntry(e) {
@@ -292,7 +292,7 @@ function effectiveEntry(e) {
   /* 裸数组入参：ABI 仍是 (T*, count) / (T*)，但 C# 侧收 T[]：
    * - arrayIn:[ptr,count] 长度由数组长度 / 每元素标量数推导，count 隐藏；
    * - fixedArrayIn:[ptr,N] 定长数组，没有长度参数。
-   * 指针本身仍按 JOY_V_STR 载体传裸地址，thunk 再 cast 回 T*。 */
+   * 指针本身仍按 SLOTH_V_STR 载体传裸地址，thunk 再 cast 回 T*。 */
   const marked = markArrayIn(e, e.arrayIn, 'dynamic') || markArrayIn(e, e.fixedArrayIn, 'fixed');
   if (marked) return marked;
   if (!Array.isArray(e.textCodepoints) || e.textCodepoints.length !== 2) return e;
@@ -301,7 +301,7 @@ function effectiveEntry(e) {
   let found = false;
   for (const p of e.params || []) {
     if (p.name === arr) {
-      /* 不能叫 text：joy_r2d_text_update 已有一个 Jtext 形参叫 text。 */
+      /* 不能叫 text：sloth_r2d_text_update 已有一个 Jtext 形参叫 text。 */
       params.push({ name: 'text_utf8', ctype: 'char*', isConst: true, cpText: true });
       found = true;
     } else if (p.name !== cnt) {
@@ -347,7 +347,7 @@ function arrayElemInfo(p, layouts) {
   if (!f || !f.length) return null;
   const t0 = f[0].ctype;
   if (!f.every(x => x.ctype === t0)) return null;
-  /* 全体叶子拼写一致时保留原始拼写（如 joy_fp_t），C# 侧据此显示 Fp[]。 */
+  /* 全体叶子拼写一致时保留原始拼写（如 sloth_fp_t），C# 侧据此显示 Fp[]。 */
   const s0 = f[0].srcCtype;
   const elemSrcCtype = f.every(x => x.srcCtype === s0) ? s0 : undefined;
   return { base, elemCtype: t0, elemSrcCtype, n: f.length, leaves: f };

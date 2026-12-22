@@ -1,6 +1,6 @@
 using System;
 
-namespace JoyGame
+namespace SlothGame
 {
     internal sealed class Enemy
     {

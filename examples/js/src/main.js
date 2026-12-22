@@ -1,17 +1,17 @@
 /* ============================================================
- * joy 示例 · JavaScript(duktape) 版
+ * SlothLite 示例 · JavaScript(duktape) 版
  *
  * 与 cpp / csharp / lua 三个示例功能完全相同：
  *   Menu → Play（WASD 移动 / Space 射击 / 敌人追击 / 碰撞掉血）→ GameOver
  *
  * 与 Lua 版的两点差异（都是 jsclib 旧胶水的现状，不改引擎）：
- *   1. 模块是**全局对象** r2d / window / keyboard / console，不是 joy.r2d；
- *      只有生命周期回调挂在全局 joy 对象上（jsx_call_joy 走这条路）。
+ *   1. 模块是**全局对象** r2d / window / keyboard / console，不是 sloth.r2d；
+ *      只有生命周期回调挂在全局 SlothLite 对象上（jsx_call_sloth 走这条路）。
  *   2. r2d 表里没有图片相关函数（new_image / draw_image / draw_image_ex）。
- *      当前示例已全量改走生成链路：用 Joy.R2d.Image.Create + Joy.R2d.Image.DrawRect 画
+ *      当前示例已全量改走生成链路：用 Sloth.R2d.Image.Create + Sloth.R2d.Image.DrawRect 画
  *      真实贴图（全标量版，srcrect 固定 NULL），加载失败才退回同尺寸色块。
  *
- * 宿主（../main.cpp）只往这里推：joy.init / joy.update(dt) / joy.draw / joy.frame_end。
+ * 宿主（../main.cpp）只往这里推：sloth.init / sloth.update(dt) / sloth.draw / sloth.frame_end。
  * ============================================================ */
 
 var W = 480, H = 320;
@@ -94,35 +94,35 @@ function down(sc) { return nowKeys[sc] === true; }
 function pressed(sc) { return nowKeys[sc] === true && prevKeys[sc] !== true; }
 
 /* ---------------- 绘制辅助（全部走生成链路） ----------------
- * 窗口、渲染、矩形、直线、字体、文字都走 Joy.<域>.<类>.<方法>，
+ * 窗口、渲染、矩形、直线、字体、文字都走 Sloth.<域>.<类>.<方法>，
  * 不再用 r2d / window 那套旧手写胶水。
- * 唯一仍走旧胶水的是输入：joy.keypressed / joy.keyreleased 事件回调不在 IDL 里。 */
+ * 唯一仍走旧胶水的是输入：sloth.keypressed / sloth.keyreleased 事件回调不在 IDL 里。 */
 
 function setColor(r, g, b, a) {
-    Joy.R2d.R2dRenderer.SetColorf(ren, r / 255.0, g / 255.0, b / 255.0,
+    Sloth.R2d.R2dRenderer.SetColorf(ren, r / 255.0, g / 255.0, b / 255.0,
                    (a === undefined ? 255 : a) / 255.0);
 }
 
 function fill(x, y, w, h, r, g, b, a) {
     setColor(r, g, b, a);
-    Joy.R2d.Shape.DrawRectangle(ren, "fill", x, y, w, h);
+    Sloth.R2d.Shape.DrawRectangle(ren, "fill", x, y, w, h);
 }
 
 function stroke(x, y, w, h, r, g, b, a) {
     setColor(r, g, b, a);
-    Joy.R2d.Shape.DrawRectangle(ren, "line", x, y, w, h);
+    Sloth.R2d.Shape.DrawRectangle(ren, "line", x, y, w, h);
 }
 
-// *_f 系列参数是归一化比例（joy_r2d_fpx 会乘窗口宽高），这里传的是像素坐标，
-// 必须用非 _f 的 Joy.R2d.Shape.DrawLine，否则网格线会被放大到屏幕外。
+// *_f 系列参数是归一化比例（sloth_r2d_fpx 会乘窗口宽高），这里传的是像素坐标，
+// 必须用非 _f 的 Sloth.R2d.Shape.DrawLine，否则网格线会被放大到屏幕外。
 function drawLine(x1, y1, x2, y2, r, g, b, a) {
     setColor(r, g, b, a);
-    Joy.R2d.Shape.DrawLine(ren, x1, y1, x2, y2);
+    Sloth.R2d.Shape.DrawLine(ren, x1, y1, x2, y2);
 }
 
 function text(s, x, y, r, g, b) {
     if (!hasFont) return;
-    Joy.R2d.Text.Printx(ren, fontSmall, s,
+    Sloth.R2d.Text.Printx(ren, fontSmall, s,
                   r === undefined ? 232 : r,
                   g === undefined ? 236 : g,
                   b === undefined ? 245 : b, 255, x, y);
@@ -137,7 +137,7 @@ function textCenter(s, cx, cy, big, r, g, b) {
     var f = big ? fontBig : fontSmall;
     var size = big ? 22 : 12;
     var w = textWidth(s, size);
-    Joy.R2d.Text.Printx(ren, f, s,
+    Sloth.R2d.Text.Printx(ren, f, s,
                   r === undefined ? 232 : r,
                   g === undefined ? 236 : g,
                   b === undefined ? 245 : b, 255,
@@ -146,11 +146,11 @@ function textCenter(s, cx, cy, big, r, g, b) {
 
 var imgPlayer, imgEnemy;
 
-// Joy.R2d.Image.DrawRect 是全标量版（srcrect 固定 NULL 表示整张图），绕开了
-// joy_rect_t* 无法进 joy_value 的 L3 限制；句柄为空时退回同尺寸色块。
+// Sloth.R2d.Image.DrawRect 是全标量版（srcrect 固定 NULL 表示整张图），绕开了
+// sloth_rect_t* 无法进 sloth_value 的 L3 限制；句柄为空时退回同尺寸色块。
 function sprite(img, cx, cy, size, r, g, b) {
     if (img) {
-        Joy.R2d.Image.DrawRect(ren, img, cx - size * 0.5, cy - size * 0.5, size, size);
+        Sloth.R2d.Image.DrawRect(ren, img, cx - size * 0.5, cy - size * 0.5, size, size);
     } else {
         fill(cx - size * 0.5, cy - size * 0.5, size, size, r, g, b);
     }
@@ -166,13 +166,13 @@ var FONT_CANDIDATES = [
 /* 贴图由 CMake 部署到 sprites/；加载失败时兜住 duk_error，
  * 让 sprite 退回色块而不是中断整个脚本。 */
 function tryImage(path) {
-    try { return Joy.R2d.Image.Create(ren, path); } catch (e) { return null; }
+    try { return Sloth.R2d.Image.Create(ren, path); } catch (e) { return null; }
 }
 
 function loadAssets() {
     /* 生成链路的 handle 在脚本层无法判空，只认仓内自带的那份字体 */
-    fontSmall = Joy.R2d.Font.Create(FONT_CANDIDATES[0], 12);
-    fontBig = Joy.R2d.Font.Create(FONT_CANDIDATES[0], 22);
+    fontSmall = Sloth.R2d.Font.Create(FONT_CANDIDATES[0], 12);
+    fontBig = Sloth.R2d.Font.Create(FONT_CANDIDATES[0], 22);
     hasFont = true;
     imgPlayer = tryImage("sprites/player.png");
     imgEnemy = tryImage("sprites/enemy.png");
@@ -367,8 +367,8 @@ function renderMenu() {
     for (var y = 0; y <= H; y += 32) drawLine(0, y, W, y, 26, 30, 42);
 
     sprite(imgPlayer, cx, H * 0.5 - 74, 34, 90, 200, 140);
-    textCenter("JOY JS TOPDOWN", cx, H * 0.5 - 26, true, 120, 220, 255);
-    textCenter("JavaScript + joy engine", cx, H * 0.5 + 4, false, 150, 160, 180);
+    textCenter("SlothLite JS TOPDOWN", cx, H * 0.5 - 26, true, 120, 220, 255);
+    textCenter("JavaScript + SlothLite engine", cx, H * 0.5 + 4, false, 150, 160, 180);
 
     if (Math.floor(S.frame / 30) % 2 === 0) {
         textCenter("Enter / Space to start", cx, H * 0.5 + 44, false, 255, 226, 140);
@@ -521,25 +521,25 @@ function smokeAfterTick() {
     quit = true;
 }
 
-/* ---------------- joy 回调 ---------------- */
-joy.init = function () {
-    win = Joy.Core.Window.Create("Joy JS Topdown", W, H);
-    ren = Joy.R2d.R2dRenderer.Create(win);
-    // 对齐 joy_topdown_template/logical_presentation.h 的 presentation_set_design：
-    // 覆盖 joy_r2d_create 默认的「窗口物理尺寸 + STRETCH」，否则 Android 全屏下
+/* ---------------- SlothLite 回调 ---------------- */
+sloth.init = function () {
+    win = Sloth.Core.Window.Create("SlothLite JS Topdown", W, H);
+    ren = Sloth.R2d.R2dRenderer.Create(win);
+    // 对齐 sloth_topdown_template/logical_presentation.h 的 presentation_set_design：
+    // 覆盖 sloth_r2d_create 默认的「窗口物理尺寸 + STRETCH」，否则 Android 全屏下
     // 按 480x320 绘制只占屏幕一角。LETTERBOX 等比缩放居中、不拉伸。
-    Joy.R2d.R2dRenderer.SetLogicalPresentationMode(ren, W, H, 2); // JOY_EXAMPLE_PRESENTATION_LETTERBOX
+    Sloth.R2d.R2dRenderer.SetLogicalPresentationMode(ren, W, H, 2); // SLOTH_EXAMPLE_PRESENTATION_LETTERBOX
 
     loadAssets();
     enterMenu();
 };
 
-joy.frame_begin = function () {
+sloth.frame_begin = function () {
     if (!(SMOKE_FRAMES > 0)) return;
     smokeBeforeTick();
 };
 
-joy.update = function (dt) {
+sloth.update = function (dt) {
     S.frame++;
 
     for (var i = 0; i < TRACKED.length; i++) {
@@ -553,31 +553,31 @@ joy.update = function (dt) {
     else updateOver();
 };
 
-joy.draw = function () {
+sloth.draw = function () {
     var bg = (S.scene === "over") ? [14, 12, 18] : [16, 18, 26];
-    /* Joy.R2d.R2dRenderer.Begin 用「当前颜色」清屏，所以先设清屏色再 begin */
-    Joy.R2d.R2dRenderer.SetColorf(ren, bg[0] / 255.0, bg[1] / 255.0, bg[2] / 255.0, 1.0);
-    Joy.R2d.R2dRenderer.Begin(ren);
+    /* Sloth.R2d.R2dRenderer.Begin 用「当前颜色」清屏，所以先设清屏色再 begin */
+    Sloth.R2d.R2dRenderer.SetColorf(ren, bg[0] / 255.0, bg[1] / 255.0, bg[2] / 255.0, 1.0);
+    Sloth.R2d.R2dRenderer.Begin(ren);
 
     if (S.scene === "menu") renderMenu();
     else if (S.scene === "play") renderPlay();
     else renderOver();
 
-    Joy.R2d.R2dRenderer.End(ren);
+    Sloth.R2d.R2dRenderer.End(ren);
 };
 
-joy.frame_end = function () {
+sloth.frame_end = function () {
     for (var i = 0; i < TRACKED.length; i++) scripted[TRACKED[i]] = false;
     if (!(SMOKE_FRAMES > 0)) return;
     smokeAfterTick();
 };
 
-joy.keypressed = function (key, sc) { if (sc !== undefined) keys[sc] = true; };
-joy.keyreleased = function (key, sc) { if (sc !== undefined) keys[sc] = false; };
-joy.mousepressed = function (x, y, b) { if (b === 1) mouseLeft = true; };
-joy.mousereleased = function (x, y, b) { if (b === 1) mouseLeft = false; };
+sloth.keypressed = function (key, sc) { if (sc !== undefined) keys[sc] = true; };
+sloth.keyreleased = function (key, sc) { if (sc !== undefined) keys[sc] = false; };
+sloth.mousepressed = function (x, y, b) { if (b === 1) mouseLeft = true; };
+sloth.mousereleased = function (x, y, b) { if (b === 1) mouseLeft = false; };
 
-joy.shutdown = function () {
+sloth.shutdown = function () {
     /* 句柄由 duktape finalizer 统一释放；
        显式 destroy 会被 finalizer 再释放一次（双重释放）。 */
 };

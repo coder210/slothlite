@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace JoyGame
+namespace SlothGame
 {
     /// <summary>最小可玩玩法：玩家移动/射击、一种追人敌人、HUD。全部逻辑在 C# 侧。</summary>
     internal sealed class PlayScene : IScene
@@ -46,7 +46,7 @@ namespace JoyGame
             _app = app;
             _player = new Player { X = app.Width * 0.5f, Y = app.Height * 0.5f };
             _spawnTimer = app.Smoke ? 1.5f : 1.0f;
-            Joy.Host.log("[scene] Play");
+            Sloth.Host.log("[scene] Play");
 
             if (app.Smoke)
             {

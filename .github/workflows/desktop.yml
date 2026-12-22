@@ -94,7 +94,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          dotnet restore examples/csharp/JoyGame.csproj 2>&1 | tee restore.log
+          dotnet restore examples/csharp/SlothGame.csproj 2>&1 | tee restore.log
 
       # 一次 --parallel 编四个 target 时，各 target 的 POST_BUILD 会同时写
       # 同一个 Release/ 资源根（csharp 还会 remove_directory Release/lib），
@@ -127,7 +127,7 @@ jobs:
           else
             fxr=libhostfxr.so; policy=libhostpolicy.so; clr=libcoreclr.so
           fi
-          for f in "$fxr" "$policy" "$clr" JoyGame.runtimeconfig.json JoyGame.deps.json; do
+          for f in "$fxr" "$policy" "$clr" SlothGame.runtimeconfig.json SlothGame.deps.json; do
             test -e "$out/$f" || { echo "::error::self-contained runtime missing: $f"; exit 1; }
           done
           # 桌面部署**完整**运行时：曾按 30 个白名单裁剪到 48.6MB，但缺口只在
@@ -262,10 +262,10 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: joy-examples-${{ matrix.os }}
+          name: sloth-examples-${{ matrix.os }}
           # RUNTIME / LIBRARY 输出目录统一为 build/examples/Release/，它同时
           # 就是运行期资源根：四个 exe + fonts/ sprites/ scripts/ cpp/ lib/
-          # + JoyGame.dll + coreclr.dll 或 libcoreclr.so|.dylib 与 libSystem.*
+          # + SlothGame.dll + coreclr.dll 或 libcoreclr.so|.dylib 与 libSystem.*
           # shim + libSDL3.so.0|libSDL3.0.dylib（路径不带 assets/ 前缀）。
           path: build/examples/Release/**
           if-no-files-found: error
@@ -287,18 +287,18 @@ jobs:
           {
             (grep -nE 'error:|fatal error:|undefined reference|ninja: build stopped|CMake Error|error MSB|error LNK|Error [0-9]+' "${present[@]}" || true) | head -30
             tail -n 12 <(cat "${present[@]}")
-          } > /tmp/joy-errors.txt
+          } > /tmp/sloth-errors.txt
           while IFS= read -r line; do
             line="${line//%/%25}"
             line="${line//$'\r'/%0D}"
             echo "::error::$line"
-          done < /tmp/joy-errors.txt
+          done < /tmp/sloth-errors.txt
 
       - name: Upload logs on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: joy-examples-logs-${{ matrix.os }}
+          name: sloth-examples-logs-${{ matrix.os }}
           path: |
             *.log
             build/examples/Testing/Temporary/*.log

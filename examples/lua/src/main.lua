@@ -1,16 +1,16 @@
 -- ============================================================
--- joy 示例 · Lua 版
+-- SlothLite 示例 · Lua 版
 --
 -- 与 cpp / csharp / js 三个示例功能完全相同：
 --   Menu → Play（WASD 移动 / Space 射击 / 敌人追击 / 碰撞掉血）→ GameOver
 --
 -- 宿主（../main.cpp）只往这里推三件事：
---   joy.init()        建窗口与渲染器（窗口归脚本管，jluax 已注册好 joy.* 表）
---   joy.update(dt)    推进一帧
---   joy.draw()        画一帧（自己 r2d.begin / end_frame）
--- 外加 joy.keypressed / joy.keyreleased / joy.mouse* 事件回调。
+--   sloth.init()        建窗口与渲染器（窗口归脚本管，luax 已注册好 Sloth.* 表）
+--   sloth.update(dt)    推进一帧
+--   sloth.draw()        画一帧（自己 r2d.begin / end_frame）
+-- 外加 sloth.keypressed / sloth.keyreleased / sloth.mouse* 事件回调。
 --
--- 输入说明：joy.keyboard.* 是「基于单个 SDL 事件」的查询（还要传 event
+-- 输入说明：sloth.keyboard.* 是「基于单个 SDL 事件」的查询（还要传 event
 -- 句柄、只认 8 个键名），不适合做游戏状态；所以这里在 keypressed /
 -- keyreleased 里自己维护按键表，与 cpp/csharp 的轮询语义等价。
 -- ============================================================
@@ -38,8 +38,8 @@ local BULLET_DAMAGE = 1
 local SPRITE_SRC = 64
 
 -- ---- 生成链路（IDL → thunks → 三端同名） ----
--- 窗口、渲染、矩形、直线、字体、文字全部走生成链路 Joy.<域>.<类>.<方法>，
--- 不再用 joy.window / joy.r2d 那套旧手写胶水。
+-- 窗口、渲染、矩形、直线、字体、文字全部走生成链路 Sloth.<域>.<类>.<方法>，
+-- 不再用 sloth.window / sloth.r2d 那套旧手写胶水。
 -- 唯一仍走旧胶水的是输入：keypressed / keyreleased 等事件回调不在 IDL 里。
 
 -- SDL_Scancode 常用键
@@ -113,32 +113,32 @@ end
 
 -- ---------------- 绘制辅助（全部走生成链路） ----------------
 local function set_color(r, g, b, a)
-    Joy.R2d.R2dRenderer.SetColorf(ren, r / 255.0, g / 255.0, b / 255.0, (a or 255) / 255.0)
+    Sloth.R2d.R2dRenderer.SetColorf(ren, r / 255.0, g / 255.0, b / 255.0, (a or 255) / 255.0)
 end
 
 local function fill(x, y, w, h, r, g, b, a)
     set_color(r, g, b, a)
-    Joy.R2d.Shape.DrawRectangle(ren, "fill", x, y, w, h)
+    Sloth.R2d.Shape.DrawRectangle(ren, "fill", x, y, w, h)
 end
 
 local function stroke(x, y, w, h, r, g, b, a)
     set_color(r, g, b, a)
-    Joy.R2d.Shape.DrawRectangle(ren, "line", x, y, w, h)
+    Sloth.R2d.Shape.DrawRectangle(ren, "line", x, y, w, h)
 end
 
--- *_f 系列参数是归一化比例（joy_r2d_fpx 会乘窗口宽高），这里传的是像素坐标，
--- 必须用非 _f 的 Joy.R2d.Shape.DrawLine，否则网格线会被放大到屏幕外。
+-- *_f 系列参数是归一化比例（sloth_r2d_fpx 会乘窗口宽高），这里传的是像素坐标，
+-- 必须用非 _f 的 Sloth.R2d.Shape.DrawLine，否则网格线会被放大到屏幕外。
 local function draw_line(x1, y1, x2, y2, r, g, b, a)
     set_color(r, g, b, a)
-    Joy.R2d.Shape.DrawLine(ren, x1, y1, x2, y2)
+    Sloth.R2d.Shape.DrawLine(ren, x1, y1, x2, y2)
 end
 
 local function text(s, x, y, r, g, b)
     if not has_font then return end
-    Joy.R2d.Text.Printx(ren, font_small, s, r or 232, g or 236, b or 245, 255, x, y)
+    Sloth.R2d.Text.Printx(ren, font_small, s, r or 232, g or 236, b or 245, 255, x, y)
 end
 
--- 生成链路里 joy_r2d_text_measurex 是 L3（int* 输出参数）尚未开放，
+-- 生成链路里 sloth_r2d_text_measurex 是 L3（int* 输出参数）尚未开放，
 -- 用字号 × 字符数近似宽度做居中
 local function text_width(s, size)
     local n = utf8.len(s) or #s
@@ -150,17 +150,17 @@ local function text_center(s, cx, cy, big, r, g, b)
     local f = big and font_big or font_small
     local size = big and 22 or 12
     local w = text_width(s, size)
-    Joy.R2d.Text.Printx(ren, f, s, r or 232, g or 236, b or 245, 255,
+    Sloth.R2d.Text.Printx(ren, f, s, r or 232, g or 236, b or 245, 255,
                   cx - w * 0.5, cy - size * 0.5)
 end
 
 local img_player, img_enemy
 
--- Joy.R2d.Image.DrawRect 是全标量版（srcrect 固定 NULL 表示整张图），绕开了
--- jrect_t* 无法进 joy_value 的 L3 限制；句柄为 nil 时退回同尺寸色块。
+-- Sloth.R2d.Image.DrawRect 是全标量版（srcrect 固定 NULL 表示整张图），绕开了
+-- jrect_t* 无法进 sloth_value 的 L3 限制；句柄为 nil 时退回同尺寸色块。
 local function sprite(img, cx, cy, size, fr, fg, fb)
     if img then
-        Joy.R2d.Image.DrawRect(ren, img, cx - size * 0.5, cy - size * 0.5, size, size)
+        Sloth.R2d.Image.DrawRect(ren, img, cx - size * 0.5, cy - size * 0.5, size, size)
     else
         fill(cx - size * 0.5, cy - size * 0.5, size, size, fr, fg, fb)
     end
@@ -174,17 +174,17 @@ local FONT_CANDIDATES = {
 }
 
 -- 贴图由 CMake 部署到 sprites/；万一加载失败，pcall 兜住 thunk 的
--- JOY_ERR_CREATE，让 sprite 退回色块而不是中断整个脚本。
+-- SLOTH_ERR_CREATE，让 sprite 退回色块而不是中断整个脚本。
 local function try_image(path)
-    local ok, h = pcall(Joy.R2d.Image.Create, ren, path)
+    local ok, h = pcall(Sloth.R2d.Image.Create, ren, path)
     return ok and h or nil
 end
 
 local function load_assets()
     -- 生成链路的 handle 是 userdata，脚本层无法判断其内部指针是否为 0，
     -- 所以只认仓内自带的那份字体（四份示例共享 assets，构建时必被拷贝）。
-    font_small = Joy.R2d.Font.Create(FONT_CANDIDATES[1], 12)
-    font_big = Joy.R2d.Font.Create(FONT_CANDIDATES[1], 22)
+    font_small = Sloth.R2d.Font.Create(FONT_CANDIDATES[1], 12)
+    font_big = Sloth.R2d.Font.Create(FONT_CANDIDATES[1], 22)
     has_font = true
     img_player = try_image("sprites/player.png")
     img_enemy = try_image("sprites/enemy.png")
@@ -397,8 +397,8 @@ local function render_menu()
     for x = 0, W, 32 do draw_line(x, 0, x, H, 26, 30, 42) end
     for y = 0, H, 32 do draw_line(0, y, W, y, 26, 30, 42) end
 
-    text_center("JOY LUA TOPDOWN", cx, H * 0.5 - 26, true, 120, 220, 255)
-    text_center("Lua script + joy engine", cx, H * 0.5 + 4, false, 150, 160, 180)
+    text_center("SlothLite LUA TOPDOWN", cx, H * 0.5 - 26, true, 120, 220, 255)
+    text_center("Lua script + SlothLite engine", cx, H * 0.5 + 4, false, 150, 160, 180)
 
     if math.floor(S.frame / 30) % 2 == 0 then
         text_center("Enter / Space to start", cx, H * 0.5 + 44, false, 255, 226, 140)
@@ -550,25 +550,25 @@ local function smoke_after_tick()
     quit = true
 end
 
--- ---------------- joy 回调 ----------------
-function joy.init()
-    win = Joy.Core.Window.Create("Joy Lua Topdown", W, H)
-    ren = Joy.R2d.R2dRenderer.Create(win)
-    -- 对齐 joy_topdown_template/logical_presentation.h 的 presentation_set_design：
-    -- 覆盖 joy_r2d_create 默认的「窗口物理尺寸 + STRETCH」，否则 Android 全屏下
+-- ---------------- SlothLite 回调 ----------------
+function sloth.init()
+    win = Sloth.Core.Window.Create("SlothLite Lua Topdown", W, H)
+    ren = Sloth.R2d.R2dRenderer.Create(win)
+    -- 对齐 sloth_topdown_template/logical_presentation.h 的 presentation_set_design：
+    -- 覆盖 sloth_r2d_create 默认的「窗口物理尺寸 + STRETCH」，否则 Android 全屏下
     -- 按 480x320 绘制只占屏幕一角。LETTERBOX 等比缩放居中、不拉伸。
-    Joy.R2d.R2dRenderer.SetLogicalPresentationMode(ren, W, H, 2) -- JOY_EXAMPLE_PRESENTATION_LETTERBOX
+    Sloth.R2d.R2dRenderer.SetLogicalPresentationMode(ren, W, H, 2) -- SLOTH_EXAMPLE_PRESENTATION_LETTERBOX
 
     load_assets()
     enter_menu()
 end
 
-function joy.frame_begin(dt)
+function sloth.frame_begin(dt)
     if not (SMOKE_FRAMES and SMOKE_FRAMES > 0) then return end
     smoke_before_tick()
 end
 
-function joy.update(dt)
+function sloth.update(dt)
     S.frame = S.frame + 1
 
     -- 输入快照：now = scripted or keys，prev = 上一帧 now
@@ -586,11 +586,11 @@ function joy.update(dt)
     end
 end
 
-function joy.draw()
+function sloth.draw()
     local bg = (S.scene == "over") and { 14, 12, 18 } or { 16, 18, 26 }
-    -- Joy.R2d.R2dRenderer.Begin 用「当前颜色」清屏，所以先设清屏色再 begin
-    Joy.R2d.R2dRenderer.SetColorf(ren, bg[1] / 255.0, bg[2] / 255.0, bg[3] / 255.0, 1.0)
-    Joy.R2d.R2dRenderer.Begin(ren)
+    -- Sloth.R2d.R2dRenderer.Begin 用「当前颜色」清屏，所以先设清屏色再 begin
+    Sloth.R2d.R2dRenderer.SetColorf(ren, bg[1] / 255.0, bg[2] / 255.0, bg[3] / 255.0, 1.0)
+    Sloth.R2d.R2dRenderer.Begin(ren)
 
     if S.scene == "menu" then
         render_menu()
@@ -600,33 +600,33 @@ function joy.draw()
         render_over()
     end
 
-    Joy.R2d.R2dRenderer.End(ren)
+    Sloth.R2d.R2dRenderer.End(ren)
 end
 
-function joy.frame_end(dt)
+function sloth.frame_end(dt)
     for _, sc in ipairs(TRACKED) do scripted[sc] = nil end
     if not (SMOKE_FRAMES and SMOKE_FRAMES > 0) then return end
     smoke_after_tick()
 end
 
-function joy.keypressed(key, sc, rep, ctrl, shift, alt)
+function sloth.keypressed(key, sc, rep, ctrl, shift, alt)
     if sc then keys[sc] = true end
 end
 
-function joy.keyreleased(key, sc)
+function sloth.keyreleased(key, sc)
     if sc then keys[sc] = false end
 end
 
-function joy.mousepressed(x, y, b)
+function sloth.mousepressed(x, y, b)
     if b == 1 then mouse_left = true end
 end
 
-function joy.mousereleased(x, y, b)
+function sloth.mousereleased(x, y, b)
     if b == 1 then mouse_left = false end
 end
 
-function joy.shutdown()
-    -- 句柄由 Lua GC 经 __gc → joy_obj_release 统一释放。
+function sloth.shutdown()
+    -- 句柄由 Lua GC 经 __gc → sloth_obj_release 统一释放。
     -- 这里不能显式 R2dDestroy / DestroyWindow：userdata 内部还记着指针，
     -- 显式销毁后再被 GC 释放一次就是双重释放。
 end

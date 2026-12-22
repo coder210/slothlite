@@ -1,21 +1,21 @@
 # ============================================================
-# joy 四语言示例的共享构建入口
+# SlothLite 四语言示例的共享构建入口
 #
 # 四个 target：example_cpp / example_csharp / example_lua / example_js
 # 功能完全相同（见 README.md），只是业务逻辑分别用 C++ / C# / Lua / JS 写。
 #
-# 两种用法（是否启用由 joy 仓根 CMakeLists.txt 的 JOY_BUILD_EXAMPLES 决定）：
-#   1) 从 joy 仓根构建：-DJOY_BUILD_EXAMPLES=ON，根 CMakeLists 会
-#      add_subdirectory(examples)，此时 joy::all 已存在。
-#   2) 独立构建：cmake -S examples -B build/examples，本文件会自行把 joy 与
+# 两种用法（是否启用由 SlothLite 仓根 CMakeLists.txt 的 SLOTH_BUILD_EXAMPLES 决定）：
+#   1) 从 SlothLite 仓根构建：-DSLOTH_BUILD_EXAMPLES=ON，根 CMakeLists 会
+#      add_subdirectory(examples)，此时 sloth::all 已存在。
+#   2) 独立构建：cmake -S examples -B build/examples，本文件会自行把 SlothLite 与
 #      三个第三方拉进来（不经过总开关，默认就构建全部示例）。
 # ============================================================
 cmake_minimum_required(VERSION 3.16)
-project(joy_examples C CXX)
+project(sloth_examples C CXX)
 
 # 标记「examples 已被引入」：独立构建时本文件是顶层，随后会 add_subdirectory
-# (joy 根)；根 CMakeLists 靠这个标记避免再次 add_subdirectory(examples)。
-set(JOY_EXAMPLES_ACTIVE ON)
+# (SlothLite 根)；根 CMakeLists 靠这个标记避免再次 add_subdirectory(examples)。
+set(SLOTH_EXAMPLES_ACTIVE ON)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/$<CONFIG>")
 
@@ -28,7 +28,7 @@ if(NOT ANDROID)
 endif()
 
 # 打包目录要能整体搬走：所有 ELF/Mach-O 都按自身所在目录解析依赖库。
-# 这段 rpath 原先只写在 joy_examples_deploy_clr() 里（CLR 可用时才生效），
+# 这段 rpath 原先只写在 sloth_examples_deploy_clr() 里（CLR 可用时才生效），
 # 但 SDL3 shared 无论开不开 cs 模块都需要它。
 if(APPLE)
     set(CMAKE_BUILD_RPATH "@loader_path")
@@ -36,9 +36,9 @@ elseif(UNIX AND NOT ANDROID)
     set(CMAKE_BUILD_RPATH "\$ORIGIN")
 endif()
 
-set(JOY_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." CACHE PATH "joy 仓根目录")
+set(SLOTH_ROOT "${CMAKE_CURRENT_LIST_DIR}/.." CACHE PATH "SlothLite 仓根目录")
 
-# Web：照 joy_topdown_template 让 emcc 直接产出 .html。Emscripten 工具链默认
+# Web：照 sloth_topdown_template 让 emcc 直接产出 .html。Emscripten 工具链默认
 # 的 CMAKE_EXECUTABLE_SUFFIX 是 .js，只会有 example_*.js/.wasm/.data，站点
 # 没有可打开的入口页（Web CI 第二轮就卡在这里）。必须在 add_executable 之前
 # 设置，子目录会继承这个变量。
@@ -46,52 +46,52 @@ if(EMSCRIPTEN)
     set(CMAKE_EXECUTABLE_SUFFIX ".html" CACHE INTERNAL "")
 endif()
 
-if(NOT TARGET joy::all)
+if(NOT TARGET sloth::all)
     # Emscripten / iOS 不支持动态链接。msgpack 默认建 SHARED 库，wasm 上会报
     # "ADD_LIBRARY called with SHARED option but the target platform does not
     # support dynamic linking"（Web CI 首次运行就卡在这里）。
-    # joy 根 CMakeLists 与 joy_topdown_template 根 CMakeLists 都有同样的设置，
-    # 但那段只在「joy 根是顶层项目」时执行；web.yml 用 -S examples，本文件才是
+    # SlothLite 根 CMakeLists 与 sloth_topdown_template 根 CMakeLists 都有同样的设置，
+    # 但那段只在「SlothLite 根是顶层项目」时执行；web.yml 用 -S examples，本文件才是
     # 顶层，所以必须在 add_subdirectory 之前再设一次。
     if(EMSCRIPTEN OR (APPLE AND NOT CMAKE_SYSTEM_NAME MATCHES "Darwin"))
         set(BUILD_SHARED_LIBS OFF CACHE INTERNAL "")
         set(SDL_SHARED OFF)
     endif()
 
-    add_subdirectory("${JOY_ROOT}/msgpack" "${CMAKE_BINARY_DIR}/msgpack")
-    add_subdirectory("${JOY_ROOT}/spine"   "${CMAKE_BINARY_DIR}/spine")
-    add_subdirectory("${JOY_ROOT}/SDL"     "${CMAKE_BINARY_DIR}/SDL")
+    add_subdirectory("${SLOTH_ROOT}/msgpack" "${CMAKE_BINARY_DIR}/msgpack")
+    add_subdirectory("${SLOTH_ROOT}/spine"   "${CMAKE_BINARY_DIR}/spine")
+    add_subdirectory("${SLOTH_ROOT}/SDL"     "${CMAKE_BINARY_DIR}/SDL")
 
-    # ---- C# 示例需要的 CLR 开发包：默认取 joy 仓自带的 runtimes/ ----
+    # ---- C# 示例需要的 CLR 开发包：默认取 SlothLite 仓自带的 runtimes/ ----
     # 缺失时只关掉 cs 模块（csharp 示例不生成），不让 lua / js / cpp 一起失败。
     if(NOT MONO_INCLUDE_DIR OR NOT MONO_LIBRARIES)
-        set(_clr_root "${JOY_ROOT}/runtimes")
-        # 平台目录名可用 -DJOY_CLR_PLATFORM=<目录名> 覆盖（见 runtimes/README.md）。
+        set(_clr_root "${SLOTH_ROOT}/runtimes")
+        # 平台目录名可用 -DSLOTH_CLR_PLATFORM=<目录名> 覆盖（见 runtimes/README.md）。
         # Android 按 ABI 映射；官方 MonoVM runtime pack 的原生库在 Android 上是
         # libmonosgen-2.0.so，Windows 包里则沿用 coreclr.dll 这个名字。
-        if(NOT JOY_CLR_PLATFORM)
+        if(NOT SLOTH_CLR_PLATFORM)
             if(WIN32)
-                set(JOY_CLR_PLATFORM "windows-x64")
+                set(SLOTH_CLR_PLATFORM "windows-x64")
             elseif(ANDROID)
                 if(ANDROID_ABI STREQUAL "arm64-v8a")
-                    set(JOY_CLR_PLATFORM "android-arm64")
+                    set(SLOTH_CLR_PLATFORM "android-arm64")
                 elseif(ANDROID_ABI STREQUAL "armeabi-v7a")
-                    set(JOY_CLR_PLATFORM "android-armv7")
+                    set(SLOTH_CLR_PLATFORM "android-armv7")
                 elseif(ANDROID_ABI STREQUAL "x86_64")
-                    set(JOY_CLR_PLATFORM "android-x64")
+                    set(SLOTH_CLR_PLATFORM "android-x64")
                 else()
-                    set(JOY_CLR_PLATFORM "android-${ANDROID_ABI}")
+                    set(SLOTH_CLR_PLATFORM "android-${ANDROID_ABI}")
                 endif()
             elseif(APPLE)
-                set(JOY_CLR_PLATFORM "macos-arm64")
+                set(SLOTH_CLR_PLATFORM "macos-arm64")
             elseif(EMSCRIPTEN)
                 # MonoVM 没有 wasm 运行时；让下面的 CLR 库检查落空，只编 cpp/lua/js。
-                set(JOY_CLR_PLATFORM "unsupported-wasm")
+                set(SLOTH_CLR_PLATFORM "unsupported-wasm")
             else()
-                set(JOY_CLR_PLATFORM "linux-x64")
+                set(SLOTH_CLR_PLATFORM "linux-x64")
             endif()
         endif()
-        set(_clr_plat "${_clr_root}/${JOY_CLR_PLATFORM}")
+        set(_clr_plat "${_clr_root}/${SLOTH_CLR_PLATFORM}")
         if(EXISTS "${_clr_plat}/include/mono-2.0")
             set(MONO_INCLUDE_DIR "${_clr_plat}/include/mono-2.0")
         elseif(EXISTS "${_clr_root}/include/mono-2.0")
@@ -113,45 +113,45 @@ if(NOT TARGET joy::all)
     # Android：从 runtimes/nupkg 解包暂存（与桌面同一套来源），并强制覆盖
     # 可能过期的缓存 MONO_LIBRARIES。
     if(ANDROID)
-        include("${JOY_ROOT}/cmake/JoyMonoVm.cmake")
-        joy_monovm_stage(_joy_monovm_stage)
-        set(MONO_LIBRARIES "${_joy_monovm_stage}/libmonosgen-2.0.so")
+        include("${SLOTH_ROOT}/cmake/SlothMonoVm.cmake")
+        sloth_monovm_stage(_sloth_monovm_stage)
+        set(MONO_LIBRARIES "${_sloth_monovm_stage}/libmonosgen-2.0.so")
     endif()
 
     # 桌面只要求 mono 头文件（运行时由 runtimes/nupkg 自包含部署）；Android 仍需
     # libmonosgen 主库；wasm 没有 MonoVM 运行时，必须排除，否则会误开 cs 模块。
     if(MONO_INCLUDE_DIR AND EXISTS "${MONO_INCLUDE_DIR}"
        AND NOT EMSCRIPTEN AND (NOT ANDROID OR MONO_LIBRARIES))
-        set(_joy_modules cs lua js)
-        message(STATUS "joy examples: 开启 cs / lua / js 三个后端")
+        set(_sloth_modules cs lua js)
+        message(STATUS "SlothLite examples: 开启 cs / lua / js 三个后端")
     else()
-        set(_joy_modules lua js)
+        set(_sloth_modules lua js)
         message(WARNING
-            "joy examples: 未找到 CLR 开发包（MONO_INCLUDE_DIR / MONO_LIBRARIES），"
+            "SlothLite examples: 未找到 CLR 开发包（MONO_INCLUDE_DIR / MONO_LIBRARIES），"
             "本次只构建 cpp / lua / js 三个示例；要用 csharp 示例请设 "
             "-DMONO_INCLUDE_DIR=<.../include/mono-2.0> -DMONO_LIBRARIES=<.../coreclr.import.lib>")
     endif()
-    set_property(GLOBAL PROPERTY JOY_REQUESTED_MODULES ${_joy_modules})
-    set(JOY_EXAMPLES_CLR_OK ${_joy_modules} MATCHES "cs")
-    add_subdirectory("${JOY_ROOT}" "${CMAKE_BINARY_DIR}/joy")
+    set_property(GLOBAL PROPERTY SLOTH_REQUESTED_MODULES ${_sloth_modules})
+    set(SLOTH_EXAMPLES_CLR_OK ${_sloth_modules} MATCHES "cs")
+    add_subdirectory("${SLOTH_ROOT}" "${CMAKE_BINARY_DIR}/SlothLite")
 endif()
 
 # 四份实现共用的资源（图片 / 字体）。缺失时各示例走纯色 + 无文字退化路径。
-# 这是「源码资源根」；下面的 JOY_EXAMPLE_ASSET_ROOT 是「运行期资源根」。
-set(JOY_EXAMPLE_ASSETS "${CMAKE_CURRENT_LIST_DIR}/assets")
+# 这是「源码资源根」；下面的 SLOTH_EXAMPLE_ASSET_ROOT 是「运行期资源根」。
+set(SLOTH_EXAMPLE_ASSETS "${CMAKE_CURRENT_LIST_DIR}/assets")
 
 # 运行期资源根：桌面与 exe 同目录，Android 收进独立的 pack/ 供 APK 打包。
-# 代码里的资源路径一律不带 "assets/" 前缀（与 joy_topdown_template 一致）：
+# 代码里的资源路径一律不带 "assets/" 前缀（与 sloth_topdown_template 一致）：
 # Android 的 SDL_IOFromFile 会把路径原样交给 AAssetManager，而 AAssetManager
 # 的路径已经相对 APK 的 assets/ 根，写成 "assets/foo" 会去找
 # "assets/assets/foo"；桌面由四个宿主在 SDL_AppInit 里统一调用
-# joy_examples_align_working_dir(argv[0])（见 mobile_display.h）把 CWD 对齐到
+# sloth_examples_align_working_dir(argv[0])（见 mobile_display.h）把 CWD 对齐到
 # 该资源根，相对路径才与 APK 侧一致。不要用 SDL_GetBasePath() 拼绝对基址：
 # 它在 Android 返回 "./"、iOS 返回 bundle 路径，跨平台语义不统一。
 if(ANDROID)
-    set(JOY_EXAMPLE_ASSET_ROOT "${CMAKE_BINARY_DIR}/pack")
+    set(SLOTH_EXAMPLE_ASSET_ROOT "${CMAKE_BINARY_DIR}/pack")
 else()
-    set(JOY_EXAMPLE_ASSET_ROOT "${CMAKE_BINARY_DIR}/$<CONFIG>")
+    set(SLOTH_EXAMPLE_ASSET_ROOT "${CMAKE_BINARY_DIR}/$<CONFIG>")
 endif()
 
 # ---- Android：把 MonoVM 主库 + CoreLib shim 放进 APK 的 lib/<abi> ----
@@ -162,8 +162,8 @@ endif()
 # 必须做成函数让子目录自己调用：add_custom_command(TARGET) 只能在创建该
 # target 的同一目录里调用，父目录调用会报
 # "TARGET 'example_xxx' was not created in this directory"。
-function(joy_examples_deploy_clr _target)
-    if(NOT JOY_EXAMPLES_CLR_OK OR NOT MONO_LIBRARIES)
+function(sloth_examples_deploy_clr _target)
+    if(NOT SLOTH_EXAMPLES_CLR_OK OR NOT MONO_LIBRARIES)
         return()
     endif()
     get_filename_component(_clr_bin "${MONO_LIBRARIES}" DIRECTORY)
@@ -198,9 +198,9 @@ function(joy_examples_deploy_clr _target)
 endfunction()
 
 # 每个子目录都会定义自己的 target 与一次资源拷贝。
-# IDE 分组 joy_ide_source_groups() 由各子目录自己调用：source_group 只在
+# IDE 分组 sloth_ide_source_groups() 由各子目录自己调用：source_group 只在
 # 「创建 target 的那个目录」生效，父目录定义不会传到子目录。
-# csharp/ 是纯 C# 项目目录（JoyGame.csproj），不参与 add_subdirectory；
+# csharp/ 是纯 C# 项目目录（SlothGame.csproj），不参与 add_subdirectory；
 # 它的 native 宿主与 example_csharp target 定义在 csharp_host/。
 enable_testing()
 foreach(_lang cpp lua js csharp_host)
@@ -217,21 +217,21 @@ endforeach()
 #        不能照桌面那样共用一个资源目录（.data 是 emcc 链接期按本模块的
 #        --preload-file 生成的，JS 里硬编码了同名文件）。
 # wasm 比 Android 多一条约束：--preload-file 在**链接期**就要读到源文件，而
-# 各示例的资源是 POST_BUILD 才拷进 JOY_EXAMPLE_ASSET_ROOT，顺序上够不着。
+# 各示例的资源是 POST_BUILD 才拷进 SLOTH_EXAMPLE_ASSET_ROOT，顺序上够不着。
 # 所以这里直接对源码资源生成 <绝对路径>@<虚拟 FS 相对路径> 映射，不依赖 POST_BUILD。
 # @ 右侧不带 assets/ 前缀，与 APK assets 根、代码里的相对路径完全一致。
 if(EMSCRIPTEN)
-    file(GLOB_RECURSE _web_asset_files RELATIVE "${JOY_EXAMPLE_ASSETS}"
-         "${JOY_EXAMPLE_ASSETS}/*")
+    file(GLOB_RECURSE _web_asset_files RELATIVE "${SLOTH_EXAMPLE_ASSETS}"
+         "${SLOTH_EXAMPLE_ASSETS}/*")
     set(_web_lua_script "${CMAKE_CURRENT_LIST_DIR}/lua/src/main.lua")
     set(_web_js_script  "${CMAKE_CURRENT_LIST_DIR}/js/src/main.js")
 
-    function(joy_examples_web_preload _target)
+    function(sloth_examples_web_preload _target)
         set(_flags "")
         foreach(_rel IN LISTS _web_asset_files)
             file(TO_CMAKE_PATH "${_rel}" _rel)
             list(APPEND _flags
-                 "SHELL:--preload-file ${JOY_EXAMPLE_ASSETS}/${_rel}@${_rel}")
+                 "SHELL:--preload-file ${SLOTH_EXAMPLE_ASSETS}/${_rel}@${_rel}")
         endforeach()
         # 脚本按后端裁剪：cpp 在 wasm 是静态形态不需要脚本，lua/js 各带一份。
         if(_target STREQUAL "example_lua")
@@ -246,7 +246,7 @@ if(EMSCRIPTEN)
 
     foreach(_t example_cpp example_lua example_js)
         if(TARGET ${_t})
-            joy_examples_web_preload(${_t})
+            sloth_examples_web_preload(${_t})
         endif()
     endforeach()
 endif()

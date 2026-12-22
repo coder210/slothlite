@@ -6,7 +6,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-#include "joy_js.h"
+#include "sloth_js.h"
 
 #ifndef ENABLED_JS_SCRIPT
 jsx_p jsx_create(void) { return NULL; }
@@ -14,7 +14,7 @@ void  jsx_release(jsx_p jsx) { (void)jsx; }
 bool  jsx_dofile(jsx_p jsx, const char* filename) { (void)jsx; (void)filename; return false; }
 bool  jsx_reload(jsx_p jsx, const char* filename) { (void)jsx; (void)filename; return false; }
 void  jsx_dispatch_event(jsx_p jsx, const void* event) { (void)jsx; (void)event; }
-bool  jsx_call_joy(jsx_p jsx, const char* func, int argc, float dt) {
+bool  jsx_call_sloth(jsx_p jsx, const char* func, int argc, float dt) {
         (void)jsx; (void)func; (void)argc; (void)dt; return false;
 }
 void jsx_set_watch(jsx_p jsx, const char* filename) { (void)jsx; (void)filename; }

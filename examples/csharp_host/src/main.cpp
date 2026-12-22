@@ -1,37 +1,37 @@
 /* ============================================================
- * joy 示例 · C# 版宿主
+ * SlothLite 示例 · C# 版宿主
  *
  * C++ 侧只做窗口 / 主循环 / 事件泵 / 渲染帧边界，游戏逻辑全在
- * JoyGame.dll（game/ 玩法 + runtime/ 骨架 + test/ 冒烟脚本）。
+ * SlothGame.dll（game/ 玩法 + runtime/ 骨架 + test/ 冒烟脚本）。
  *
- * 每帧：joy_r2d_begin → C# JoyEntry.OnFrame(dt) → joy_r2d_end
- * 输入：SDL 事件写进 cs 模块的输入桥，C# 通过 Joy.Input 轮询。
+ * 每帧：sloth_r2d_begin → C# SlothEntry.OnFrame(dt) → sloth_r2d_end
+ * 输入：SDL 事件写进 cs 模块的输入桥，C# 通过 Sloth.Input 轮询。
  *
  * 与 cpp / lua / js 三个示例功能完全相同（见 ../README.md）。
  *
  * 参数：
  *   --smoke N        无窗口冒烟：dummy 驱动 + 固定 1/60 步长，跑 N 帧后退出
- *   --assembly PATH  指定 C# 程序集（默认 JoyGame.dll，相对运行期资源根）
+ *   --assembly PATH  指定 C# 程序集（默认 SlothGame.dll，相对运行期资源根）
  * ============================================================ */
 #define SDL_MAIN_USE_CALLBACKS 1
 #include <SDL3/SDL_main.h>
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_loadso.h>
-#include <joy/joy.h>
-#include "joy_csharp.h"
-#include "joy_cs_entry.h"
+#include <sloth/sloth.h>
+#include "sloth_csharp.h"
+#include "sloth_cs_entry.h"
 
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
 
-#include "../../../modules/cs/jprobe.h"   /* Android 启动阶段弹窗诊断；桌面编译为空 */
+#include "../../../modules/cs/probe.h"   /* Android 启动阶段弹窗诊断；桌面编译为空 */
 #include "../../mobile_display.h"
 
 static const int APP_W = 480;
 static const int APP_H = 320;
 
-/* 宿主不持有窗口与渲染器：它们由 C# 侧用生成链路创建（Joy.<域>.<类>.<方法>）。
+/* 宿主不持有窗口与渲染器：它们由 C# 侧用生成链路创建（Sloth.<域>.<类>.<方法>）。
  * 生成链路用句柄表管理对象，宿主直接创建的裸指针进不了那张表。 */
 static csx_p        g_csx = NULL;
 static csx_method_p g_on_init = NULL;
@@ -41,7 +41,7 @@ static csx_method_p g_on_shutdown = NULL;
 static int    g_smoke_frames = 0;
 static int    g_frame = 0;
 static Uint64 g_last_tick_ns = 0;
-static const char* g_assembly = JOY_CS_ASSEMBLY_FILE;
+static const char* g_assembly = SLOTH_CS_ASSEMBLY_FILE;
 
 static int find_arg(int argc, char* argv[], const char* name)
 {
@@ -62,9 +62,9 @@ static const char* const kClrLibs[] = {
     /* 核心（缺任一 mono_jit_init 直接 abort） */
     "System.Private.CoreLib.dll", "netstandard.dll",
     "System.Runtime.dll", "System.Collections.dll", "mscorlib.dll",
-    /* JoyGame / Joy.dll 实际用到的命名空间。只放 4 个核心程序集时，
+    /* SlothGame / Sloth.dll 实际用到的命名空间。只放 4 个核心程序集时，
      * BootstrapMono 里解析 Marshal/StringBuilder/LINQ 等类型会抛
-     * FileNotFoundException（P9-FAIL）。清单必须与 cmake/JoyBclWhitelist.cmake
+     * FileNotFoundException（P9-FAIL）。清单必须与 cmake/SlothBclWhitelist.cmake
      * 一致——Android 解包与桌面裁剪共用那一份（30 个）。 */
     "System.IO.dll", "System.IO.FileSystem.dll", "System.IO.FileSystem.Primitives.dll",
     "System.Reflection.dll", "System.Reflection.Extensions.dll", "System.Reflection.Primitives.dll",
@@ -77,13 +77,13 @@ static const char* const kClrLibs[] = {
     "System.Memory.dll", "System.Collections.Concurrent.dll",
     "System.Runtime.Serialization.Primitives.dll", "System.ComponentModel.Primitives.dll",
     "System.Runtime.CompilerServices.Unsafe.dll", "System.Console.dll",
-    "Joy.dll", "JoyGame.dll", NULL   /* TPA 也需要 JoyGame.dll 本体 */
+    "Sloth.dll", "SlothGame.dll", NULL   /* TPA 也需要 SlothGame.dll 本体 */
 };
 
 static bool copy_clr_lib(const char* dir, const char* name)
 {
     char src[512], dst[512];
-    /* BCL/Joy.dll 在 assets/lib/；JoyGame.dll 在 assets 根（CMake 部署不同）。 */
+    /* BCL/Sloth.dll 在 assets/lib/；SlothGame.dll 在 assets 根（CMake 部署不同）。 */
     SDL_snprintf(src, sizeof(src), "lib/%s", name);
     size_t size = 0;
     void* data = SDL_LoadFile(src, &size);
@@ -114,7 +114,7 @@ static bool copy_clr_lib(const char* dir, const char* name)
 static bool setup_clr_dirs(void)
 {
 #if defined(__ANDROID__)
-    char* pref = SDL_GetPrefPath("joy", "example_csharp");
+    char* pref = SDL_GetPrefPath("SlothLite", "example_csharp");
     if (!pref) {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,
                      "[cs] SDL_GetPrefPath failed: %s", SDL_GetError());
@@ -128,16 +128,16 @@ static bool setup_clr_dirs(void)
             return false;
         }
     }
-    /* JOY_CLR_LIB_DIR 由 jcsx.c 的 Android mono embedding 读取，传给
-     * mono_set_assemblies_path 定位 BCL/JoyGame.dll/Joy.dll；
-     * MONO_PATH / MONO_LIB_DIR 保留给上游 joy 代码，都指向同一解包目录。 */
-    setenv("JOY_CLR_LIB_DIR", pref, 1);
+    /* SLOTH_CLR_LIB_DIR 由 csx.c 的 Android mono embedding 读取，传给
+     * mono_set_assemblies_path 定位 BCL/SlothGame.dll/Sloth.dll；
+     * MONO_PATH / MONO_LIB_DIR 保留给上游 SlothLite 代码，都指向同一解包目录。 */
+    setenv("SLOTH_CLR_LIB_DIR", pref, 1);
     setenv("MONO_PATH", pref, 1);
     setenv("MONO_LIB_DIR", pref, 1);
     SDL_Log("[cs] CLR dirs: %s", pref);
     SDL_free(pref);
 #else
-    /* CWD 已由 joy_examples_align_working_dir() 对齐到 exe 目录：
+    /* CWD 已由 sloth_examples_align_working_dir() 对齐到 exe 目录：
      * MONO_LIB_DIR 用相对路径即可（csx_setup_mono_dirs 用 stat() 校验），
      * 不再依赖 SDL_GetBasePath() 拼绝对基址。 */
 #  if defined(_WIN32)
@@ -174,16 +174,16 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
 {
     (void)appstate;
 
-    JPROBE("H1 SDL_AppInit entered");
-    joy_examples_setup_mobile_display();  /* 必须在 JoyGame 建窗口之前 */
-    /* JoyGame.dll / lib/ / fonts/ 都是相对资源根的路径 */
-    joy_examples_align_working_dir(argc > 0 ? argv[0] : NULL);
-    JPROBE("H2 before setup_clr_dirs (unpack DLLs from assets)");
+    probe("H1 SDL_AppInit entered");
+    sloth_examples_setup_mobile_display();  /* 必须在 SlothGame 建窗口之前 */
+    /* SlothGame.dll / lib/ / fonts/ 都是相对资源根的路径 */
+    sloth_examples_align_working_dir(argc > 0 ? argv[0] : NULL);
+    probe("H2 before setup_clr_dirs (unpack DLLs from assets)");
     if (!setup_clr_dirs()) {
-        JPROBE("H2-FAIL setup_clr_dirs failed (unpack failed)");
+        probe("H2-FAIL setup_clr_dirs failed (unpack failed)");
         return SDL_APP_FAILURE;
     }
-    JPROBE("H3 after setup_clr_dirs (DLLs unpacked OK)");
+    probe("H3 after setup_clr_dirs (DLLs unpacked OK)");
 
     int i = find_arg(argc, argv, "--smoke");
     if (i >= 0 && i + 1 < argc) g_smoke_frames = atoi(argv[i + 1]);
@@ -231,38 +231,38 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
     /* stderr 在 Android 上不稳定，全部走 SDL_Log → logcat，闪退时能定位到
      * 是 CLR 初始化、程序集加载还是方法查找哪一步失败。 */
     SDL_Log("[cs] creating CoreCLR, assembly=%s", g_assembly);
-    JPROBE("H4 before csx_create (see P1-P10 inside)");
+    probe("H4 before csx_create (see P1-P10 inside)");
     g_csx = csx_create();
-    JPROBE("H5 after csx_create");
+    probe("H5 after csx_create");
     if (!g_csx) {
-        JPROBE("H5-FAIL csx_create returned NULL");
+        probe("H5-FAIL csx_create returned NULL");
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,
                      "[host] csx_create failed (CLR runtime unavailable?)");
         return SDL_APP_FAILURE;
     }
-    JPROBE("H6 before csx_load_assembly");
+    probe("H6 before csx_load_assembly");
     if (!csx_load_assembly(g_csx, g_assembly)) {
-        JPROBE("H6-FAIL csx_load_assembly failed");
+        probe("H6-FAIL csx_load_assembly failed");
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,
                      "[host] load assembly failed: %s", g_assembly);
         return SDL_APP_FAILURE;
     }
-    JPROBE("H7 after csx_load_assembly");
+    probe("H7 after csx_load_assembly");
 
-    JPROBE("H8 before find OnInit/OnFrame/OnShutdown (P11-P12 inside)");
-    g_on_init = csx_find_method(g_csx, JOY_CS_NAMESPACE, JOY_CS_ENTRY_CLASS, JOY_CS_ON_INIT, 3);
-    g_on_frame = csx_find_method(g_csx, JOY_CS_NAMESPACE, JOY_CS_ENTRY_CLASS, JOY_CS_ON_FRAME, 1);
-    g_on_shutdown = csx_find_method(g_csx, JOY_CS_NAMESPACE, JOY_CS_ENTRY_CLASS, JOY_CS_ON_SHUTDOWN, 0);
+    probe("H8 before find OnInit/OnFrame/OnShutdown (P11-P12 inside)");
+    g_on_init = csx_find_method(g_csx, SLOTH_CS_NAMESPACE, SLOTH_CS_ENTRY_CLASS, SLOTH_CS_ON_INIT, 3);
+    g_on_frame = csx_find_method(g_csx, SLOTH_CS_NAMESPACE, SLOTH_CS_ENTRY_CLASS, SLOTH_CS_ON_FRAME, 1);
+    g_on_shutdown = csx_find_method(g_csx, SLOTH_CS_NAMESPACE, SLOTH_CS_ENTRY_CLASS, SLOTH_CS_ON_SHUTDOWN, 0);
     if (!g_on_init || !g_on_frame) {
-        JPROBE("H8-FAIL OnInit/OnFrame not found");
+        probe("H8-FAIL OnInit/OnFrame not found");
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION,
-                     "[host] JoyEntry.OnInit/OnFrame not found");
+                     "[host] SlothEntry.OnInit/OnFrame not found");
         return SDL_APP_FAILURE;
     }
-    JPROBE("H9 after find methods (all OK)");
+    probe("H9 after find methods (all OK)");
     SDL_Log("[cs] CoreCLR ready");
 
-    JPROBE("H10 before calling C# JoyEntry.OnInit (creates window/renderer)");
+    probe("H10 before calling C# SlothEntry.OnInit (creates window/renderer)");
     {
         int w = APP_W;
         int h = APP_H;
@@ -270,11 +270,11 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char* argv[])
         void* args[3] = { &w, &h, &smoke };
         /* Linux/macOS 的 segfault 就发生在这一行附近。这两个标记让日志能区分
          * 「进入 OnInit 之前挂」和「OnInit 内部挂」，不依赖 gdb 是否可用。 */
-        SDL_Log("[host] calling C# JoyEntry.OnInit(w=%d,h=%d,smoke=%d)", w, h, smoke);
+        SDL_Log("[host] calling C# SlothEntry.OnInit(w=%d,h=%d,smoke=%d)", w, h, smoke);
         csx_invoke_method(g_csx, g_on_init, args);
-        SDL_Log("[host] C# JoyEntry.OnInit returned");
+        SDL_Log("[host] C# SlothEntry.OnInit returned");
     }
-    JPROBE("H11 after C# JoyEntry.OnInit returned");
+    probe("H11 after C# SlothEntry.OnInit returned");
 
     g_last_tick_ns = SDL_GetTicksNS();
     return SDL_APP_CONTINUE;
@@ -328,9 +328,9 @@ SDL_AppResult SDL_AppIterate(void* appstate)
 
     {
         void* args[1] = { &dt };
-        if (g_frame < 3) SDL_Log("[host] calling C# JoyEntry.OnFrame(%d)", g_frame);
+        if (g_frame < 3) SDL_Log("[host] calling C# SlothEntry.OnFrame(%d)", g_frame);
         csx_invoke_method(g_csx, g_on_frame, args);
-        if (g_frame < 3) SDL_Log("[host] C# JoyEntry.OnFrame(%d) returned", g_frame);
+        if (g_frame < 3) SDL_Log("[host] C# SlothEntry.OnFrame(%d) returned", g_frame);
     }
     csx_input_end_frame();
 

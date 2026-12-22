@@ -1,19 +1,19 @@
 /* ============================================================
- * joy 示例 · C++ 游戏 DLL（native plugin 版）
+ * SlothLite 示例 · C++ 游戏 DLL（native plugin 版）
  *
  * 480x320 顶视角小游戏，与 csharp / lua / js 三个示例功能完全相同：
  *   Menu → Play（WASD 移动 / Space 射击 / 敌人追击 / 碰撞掉血）→ GameOver
  *
  * 这一版把游戏逻辑外置成原生 DLL：宿主只负责 SDL 主循环、加载本 DLL 并
- * 注入 JoyApi 大函数指针表；窗口、场景、物理、绘制全在这里，且所有引擎
- * 调用都经 g_api->Xxx()，本 DLL 不链接 joy::all。它是另外三个示例的
+ * 注入 SlothApi 大函数指针表；窗口、场景、物理、绘制全在这里，且所有引擎
+ * 调用都经 g_api->Xxx()，本 DLL 不链接 sloth::all。它是另外三个示例的
  * 「行为参照物」——同样的固定种子、同样的运动学常量、同样的冒烟输入序列，
  * 因此冒烟输出的指纹数值应当一致。
  *
  * 逻辑内部用 double 计算：Lua / JS 只有 double，若这里用 float，
  * 两者的位置累积会产生细微漂移，冒烟指纹就对不上了。
  * ============================================================ */
-#include "joy_game_hooks.h"
+#include "sloth_game_hooks.h"
 
 #include <cmath>
 #include <cstdio>
@@ -21,7 +21,7 @@
 #include <cstring>
 
 /* 与 SDL3 SDL_Scancode（USB HID）取值逐字对齐：宿主用 e->key.scancode
- * 直接索引 JoyInput.keys[512]，两侧必须一致。这里不 include 任何 SDL 头，
+ * 直接索引 SlothInput.keys[512]，两侧必须一致。这里不 include 任何 SDL 头，
  * DLL 因此完全不依赖 SDL 的生成配置头；若以后要 include SDL.h，请删掉本枚举。 */
 enum {
     SDL_SCANCODE_A      = 4,
@@ -38,18 +38,18 @@ enum {
     SDL_SCANCODE_UP     = 82,
 };
 
-/* DLL 不 include joy.h，这里按引擎公开布局重放几个纯值类型与常量：
+/* DLL 不 include sloth.h，这里按引擎公开布局重放几个纯值类型与常量：
  * 仅用于 ABI 自检；跨 DLL 边界传递的只有标量，没有结构体。 */
-struct joy_vec2_t  { float x, y; };
-struct joy_rect_t { float x, y, w, h; };
+struct sloth_vec2_t  { float x, y; };
+struct sloth_rect_t { float x, y, w, h; };
 #define JR2D_BLEND_BLEND 1
 
-/* 引擎裸指针在 JoyApi 里是强句柄薄包装；用别名让游戏逻辑主体少改，
+/* 引擎裸指针在 SlothApi 里是强句柄薄包装；用别名让游戏逻辑主体少改，
  * 空值判断统一用 .h（uint64_t），编译期仍不能混传不同类型的句柄。 */
-using joy_window_p = Window;
-using joy_r2d_p    = R2dRenderer;
-using joy_image_p   = Image;
-using joy_font_p    = Font;
+using sloth_window_p = Window;
+using sloth_r2d_p    = R2dRenderer;
+using sloth_image_p   = Image;
+using sloth_font_p    = Font;
 
 /* ---------------- 规格常量（四份实现共用，改动需四份同步） ---------------- */
 static const int   APP_W = 480;
@@ -149,14 +149,14 @@ enum SceneId {
 };
 
 struct Game {
-    /* JoyApi 用强句柄（uint64_t h）代替裸指针，空值用 {} 并判 .h */
-    joy_window_p window = {};
-    joy_r2d_p    r2d = {};
+    /* SlothApi 用强句柄（uint64_t h）代替裸指针，空值用 {} 并判 .h */
+    sloth_window_p window = {};
+    sloth_r2d_p    r2d = {};
 
-    joy_image_p img_player = {};
-    joy_image_p img_enemy = {};
-    joy_font_p  font_small = {};
-    joy_font_p  font_big = {};
+    sloth_image_p img_player = {};
+    sloth_image_p img_enemy = {};
+    sloth_font_p  font_small = {};
+    sloth_font_p  font_big = {};
     bool    has_font = false;
 
     SceneId scene = SCENE_MENU;
@@ -210,16 +210,16 @@ struct Game {
 };
 
 static Game* g_game = NULL;
-static const JoyApi* g_api = NULL;   /* 宿主注入；DLL 内所有引擎调用都经它 */
+static const SlothApi* g_api = NULL;   /* 宿主注入；DLL 内所有引擎调用都经它 */
 
 /* ---------------- 绘制辅助（等价于 C# 的 Painter） ----------------
  * 全部经 g_api 的强签名函数指针调用，坐标一律用像素：*_f 系列是归一化比例，
- * 会经 joy_r2d_fpx() 乘窗口宽高，传像素坐标会把精灵放大到屏幕外。
- * 图片绘制走全标量 L1 ImageDrawRect（srcrect 固定 NULL），绕开 joy_rect_t*
- * 无法进 joy_value 的 L3 限制；只有文字宽度仍按字号估算（joy_r2d_text_measurex
+ * 会经 sloth_r2d_fpx() 乘窗口宽高，传像素坐标会把精灵放大到屏幕外。
+ * 图片绘制走全标量 L1 ImageDrawRect（srcrect 固定 NULL），绕开 sloth_rect_t*
+ * 无法进 sloth_value 的 L3 限制；只有文字宽度仍按字号估算（sloth_r2d_text_measurex
  * 是 int* 出参）。绘制不参与冒烟指纹，逻辑与指纹数值不变。 */
 
-static void set_color(joy_r2d_p r2d, int r, int gr, int b, int a)
+static void set_color(sloth_r2d_p r2d, int r, int gr, int b, int a)
 {
     g_api->R2dSetColorf(g_api->ctx, r2d, (float)r / 255.0f,
                         (float)gr / 255.0f, (float)b / 255.0f,
@@ -227,7 +227,7 @@ static void set_color(joy_r2d_p r2d, int r, int gr, int b, int a)
 }
 
 /* 注意坐标系：*_f 系列（ShapeDrawRectangleF / ShapeDrawLineF）的参数是
- * 归一化比例，joy_r2d_fpx() 会乘窗口宽高再画；这里传的是像素坐标，必须用
+ * 归一化比例，sloth_r2d_fpx() 会乘窗口宽高再画；这里传的是像素坐标，必须用
  * 非 _f 的 ShapeDrawRectangle（L2 按字段展平）/ ShapeDrawLine（L1）。
  * 否则一个 x=227、w=26 的精灵色块会被放大成 x=108960、w=12480，
  * 整个跑到屏幕外，表现为「玩家和敌人没渲染出来」。 */
@@ -262,7 +262,7 @@ static float text_width_estimate(const char* s, int size)
     return (float)(n * size) * 0.58f;
 }
 
-/* JtextPrintx 是 L2 展开签名：joy_color_t 按 r/g/b/a 四个 uint8_t 摊平 */
+/* JtextPrintx 是 L2 展开签名：sloth_color_t 按 r/g/b/a 四个 uint8_t 摊平 */
 static void draw_text(const char* s, float x, float y,
                       int r = 232, int gr = 236, int b = 245)
 {
@@ -275,7 +275,7 @@ static void draw_text(const char* s, float x, float y,
 static void draw_text_center(const char* s, float cx, float cy, bool big = false,
                              int r = 232, int gr = 236, int b = 245)
 {
-    joy_font_p f = big ? g_game->font_big : g_game->font_small;
+    sloth_font_p f = big ? g_game->font_big : g_game->font_small;
     if (!f.h) return;
     int size = big ? 22 : 12;
     float w = text_width_estimate(s, size);
@@ -291,8 +291,8 @@ static int text_width(const char* s)
 }
 
 /* 以 (cx, cy) 为中心画精灵：ImageDrawRect 是全标量版（srcrect 固定 NULL 表示
- * 整张图），绕开了 joy_value 无法表达 joy_rect_t* 的 L3 限制。缺图时仍退色块。 */
-static void draw_sprite(joy_image_p img, float cx, float cy, float size,
+ * 整张图），绕开了 sloth_value 无法表达 sloth_rect_t* 的 L3 限制。缺图时仍退色块。 */
+static void draw_sprite(sloth_image_p img, float cx, float cy, float size,
                         int fr, int fg, int fb)
 {
     if (img.h) {
@@ -323,7 +323,7 @@ static void load_assets(void)
         "C:/Windows/Fonts/Deng.ttf",
     };
     for (size_t i = 0; i < sizeof(kFonts) / sizeof(kFonts[0]); ++i) {
-        joy_font_p small = g_api->FontCreate(g_api->ctx, kFonts[i], 12);
+        sloth_font_p small = g_api->FontCreate(g_api->ctx, kFonts[i], 12);
         if (!small.h) continue;
         g_game->font_small = small;
         g_game->font_big = g_api->FontCreate(g_api->ctx, kFonts[i], 22);
@@ -614,8 +614,8 @@ static void render_menu(void)
     for (float y = 0; y <= h; y += 32.0f) draw_line(0, y, w, y, 26, 30, 42);
 
     draw_sprite(g->img_player, cx, h * 0.5f - 74.0f, 34.0f, 90, 200, 140);
-    draw_text_center("JOY CPP TOPDOWN", cx, h * 0.5f - 26.0f, true, 120, 220, 255);
-    draw_text_center(pick("C++ 直接调 joy 引擎", "C++ calls joy engine directly"),
+    draw_text_center("SlothLite CPP TOPDOWN", cx, h * 0.5f - 26.0f, true, 120, 220, 255);
+    draw_text_center(pick("C++ 直接调 SlothLite 引擎", "C++ calls SlothLite engine directly"),
                      cx, h * 0.5f + 4.0f, false, 150, 160, 180);
 
     if ((g->frame / 30) % 2 == 0) {
@@ -717,8 +717,8 @@ static void render_over(void)
 
 /* ---------------- 冒烟脚本（对应 C# SmokeScript） ---------------- */
 
-static float abi_vec2_sum(joy_vec2_t v) { return v.x + v.y; }
-static float abi_rect_area(joy_rect_t r) { return r.w * r.h; }
+static float abi_vec2_sum(sloth_vec2_t v) { return v.x + v.y; }
+static float abi_rect_area(sloth_rect_t r) { return r.w * r.h; }
 
 static void smoke_before_tick(void)
 {
@@ -782,8 +782,8 @@ static void smoke_after_tick(void)
 
     if (!g->checked_abi) {
         g->checked_abi = true;
-        joy_vec2_t v = { 1.5f, 2.5f };
-        joy_rect_t r = { 0, 0, 4, 5 };
+        sloth_vec2_t v = { 1.5f, 2.5f };
+        sloth_rect_t r = { 0, 0, 4, 5 };
         g->abi_ok = fabs(abi_vec2_sum(v) - 4.0f) < 0.001f &&
                     fabs(abi_rect_area(r) - 20.0f) < 0.001f;
     }
@@ -832,39 +832,39 @@ static void input_end_frame(void)
 
 /* ---------------- 游戏 DLL 对外契约实现 ---------------- */
 
-static bool game_init(void* game, const JoyApi* api, int smoke_frames)
+static bool game_init(void* game, const SlothApi* api, int smoke_frames)
 {
     Game* g = (Game*)game;
     /* 宿主与游戏 DLL 分别编译：vtable 增减函数指针会改变结构体布局，
      * 错配时 ImageCreate / ImageDrawRect 等指针会静默指到别的 API，
      * 表现为贴图退化成色块而不是崩溃。按 IDL 顺序生成的字段可能插在中间，
      * 不能假定只在末尾追加，所以这里要求 size 严格相等。 */
-    if (!api || api->abi_version != JOY_API_VTABLE_ABI
-        || api->size != (uint32_t)sizeof(JoyApi)) {
+    if (!api || api->abi_version != SLOTH_API_VTABLE_ABI
+        || api->size != (uint32_t)sizeof(SlothApi)) {
         fprintf(stderr,
-                "[host] incompatible JoyApi (got abi=%u size=%u, expect abi=%u size=%u)\n",
+                "[host] incompatible SlothApi (got abi=%u size=%u, expect abi=%u size=%u)\n",
                 api ? api->abi_version : 0u, api ? api->size : 0u,
-                (unsigned)JOY_API_VTABLE_ABI, (unsigned)sizeof(JoyApi));
+                (unsigned)SLOTH_API_VTABLE_ABI, (unsigned)sizeof(SlothApi));
         return false;
     }
     g_api = api;
     g->rng.seed(12345u);
     g->smoke_frames = smoke_frames;
 
-    g->window = api->CreateWindow(api->ctx, "Joy CPP Topdown", APP_W, APP_H);
+    g->window = api->CreateWindow(api->ctx, "SlothLite CPP Topdown", APP_W, APP_H);
     if (!g->window.h) {
-        fprintf(stderr, "[host] joy_core_create_window failed\n");
+        fprintf(stderr, "[host] sloth_core_create_window failed\n");
         return false;
     }
     g->r2d = api->R2dCreate(api->ctx, g->window);
     if (!g->r2d.h) {
-        fprintf(stderr, "[host] joy_r2d_create failed\n");
+        fprintf(stderr, "[host] sloth_r2d_create failed\n");
         return false;
     }
     api->R2dSetBlendMode(api->ctx, g->r2d, JR2D_BLEND_BLEND);
-    /* 对齐 joy_topdown_template/logical_presentation.h 的 presentation_set_design：
-     * 覆盖 joy_r2d_create 默认的「窗口物理尺寸 + STRETCH」，否则 Android 全屏下
-     * 按 480x320 绘制只占屏幕一角。2 == JOY_LOGICAL_PRESENTATION_LETTERBOX。 */
+    /* 对齐 sloth_topdown_template/logical_presentation.h 的 presentation_set_design：
+     * 覆盖 sloth_r2d_create 默认的「窗口物理尺寸 + STRETCH」，否则 Android 全屏下
+     * 按 480x320 绘制只占屏幕一角。2 == SLOTH_LOGICAL_PRESENTATION_LETTERBOX。 */
     api->R2dSetLogicalPresentationMode(api->ctx, g->r2d, APP_W, APP_H, 2);
 
     load_assets();
@@ -876,8 +876,8 @@ static bool game_init(void* game, const JoyApi* api, int smoke_frames)
     return true;
 }
 
-static void game_on_frame(void* game, double dt, const JoyInput* input,
-                          JoyFrameResult* out)
+static void game_on_frame(void* game, double dt, const SlothInput* input,
+                          SlothFrameResult* out)
 {
     Game* g = (Game*)game;
     out->quit = false;
@@ -931,24 +931,24 @@ static void game_shutdown(void* game)
 
     if (g->img_player.h) g_api->ImageDestroy(g_api->ctx, g->img_player);
     if (g->img_enemy.h)  g_api->ImageDestroy(g_api->ctx, g->img_enemy);
-    /* font 由 joy 内部缓存管理，这里不显式销毁（与 C# 侧一致：句柄随进程退出回收） */
+    /* font 由 SlothLite 内部缓存管理，这里不显式销毁（与 C# 侧一致：句柄随进程退出回收） */
 
     if (g->r2d.h)    g_api->R2dDestroy(g_api->ctx, g->r2d);
     if (g->window.h) g_api->DestroyWindow(g_api->ctx, g->window);
     g_api = NULL;
 }
 
-static JoyGameHooks s_hooks = {
-    JOY_GAME_ABI,
-    (uint32_t)sizeof(JoyGameHooks),
+static SlothGameHooks s_hooks = {
+    SLOTH_GAME_ABI,
+    (uint32_t)sizeof(SlothGameHooks),
     NULL,
     game_init,
     game_on_frame,
     game_shutdown,
 };
 
-/* 唯一导出符号：宿主用 SDL_LoadFunction("joy_game_get_hooks") 取它 */
-extern "C" const JoyGameHooks* joy_game_get_hooks(void)
+/* 唯一导出符号：宿主用 SDL_LoadFunction("sloth_game_get_hooks") 取它 */
+extern "C" const SlothGameHooks* sloth_game_get_hooks(void)
 {
     static Game s_game;       /* DLL 私有状态，生命周期随模块 */
     g_game = &s_game;

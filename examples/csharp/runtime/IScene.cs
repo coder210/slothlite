@@ -1,4 +1,4 @@
-namespace JoyGame
+namespace SlothGame
 {
     internal interface IScene
     {

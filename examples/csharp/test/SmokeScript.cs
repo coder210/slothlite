@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace JoyGame
+namespace SlothGame
 {
     /// <summary>
     /// 无窗口冒烟脚本：用模拟按键跑完
@@ -74,15 +74,15 @@ namespace JoyGame
 
             if (ok)
             {
-                Joy.Host.log("[smoke] PASS " + detail);
-                Joy.Host.set_exit_code(0);
+                Sloth.Host.log("[smoke] PASS " + detail);
+                Sloth.Host.set_exit_code(0);
             }
             else
             {
-                Joy.Host.log("[smoke] FAIL " + detail);
-                Joy.Host.set_exit_code(1);
+                Sloth.Host.log("[smoke] FAIL " + detail);
+                Sloth.Host.set_exit_code(1);
             }
-            Joy.Host.quit();
+            Sloth.Host.quit();
         }
 
         private void Observe(GameApp app)

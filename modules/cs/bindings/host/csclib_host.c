@@ -1,10 +1,10 @@
-/* C# → joy 胶水层：宿主服务（日志 / 退出）。
+/* C# → SlothLite 胶水层：宿主服务（日志 / 退出）。
  *
  * 日志固定以 "[cs] " 前缀打到 stdout 并立即 flush，方便 CI 断言冒烟结果。
  */
 #include <stdio.h>
 #include <stdbool.h>
-#include "joy_csharp.h"
+#include "sloth_csharp.h"
 
 static bool s_quit = false;
 static int  s_exit_code = 0;
@@ -27,7 +27,7 @@ static void w_set_exit_code(int code) { s_exit_code = code; }
 
 void csopen_host(void)
 {
-        csx_register_internal_call("Joy.Host::log", (const void*)w_log);
-        csx_register_internal_call("Joy.Host::quit", (const void*)w_quit);
-        csx_register_internal_call("Joy.Host::set_exit_code", (const void*)w_set_exit_code);
+        csx_register_internal_call("Sloth.Host::log", (const void*)w_log);
+        csx_register_internal_call("Sloth.Host::quit", (const void*)w_quit);
+        csx_register_internal_call("Sloth.Host::set_exit_code", (const void*)w_set_exit_code);
 }

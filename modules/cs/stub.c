@@ -1,12 +1,12 @@
 /*
  * C# 后端关闭时的空桩：调用方 csx_* / csopen_* 调用仍可编译、可链接。
  * csx_create() 返回 NULL，宿主据此直接退出，不会真正走到这些函数。
- * 模块启用时 ENABLED_CS_SCRIPT 被定义，本文件内容为空，由 jcsx.c 提供实现。
+ * 模块启用时 ENABLED_CS_SCRIPT 被定义，本文件内容为空，由 csx.c 提供实现。
  */
 #include <stdbool.h>
 #include <stddef.h>
 
-#include "joy_csharp.h"
+#include "sloth_csharp.h"
 
 #ifndef ENABLED_CS_SCRIPT
 csx_p csx_create(void) { return NULL; }
@@ -36,12 +36,12 @@ MonoObject* csx_invoke_method(csx_p csx, csx_method_p method, void** args) {
 }
 void csx_method_free(csx_method_p method) { (void)method; }
 
-/* 胶水层同理：未启用时不注册任何 internal call（声明见 joy_csharp.h） */
+/* 胶水层同理：未启用时不注册任何 internal call（声明见 sloth_csharp.h） */
 void csopen_input(void) {}
 void csopen_host(void) {}
 void csopen_api(void) {}
 
-/* 输入桥 / 宿主状态同理：宿主只通过 joy_csharp.h 调用，关闭模块时也要能链接 */
+/* 输入桥 / 宿主状态同理：宿主只通过 sloth_csharp.h 调用，关闭模块时也要能链接 */
 void csx_input_key(int scancode, bool down) { (void)scancode; (void)down; }
 void csx_input_mouse_move(float x, float y) { (void)x; (void)y; }
 void csx_input_mouse_button(int button, bool down) { (void)button; (void)down; }

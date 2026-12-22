@@ -9,7 +9,7 @@
 
 > **仓库里不再有任何散装托管 DLL。** 两个平台都只认 `nupkg/`：
 > - 桌面（CoreCLR）：`dotnet publish --self-contained` 直接消费，**部署完整运行时**；
-> - Android（MonoVM）：`cmake/JoyMonoVm.cmake` 在 configure 阶段解包，
+> - Android（MonoVM）：`cmake/SlothMonoVm.cmake` 在 configure 阶段解包，
 >   按白名单 `cmake/JoyBclWhitelist.cmake` 暂存（APK 体积敏感，且有真机验证）。
 >
 > **桌面刻意不裁剪 BCL**：曾按 30 个白名单裁到 48.6MB，但 CoreLib 的 AssemblyRef
@@ -21,10 +21,10 @@
 ## Android 的运行时
 
 平台名按 ABI 映射：`android-arm64` / `android-armv7` / `android-x64`，
-可用 `-DJOY_CLR_PLATFORM=<目录名>` 覆盖；`-DJOY_MONOVM_ANDROID_VERSION=<版本>`
+可用 `-DSLOTH_CLR_PLATFORM=<目录名>` 覆盖；`-DSLOTH_MONOVM_ANDROID_VERSION=<版本>`
 指定 runtime pack 版本（默认 8.0.17，必须与 `nupkg/` 里的文件名一致）。
 
-`joy_monovm_stage()`（`cmake/JoyMonoVm.cmake`）在 configure 阶段把
+`sloth_monovm_stage()`（`cmake/SlothMonoVm.cmake`）在 configure 阶段把
 `nupkg/microsoft.netcore.app.runtime.mono.android-arm64.<ver>.nupkg` 解到
 `<build>/_monovm/<ver>/`，按白名单暂存成：
 
@@ -52,7 +52,7 @@ BCL 不能跨平台共用：`System.Private.CoreLib.dll` 按 RID 构建，Androi
 
 两个版本不同是正常的：MonoVM 与 CoreCLR 是两套运行时实现，各自的 CoreLib
 不能互借。升级时只换对应的 nupkg；Android 还要同步改
-`-DJOY_MONOVM_ANDROID_VERSION`（默认 8.0.17），否则找不到包。
+`-DSLOTH_MONOVM_ANDROID_VERSION`（默认 8.0.17），否则找不到包。
 
 CI 的 macOS job 必须固定 `-DCMAKE_OSX_ARCHITECTURES=arm64`。
 
@@ -70,7 +70,7 @@ CI 的 macOS job 必须固定 `-DCMAKE_OSX_ARCHITECTURES=arm64`。
 把 `SystemNative_*` / 全球化 / zlib 等 P/Invoke 目标拆成独立共享库
 （`libmonosgen-2.0.so` 的 `DT_NEEDED` 只有 `libm/libdl/liblog/libz/libc`，
 不含这些实现）。MonoVM 启动与首次 JIT 时按 SONAME `dlopen`，缺任一个都会
-闪退，而 cpp / lua / js 因为从不初始化 CLR 看不出问题。`joy_examples_deploy_clr()`
+闪退，而 cpp / lua / js 因为从不初始化 CLR 看不出问题。`sloth_examples_deploy_clr()`
 把主库和 4 个 shim 一起放进 `lib/<abi>/`，`android.yml` 只给 csharp flavor
 打包并在 APK 清单里做防回归校验。
 
@@ -115,7 +115,7 @@ Artifacts，本机不装 NDK 也能拿到 Android 产物。
 - 桌面：nupkg 版本要与 SDK 解析出的 runtime pack 版本一致（当前 8.0.11，对应
   .NET 8.0.11 与 SDK 9.0.1xx 自带的 8.0.11 targeting pack）。升级时取
   `Microsoft.NETCore.App.Runtime.<rid>/<新版本>` 替换本目录 3 个 nupkg。
-- Android：版本由 `JOY_MONOVM_ANDROID_VERSION`（默认 8.0.17）决定，必须与文件名
+- Android：版本由 `SLOTH_MONOVM_ANDROID_VERSION`（默认 8.0.17）决定，必须与文件名
   一致；换版本就改这个变量。
 - 两边都要同步更新本节表格。
 
@@ -128,7 +128,7 @@ Artifacts，本机不装 NDK 也能拿到 Android 产物。
 > （hostfxr 命令行模式），Android 在 configure 阶段解包暂存后进 APK（MonoVM）。
 > 仓库里已经没有任何平台目录，只剩 `include/`（头文件）与 `nupkg/`。
 
-- **桌面（Windows / Linux / macOS）**：`joy_deploy_selfcontained()` 负责
+- **桌面（Windows / Linux / macOS）**：`sloth_deploy_selfcontained()` 负责
   publish → 复制完整运行时 → 覆盖 `JoyGame.dll`/`pdb`；`JoyGame.runtimeconfig.json`
   （无 framework 节点）由各 CMakeLists 的 POST_BUILD 单独拷入。Linux/macOS 只额外
   设置 `BUILD_RPATH`（`$ORIGIN` / `@loader_path`）供 SDL3 等共享库解析。
@@ -137,7 +137,7 @@ Artifacts，本机不装 NDK 也能拿到 Android 产物。
   **不要再改回从 `runtimes/` 拷 `libcoreclr` / `libSystem.*`**：那会把自包含的
   真 CoreCLR 覆盖成 MonoVM 版本，hostfxr 加载后直接 segfault。
 - **Android**：`libmonosgen-2.0.so` 与 4 个 `libSystem.*.so` 由
-  `joy_examples_deploy_clr()` 放进 `lib/<abi>/`（系统解压后可被加载器找到）；
+  `sloth_examples_deploy_clr()` 放进 `lib/<abi>/`（系统解压后可被加载器找到）；
   BCL 仍随 `assets/lib/` 进 APK，但 `mono_set_dirs()` 要真实路径，宿主在
   `setup_clr_dirs()` 的 `__ANDROID__` 分支里用 `SDL_GetPrefPath()`（内部存储）
   落盘后，把 `MONO_PATH` / `MONO_LIB_DIR` 一起指过去；`modules/cs/jcsx.c`

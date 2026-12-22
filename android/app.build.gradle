@@ -1,9 +1,9 @@
-// joy 的 Android APK 打包配置。
+// SlothLite 的 Android APK 打包配置。
 //
 // .github/workflows/android.yml 会把它复制到 build-apk/app/build.gradle，覆盖
 // SDL/android-project 自带的那份。区别在于：
 //   - SDL 默认工程会用 externalNativeBuild 再跑一遍 ndk-build/CMake 重编 SDL；
-//     而 joy 的 native 部分已由仓库根的 CMake + NDK 交叉编译完成。
+//     而 SlothLite 的 native 部分已由仓库根的 CMake + NDK 交叉编译完成。
 //   - SDLActivity 只会 dlopen 一个 libmain.so 并找 SDL_main，没法在一个 APK
 //     里塞四个入口。所以四个后端各打一个 APK：4 个 productFlavor，
 //     一次 assembleDebug 全出，每个 flavor 用自己的

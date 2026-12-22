@@ -1,9 +1,9 @@
 using System;
 
-namespace JoyGame
+namespace SlothGame
 {
     /// <summary>
-    /// 帧输入快照：把 Joy.Input 的轮询结果 + 冒烟脚本的模拟按键合成一份状态，
+    /// 帧输入快照：把 Sloth.Input 的轮询结果 + 冒烟脚本的模拟按键合成一份状态，
     /// 并提供 Pressed（本帧刚按下）用于场景切换这类边沿触发。
     /// </summary>
     internal sealed class InputState
@@ -23,11 +23,11 @@ namespace JoyGame
             Array.Copy(_now, _prev, KeyCount);
             for (int i = 0; i < KeyCount; i++)
             {
-                _now[i] = _scripted[i] || Joy.Input.key_down(i);
+                _now[i] = _scripted[i] || Sloth.Input.key_down(i);
             }
-            MouseX = Joy.Input.mouse_x();
-            MouseY = Joy.Input.mouse_y();
-            MouseLeft = Joy.Input.mouse_button(1);
+            MouseX = Sloth.Input.mouse_x();
+            MouseY = Sloth.Input.mouse_y();
+            MouseLeft = Sloth.Input.mouse_button(1);
         }
 
         public bool Down(int scancode)

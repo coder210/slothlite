@@ -1,12 +1,12 @@
 # ============================================================
 # C++ 版：薄宿主 + 游戏代码（native plugin 模板）
 #
-#   example_cpp  链接 joy::all，负责 SDL 主循环、填 JoyApi 表并注入游戏侧
-#   game.cpp     游戏逻辑（窗口 / 场景 / 物理 / 绘制），只通过 JoyApi 表调引擎
+#   example_cpp  链接 sloth::all，负责 SDL 主循环、填 SlothApi 表并注入游戏侧
+#   game.cpp     游戏逻辑（窗口 / 场景 / 物理 / 绘制），只通过 SlothApi 表调引擎
 #
-# 两种构建形态，由 JOY_GAME_STATIC 决定（iOS / wasm 默认开启）：
+# 两种构建形态，由 SLOTH_GAME_STATIC 决定（iOS / wasm 默认开启）：
 #   动态（桌面 / Android）：game.cpp 编成独立共享库，宿主运行时 SDL_LoadObject
-#   静态（iOS / wasm）：    game.cpp 直接编进宿主，链接期解析 joy_game_get_hooks
+#   静态（iOS / wasm）：    game.cpp 直接编进宿主，链接期解析 sloth_game_get_hooks
 #
 # 平台依据：
 #   Android — SDL_LoadObject 可用（SDL 走 dlopen），但 .so 必须进 APK 的
@@ -15,40 +15,40 @@
 #   wasm    — dlopen 需要 MAIN_MODULE/SIDE_MODULE + 虚拟 FS 预加载。
 # 后两者默认走静态分支，避免把签名 / 动态链接配置带进模板。
 #
-# 关键约束：游戏代码绝不链接 joy::all。joy::all 是 INTERFACE 源码注入，
-# 一旦链上就会把整个引擎再编一份，出现两套全局状态和两套 joy_obj 句柄表。
-# 游戏侧只 include 契约头（纯 C POD），不 include joy.h、不链 SDL 库。
-# 两种形态都靠 JoyApi 函数指针表调引擎，因此 game.cpp 一行都不用改。
+# 关键约束：游戏代码绝不链接 sloth::all。sloth::all 是 INTERFACE 源码注入，
+# 一旦链上就会把整个引擎再编一份，出现两套全局状态和两套 sloth_obj 句柄表。
+# 游戏侧只 include 契约头（纯 C POD），不 include sloth.h、不链 SDL 库。
+# 两种形态都靠 SlothApi 函数指针表调引擎，因此 game.cpp 一行都不用改。
 #
-# 单一入口 joy_game_get_hooks：动态形态由 SDL_LoadFunction 取，不需要 .lib /
+# 单一入口 sloth_game_get_hooks：动态形态由 SDL_LoadFunction 取，不需要 .lib /
 # __declspec(dllimport)；静态形态由链接器直接解析。
 # ============================================================
 
-# 注入的 joy 引擎源码收在 joy\... 下（source_group 只在当前目录生效）
-joy_ide_source_groups()
+# 注入的 SlothLite 引擎源码收在 Sloth\... 下（source_group 只在当前目录生效）
+sloth_ide_source_groups()
 
 set(_host     "${CMAKE_CURRENT_LIST_DIR}/src/host.cpp")
 set(_game     "${CMAKE_CURRENT_LIST_DIR}/src/game.cpp")
-set(_contract "${CMAKE_CURRENT_LIST_DIR}/src/joy_game_hooks.h")
-set(_vtable_h "${JOY_ROOT}/api/generated/joy_api_vtable.h")
+set(_contract "${CMAKE_CURRENT_LIST_DIR}/src/sloth_game_hooks.h")
+set(_vtable_h "${SLOTH_ROOT}/api/generated/sloth_api_vtable.h")
 set_source_files_properties(${_contract} ${_vtable_h} PROPERTIES HEADER_FILE_ONLY TRUE)
 
-# 本示例真正的代码在真实 src/ 目录里；引擎源码由 joy_ide_source_groups() 归到 joy\...
+# 本示例真正的代码在真实 src/ 目录里；引擎源码由 sloth_ide_source_groups() 归到 Sloth\...
 source_group(TREE "${CMAKE_CURRENT_LIST_DIR}" FILES ${_host} ${_game} ${_contract})
-source_group("joy\\api\\generated" FILES ${_vtable_h})
+source_group("Sloth\\api\\generated" FILES ${_vtable_h})
 
 # ---------------- 构建形态开关 ----------------
-# iOS / wasm 默认静态；其它平台默认动态。新项目可用 -DJOY_GAME_STATIC=ON/OFF
+# iOS / wasm 默认静态；其它平台默认动态。新项目可用 -DSLOTH_GAME_STATIC=ON/OFF
 # 覆盖，两种形态共用同一份 game.cpp 与契约头。
 set(_static_default OFF)
 if(IOS OR EMSCRIPTEN)
     set(_static_default ON)
 endif()
-option(JOY_GAME_STATIC
+option(SLOTH_GAME_STATIC
        "把 game.cpp 直接编进 example_cpp（iOS/wasm 默认开启）" ${_static_default})
 
-# ---------------- 薄宿主（唯一链接 joy::all 的一方） ----------------
-if(JOY_GAME_STATIC)
+# ---------------- 薄宿主（唯一链接 sloth::all 的一方） ----------------
+if(SLOTH_GAME_STATIC)
     set(_host_sources ${_host} ${_game} ${_contract} ${_vtable_h})
 else()
     set(_host_sources ${_host} ${_contract} ${_vtable_h})
@@ -63,25 +63,25 @@ if(ANDROID)
 else()
     add_executable(example_cpp ${_host_sources})
 endif()
-target_link_libraries(example_cpp PRIVATE joy::all)
+target_link_libraries(example_cpp PRIVATE sloth::all)
 target_include_directories(example_cpp PRIVATE
-    "${JOY_ROOT}/api"
+    "${SLOTH_ROOT}/api"
     "${CMAKE_CURRENT_LIST_DIR}/src")
-if(JOY_GAME_STATIC)
-    target_compile_definitions(example_cpp PRIVATE JOY_GAME_STATIC=1)
+if(SLOTH_GAME_STATIC)
+    target_compile_definitions(example_cpp PRIVATE SLOTH_GAME_STATIC=1)
 endif()
 
 # ---------------- 游戏共享库（仅动态形态） ----------------
-if(NOT JOY_GAME_STATIC)
-    add_library(JoyGameCpp SHARED ${_game} ${_contract} ${_vtable_h})
-    target_include_directories(JoyGameCpp PRIVATE
-        "${JOY_ROOT}/api"                  # generated/joy_api_vtable.h
-        "${CMAKE_CURRENT_LIST_DIR}/src")  # joy_game_hooks.h
-    # /utf-8 原本由 joy_all 的 INTERFACE 编译选项传给消费方；游戏库刻意不链
-    # joy::all，必须自己补上，否则 MSVC 按 GBK(936) 解析 UTF-8 源码，中文字符串
+if(NOT SLOTH_GAME_STATIC)
+    add_library(SlothGameCpp SHARED ${_game} ${_contract} ${_vtable_h})
+    target_include_directories(SlothGameCpp PRIVATE
+        "${SLOTH_ROOT}/api"                  # generated/sloth_api_vtable.h
+        "${CMAKE_CURRENT_LIST_DIR}/src")  # sloth_game_hooks.h
+    # /utf-8 原本由 sloth_all 的 INTERFACE 编译选项传给消费方；游戏库刻意不链
+    # sloth::all，必须自己补上，否则 MSVC 按 GBK(936) 解析 UTF-8 源码，中文字符串
     # 会触发 C4819 / C3688 并把字符串截断成语法错误。
     if(MSVC)
-        target_compile_options(JoyGameCpp PRIVATE /utf-8)
+        target_compile_options(SlothGameCpp PRIVATE /utf-8)
     endif()
 
     if(ANDROID)
@@ -92,27 +92,27 @@ if(NOT JOY_GAME_STATIC)
         if(NOT _abi)
             set(_abi "${ANDROID_ABI}")
         endif()
-        set_target_properties(JoyGameCpp PROPERTIES
+        set_target_properties(SlothGameCpp PROPERTIES
             LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib/${_abi}")
     else()
         # 桌面：游戏 DLL 落进运行期资源根的 cpp/ 子目录（路径不带 assets/ 前缀）。
-        # 用 JOY_EXAMPLE_ASSET_ROOT 而不是 $<TARGET_FILE_DIR:example_cpp>，
+        # 用 SLOTH_EXAMPLE_ASSET_ROOT 而不是 $<TARGET_FILE_DIR:example_cpp>，
         # 避免在 POST_BUILD 里反向引用宿主 target 形成依赖环。
-        add_custom_command(TARGET JoyGameCpp POST_BUILD
+        add_custom_command(TARGET SlothGameCpp POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E make_directory
-                    "${JOY_EXAMPLE_ASSET_ROOT}/cpp"
+                    "${SLOTH_EXAMPLE_ASSET_ROOT}/cpp"
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                    "$<TARGET_FILE:JoyGameCpp>"
-                    "${JOY_EXAMPLE_ASSET_ROOT}/cpp/$<TARGET_FILE_NAME:JoyGameCpp>"
+                    "$<TARGET_FILE:SlothGameCpp>"
+                    "${SLOTH_EXAMPLE_ASSET_ROOT}/cpp/$<TARGET_FILE_NAME:SlothGameCpp>"
             COMMENT "Deploying game DLL into cpp/")
     endif()
-    add_dependencies(example_cpp JoyGameCpp)
+    add_dependencies(example_cpp SlothGameCpp)
 endif()
 
 # 资源内容直接铺在 exe 旁（桌面）或 pack/（Android），与 APK assets 根一致
 add_custom_command(TARGET example_cpp POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
-            "${JOY_EXAMPLE_ASSETS}" "${JOY_EXAMPLE_ASSET_ROOT}"
+            "${SLOTH_EXAMPLE_ASSETS}" "${SLOTH_EXAMPLE_ASSET_ROOT}"
     COMMENT "Copying shared assets for example_cpp")
 
 # cs 模块已不链接 mono_*（jcsx.c 动态加载），cpp 示例也不需要 CLR 运行时。

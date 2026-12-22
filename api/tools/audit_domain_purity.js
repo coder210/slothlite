@@ -3,10 +3,10 @@
  * 域纯度审计：一个 .c 只能承载一个域的公开接口。
  *
  * 判定口径（刻意从严，避免误报）：
- *   - 只算「函数定义」：`joy_<域>_<动作>` 后紧跟 '('，配对 ')' 之后跳过空白是 '{'；
- *   - 不算调用（`joy_core_get_raw_window(...)` 出现在 r2d 里是正常单向依赖）；
+ *   - 只算「函数定义」：`SLOTH_<域>_<动作>` 后紧跟 '('，配对 ')' 之后跳过空白是 '{'；
+ *   - 不算调用（`sloth_core_get_raw_window(...)` 出现在 r2d 里是正常单向依赖）；
  *   - 不算声明（以 ';' 结尾）；
- *   - 不算类型名（`joy_image_p` / `joy_animation_t` 是 jdefs.h 的共享句柄）；
+ *   - 不算类型名（`sloth_image_p` / `sloth_animation_t` 是 defs.h 的共享句柄）；
  *   - 不算注释里的提及。
  *
  * 用法：
@@ -17,7 +17,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '../..');
-/* math 只由 api/generated/jmath_wrappers.c 实现（不扫生成物），
+/* math 只由 api/generated/sloth_math_wrappers.c 实现（不扫生成物），
  * 手写域里碰撞/GJK/box2d 已拆到 collision，见 audit_domain_layout.js。 */
 const DOMAINS = ['core', 'math', 'collision', 'r2d', 'r3d', 'scene', 'net', 'sys', 'audio', 'codec'];
 
@@ -29,7 +29,7 @@ function strip(s) {
 
 function findDefs(src) {
   const out = [];
-  for (const m of src.matchAll(/\bjoy_([a-z0-9]+)_([a-z0-9_]+)\b/g)) {
+  for (const m of src.matchAll(/\bsloth_([a-z0-9]+)_([a-z0-9_]+)\b/g)) {
     const name = m[0];
     let i = m.index + name.length;
     while (i < src.length && /\s/.test(src[i])) i++;
@@ -52,7 +52,7 @@ function findDefs(src) {
 
 const srcDir = path.join(ROOT, 'src');
 if (!fs.existsSync(srcDir)) {
-  console.error('找不到 src/ 目录，请在 joy 仓库根目录运行');
+  console.error('找不到 src/ 目录，请在 SlothLite 仓库根目录运行');
   process.exit(2);
 }
 

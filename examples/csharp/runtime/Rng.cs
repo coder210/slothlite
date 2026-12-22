@@ -1,4 +1,4 @@
-namespace JoyGame
+namespace SlothGame
 {
     /// <summary>
     /// 确定性随机：xorshift32。四个示例（cpp / csharp / lua / js）共用同一算法与

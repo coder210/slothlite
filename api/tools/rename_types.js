@@ -9,7 +9,7 @@
  *   node api/tools/rename_types.js --trim-ws    清理「含新类型名的行」的行尾空白（不增删行）
  *   node api/tools/rename_types.js --check-aliases  校验冻结表与现有生成物类名集合一致
  *
- * 选项：--only <前缀,逗号分隔>  仅处理这些相对路径前缀（如 src/,include/joy/）
+ * 选项：--only <前缀,逗号分隔>  仅处理这些相对路径前缀（如 src/,include/sloth/）
  *       --map public|private|all  选映射表（默认 public）
  *       --tags                  额外做 struct-tag 定向替换（默认关闭，见 §1 说明）
  *
@@ -30,18 +30,18 @@ const PRIVATE_MAP_FILE = P('api/idl/private_type_map.json');
 const MACRO_MAP_FILE = P('api/idl/macro_rename_map.json');
 const ALIAS_FILE = P('api/idl/handle_aliases.json');
 
-/* §3.2 标准 C 类型（含 SCALARS 里出现的别名），不能加 joy_ */
+/* §3.2 标准 C 类型（含 SCALARS 里出现的别名），不能加 SLOTH_ */
 const STDLIB = new Set([
   'int8_t', 'uint8_t', 'int16_t', 'uint16_t', 'int32_t', 'uint32_t',
   'int64_t', 'uint64_t', 'size_t', 'ssize_t', 'intptr_t', 'uintptr_t',
   'wchar_t', 'time_t', 'va_list', 'ptrdiff_t', 'jmp_buf',
 ]);
-/* §3.3 这两个是宏函数 jvector_t(name)/jvector_p(name)，不是类型；改成 joy_vector_t
+/* §3.3 这两个是宏函数 jvector_t(name)/jvector_p(name)，不是类型；改成 sloth_vector_t
  * 会与真类型撞车。映射表里不建条目。 */
 const MACRO_FNS = new Set(['jvector_t', 'jvector_p']);
 /* 注意：源码注释里曾有一处 r3d 句柄的笔误旧称（少写了项目前缀 j），
  * 不是真实 typedef。采集时剥离注释，避免它进映射表后把冻结表
- * joy_r3d_p 对应的类名从 Jr3d 覆盖成 R3d。该注释已在批 2 修正。 */
+ * sloth_r3d_p 对应的类名从 Jr3d 覆盖成 R3d。该注释已在批 2 修正。 */
 
 /* 不参与替换的路径（生成物由生成器重出、文档是历史留档、第三方与构建产物） */
 const EXCLUDE_PREFIX = [
@@ -60,17 +60,17 @@ function pascal(s) {
   return s.split('_').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1)).join('');
 }
 
-/* §1 命名规则：j<概念> -> joy_<概念>，<概念> -> joy_<概念>，后缀不变，不插域 */
+/* §1 命名规则：j<概念> -> SLOTH_<概念>，<概念> -> SLOTH_<概念>，后缀不变，不插域 */
 function toNew(n) {
-  if (n.startsWith('joy_')) return n;
-  if (n.startsWith('joystick_')) return 'joy_joystick_' + n.slice('joystick_'.length);
-  if (n.startsWith('j')) return 'joy_' + n.slice(1);
-  return 'joy_' + n;
+  if (n.startsWith('SLOTH_')) return n;
+  if (n.startsWith('joystick_')) return 'sloth_joystick_' + n.slice('joystick_'.length);
+  if (n.startsWith('j')) return 'SLOTH_' + n.slice(1);
+  return 'SLOTH_' + n;
 }
 
 /* 采集公开头里所有 _t/_p 标识符 */
 function collectTypeNames() {
-  const dir = P('include/joy');
+  const dir = P('include/SlothLite');
   const out = new Set();
   for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.h'))) {
     /* 只清注释字符、保留换行（不影响后续按行原位替换）；注释里的笔误旧称不应
@@ -121,7 +121,7 @@ function buildPrivateMap(publicMap) {
       } else if (/\.(c|h|cpp|hpp|js|cs|idl|json|md)$/.test(x.name)) outside.push(fp);
     }
   };
-  for (const d of ['include/joy','api/generated','api/idl','api/tools','api/runtime','examples','modules']) walk(P(d));
+  for (const d of ['include/SlothLite','api/generated','api/idl','api/tools','api/runtime','examples','modules']) walk(P(d));
   const text = outside.map(f => { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } }).join('\n');
   const map = {};
   for (const n of [...defined.keys()].sort()) {
@@ -133,7 +133,7 @@ function buildPrivateMap(publicMap) {
   return map;
 }
 
-/* 运行期一律从文件读映射表，避免批 2 改完公开头后重新采集出 joy_x -> joy_x 自映射。 */
+/* 运行期一律从文件读映射表，避免批 2 改完公开头后重新采集出 sloth_x -> sloth_x 自映射。 */
 function loadMap(which) {
   const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
   if (which === 'private') return read(PRIVATE_MAP_FILE);
@@ -208,9 +208,9 @@ function doReplace(src, map, tags) {
 
 /* struct tag：只在 `typedef struct TAG` 与 `struct TAG` 上下文出现，单独成表 */
 function buildTagMap() {
-  const dir = P('include/joy');
+  const dir = P('include/SlothLite');
   const out = new Set();
-  for (const f of ['jtypes.h', 'jdefs.h', 'jmath.h']) {
+  for (const f of ['types.h', 'defs.h', 'math.h']) {
     const fp = path.join(dir, f);
     const s = fs.readFileSync(fp, 'utf8');
     let m;
@@ -256,12 +256,12 @@ function main() {
 
   if (args.cmd === '--check-aliases') {
     const aliases = JSON.parse(fs.readFileSync(ALIAS_FILE, 'utf8'));
-    const vt = fs.readFileSync(P('api/generated/joy_api_vtable.h'), 'utf8');
+    const vt = fs.readFileSync(P('api/generated/sloth_api_vtable.h'), 'utf8');
     const cs = fs.readFileSync(P('modules/cs/scripts/Api.generated.cs'), 'utf8');
     const vCls = new Set([...vt.matchAll(/typedef\s+struct\s+(\w+)\s*\{\s*uint64_t\s+h;\s*\}\s*\1\s*;/g)].map(m => m[1]));
     const cCls = new Set([...cs.matchAll(/public\s+sealed\s+class\s+(\w+)/g)].map(m => m[1]));
     const baseline = new Set(Object.values(aliases));
-    const missV = [...vCls].filter(x => !baseline.has(x) && x !== 'JoyApi');
+    const missV = [...vCls].filter(x => !baseline.has(x) && x !== 'SlothApi');
     const missC = [...cCls].filter(x => !baseline.has(x));
     console.log('vtable 句柄类', vCls.size, 'C# sealed 类', cCls.size, '冻结基线', baseline.size);
     console.log('未被冻结表覆盖(vtable):', JSON.stringify(missV));

@@ -1,4 +1,4 @@
-namespace JoyGame
+namespace SlothGame
 {
     /// <summary>
     /// 界面文案：只有字体确实含 CJK 字形时才显示中文，否则降级为纯 ASCII。

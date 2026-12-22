@@ -2,7 +2,7 @@
 
 根目录顶层的 `.c/.h` 是 joy 核心直接使用的第三方单文件库（mongoose、kcp、cJSON、
 stb_truetype 等）；子目录按第三方项目分组，由**启用它的脚本模块**显式引入。
-`joy_add.cmake` 的核心 GLOB 只收 `external/*.c`（不递归），所以模块关闭时这些
+`sloth_add.cmake` 的核心 GLOB 只收 `external/*.c`（不递归），所以模块关闭时这些
 VM 源码零成本，不会被编进可执行文件。
 
 | 目录 | 用途 | 引入方 |
@@ -14,7 +14,7 @@ VM 源码零成本，不会被编进可执行文件。
 
 模块胶水用基于 include 根的逻辑路径引用第三方：`#include "lua/lauxlib.h"`、
 `#include "lua_cjson/lua_cjson.h"`、`#include "duktape/duktape.h"`，位置由
-`JOY_EXTERNAL_DIR`（默认 `${JOY_SOURCE_DIR}/external`）决定，不再写
+`SLOTH_EXTERNAL_DIR`（默认 `${SLOTH_SOURCE_DIR}/external`）决定，不再写
 `../external/...` 这类把模块与第三方位置绑死的跨目录相对路径。
 
 许可证与版权声明见各源文件头部；这些是源码快照，升级时整体替换目录即可。

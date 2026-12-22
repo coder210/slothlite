@@ -39,7 +39,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      # JoyGame.csproj / Joy.csproj 是 netstandard2.0，构建期需要 dotnet。
+      # SlothGame.csproj / Sloth.csproj 是 netstandard2.0，构建期需要 dotnet。
       - name: Setup .NET 8 SDK
         uses: actions/setup-dotnet@v4
         with:
@@ -110,7 +110,7 @@ jobs:
             || { echo "::error::NDK toolchain file missing"; exit 1; }
 
       # 运行时与平台 BCL 来自 runtimes/nupkg 里的 MonoVM runtime pack（configure 时
-      # 由 cmake/JoyMonoVm.cmake 解包暂存），仓库里已无散装 DLL。CI 校验包在位、
+      # 由 cmake/SlothMonoVm.cmake 解包暂存），仓库里已无散装 DLL。CI 校验包在位、
       # 条目齐全、主库架构与导出符号正确，不联网下载。
       - name: Verify MonoVM runtime pack
         shell: bash
@@ -165,7 +165,7 @@ jobs:
         run: |
           set -euo pipefail
           test -f "build-android/lib/$ANDROID_ABI/libmonosgen-2.0.so"
-          test -f "build-android/lib/$ANDROID_ABI/libJoyGameCpp.so"
+          test -f "build-android/lib/$ANDROID_ABI/libSlothGameCpp.so"
           # Android 版 CoreLib 的 P/Invoke 目标被拆成独立 shim，少一个都会让
           # MonoVM 启动时 dlopen 失败闪退。
           for f in libSystem.Native.so libSystem.Globalization.Native.so \
@@ -181,7 +181,7 @@ jobs:
             test -f "$so" || { echo "::error::missing $so"; exit 1; }
             grep -aq 'SDL_main' "$so" || { echo "::error::$so 未导出 SDL_main"; exit 1; }
           done
-          test -f build-android/pack/JoyGame.dll
+          test -f build-android/pack/SlothGame.dll
           test -f build-android/pack/lib/System.Private.CoreLib.dll
           test -f build-android/pack/scripts/main.lua
           test -f build-android/pack/scripts/main.js
@@ -209,9 +209,9 @@ jobs:
 
           sdl3="$(find build-android -name 'libSDL3.so' -type f -print -quit)"
           mono="build-android/lib/$ANDROID_ABI/libmonosgen-2.0.so"
-          cpp_game="build-android/lib/$ANDROID_ABI/libJoyGameCpp.so"
+          cpp_game="build-android/lib/$ANDROID_ABI/libSlothGameCpp.so"
           test -n "$sdl3" || { echo "::error::libSDL3.so missing from cross-build"; exit 1; }
-          # joy::all 含 cs 模块，四个后端的导入表都带 mono_*，主库每个 APK 都要有。
+          # sloth::all 含 cs 模块，四个后端的导入表都带 mono_*，主库每个 APK 都要有。
           test -f "$mono" || { echo "::error::libmonosgen-2.0.so missing"; exit 1; }
 
           # 若任一 libmain.so 依赖 NDK 的 C++ 运行时，系统不提供，必须一起打进 APK。
@@ -235,10 +235,10 @@ jobs:
             # 该后端 desktop 窗口标题一致。desktop 源码是唯一数据源，
             # 任一侧改动不同步就直接在这里拦住，避免又变回统一的 "Game"。
             case "$backend" in
-              cpp)    src='examples/cpp/src/game.cpp';          label='Joy CPP Topdown' ;;
-              lua)    src='examples/lua/src/main.lua';          label='Joy Lua Topdown' ;;
-              js)     src='examples/js/src/main.js';            label='Joy JS Topdown' ;;
-              csharp) src='examples/csharp/runtime/GameApp.cs'; label='Joy C# Topdown' ;;
+              cpp)    src='examples/cpp/src/game.cpp';          label='SlothLite CPP Topdown' ;;
+              lua)    src='examples/lua/src/main.lua';          label='SlothLite Lua Topdown' ;;
+              js)     src='examples/js/src/main.js';            label='SlothLite JS Topdown' ;;
+              csharp) src='examples/csharp/runtime/GameApp.cs'; label='SlothLite C# Topdown' ;;
             esac
             grep -Fq "\"$label\"" "$src" \
               || { echo "::error::$src 窗口标题已变更，请同步 android/labels/$backend"; exit 1; }
@@ -258,7 +258,7 @@ jobs:
               cpp)
                 cp build-android/cpp/libmain.so "$jni/libmain.so"
                 # C++ 宿主用裸库名让 linker 从 lib/<abi>/ 找游戏库。
-                cp "$cpp_game" "$jni/libJoyGameCpp.so" ;;
+                cp "$cpp_game" "$jni/libSlothGameCpp.so" ;;
               lua)    cp build-android/lua/libmain.so "$jni/libmain.so" ;;
               js)     cp build-android/js/libmain.so "$jni/libmain.so" ;;
               csharp) cp build-android/csharp_host/libmain.so "$jni/libmain.so"
@@ -280,7 +280,7 @@ jobs:
                       cp "$pack/scripts/main.lua" "$assets/scripts/" ;;
               js)     mkdir -p "$assets/scripts"
                       cp "$pack/scripts/main.js" "$assets/scripts/" ;;
-              csharp) cp "$pack/JoyGame.dll" "$assets/"
+              csharp) cp "$pack/SlothGame.dll" "$assets/"
                       cp -a "$pack/lib" "$assets/" ;;
               cpp)    : ;;
             esac
@@ -302,30 +302,30 @@ jobs:
           for backend in cpp lua js csharp; do
             apk="$(find "build-apk/app/build/outputs/apk/$backend" -name '*.apk' -type f -print -quit)"
             test -n "$apk" || { echo "::error::$backend 没有产出 APK"; exit 1; }
-            cp "$apk" "joy-example-$backend-${ANDROID_ABI}-debug.apk"
+            cp "$apk" "sloth-example-$backend-${ANDROID_ABI}-debug.apk"
           done
 
           # C# 包必须同时带齐 native shim 与 assets 里的 BCL / 程序集，
           # 少一样都会表现为启动闪退；在 CI 里直接查 APK 清单防回归。
-          unzip -Z1 "joy-example-csharp-${ANDROID_ABI}-debug.apk" > /tmp/csharp-apk.txt
+          unzip -Z1 "sloth-example-csharp-${ANDROID_ABI}-debug.apk" > /tmp/csharp-apk.txt
           for f in libSystem.Native.so libSystem.Globalization.Native.so \
                    libSystem.IO.Compression.Native.so \
                    libSystem.Security.Cryptography.Native.Android.so; do
             grep -qx "lib/$ANDROID_ABI/$f" /tmp/csharp-apk.txt \
               || { echo "::error::csharp APK 缺 $f"; exit 1; }
           done
-          grep -qx "assets/JoyGame.dll" /tmp/csharp-apk.txt \
-            || { echo "::error::csharp APK 缺 assets/JoyGame.dll"; exit 1; }
+          grep -qx "assets/SlothGame.dll" /tmp/csharp-apk.txt \
+            || { echo "::error::csharp APK 缺 assets/SlothGame.dll"; exit 1; }
           grep -qx "assets/lib/System.Private.CoreLib.dll" /tmp/csharp-apk.txt \
             || { echo "::error::csharp APK 缺 assets/lib/System.Private.CoreLib.dll"; exit 1; }
-          ls -lh joy-example-*-debug.apk
+          ls -lh sloth-example-*-debug.apk
 
       - name: Upload Android APKs
         uses: actions/upload-artifact@v4
         with:
-          name: joy-android-${{ env.ANDROID_ABI }}
+          name: sloth-android-${{ env.ANDROID_ABI }}
           # 只给最终可安装的包；libmain.so / pack/ 等中间产物不再混进 artifact。
-          path: joy-example-*-${{ env.ANDROID_ABI }}-debug.apk
+          path: sloth-example-*-${{ env.ANDROID_ABI }}-debug.apk
           if-no-files-found: error
           retention-days: 14
 
@@ -345,18 +345,18 @@ jobs:
           {
             (grep -nE 'error:|fatal error:|undefined reference|ninja: build stopped|CMake Error|FAILURE:|What went wrong|Could not resolve|SDK location not found|Error [0-9]+' "${present[@]}" || true) | head -30
             tail -n 12 <(cat "${present[@]}")
-          } > /tmp/joy-errors.txt
+          } > /tmp/sloth-errors.txt
           while IFS= read -r line; do
             line="${line//%/%25}"
             line="${line//$'\r'/%0D}"
             echo "::error::$line"
-          done < /tmp/joy-errors.txt
+          done < /tmp/sloth-errors.txt
 
       - name: Upload logs on failure
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: joy-android-logs-${{ env.ANDROID_ABI }}
+          name: sloth-android-logs-${{ env.ANDROID_ABI }}
           path: |
             configure-android.log
             build-android.log

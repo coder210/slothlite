@@ -1,20 +1,20 @@
 #include <SDL3/SDL.h>
 #include "duktape/duktape.h"
-#include <joy/joy.h>
-#include "../../src/joy_internal.h"
-#include "joy_js.h"
+#include <sloth/sloth.h>
+#include "../../src/sloth_internal.h"
+#include "sloth_js.h"
 
 /* setEnv / getEnv 前向声明 */
 static duk_ret_t js_set_env(duk_context* ctx);
 static duk_ret_t js_get_env(duk_context* ctx);
 
-struct joy_jsx {
+struct sloth_jsx {
 	duk_context* ctx;
 	void* userdata;
 	char* watch_file;
 	SDL_Time last_mtime;
 	duk_context* env;
-	joy_event_callbacks_t cbs;   /* C 层事件回调集合 */
+	sloth_event_callbacks_t cbs;   /* C 层事件回调集合 */
 };
 
 /* 最小 console.log：duktape 没有内置 console，旧胶水 base.c 删除后
@@ -23,33 +23,33 @@ static duk_ret_t js_console_log(duk_context* ctx)
 {
 	duk_idx_t i, n = duk_get_top(ctx);
 	for (i = 0; i < n; ++i) {
-		joy_core_log_info("%s", duk_safe_to_string(ctx, i));
+		sloth_core_log_info("%s", duk_safe_to_string(ctx, i));
 	}
 	return 0;
 }
 
-/* 查找 joy.func 并调用 args… */
-static bool call_joy_js(duk_context* ctx, const char* func, int nargs)
+/* 查找 sloth.func 并调用 args… */
+static bool call_sloth_js(duk_context* ctx, const char* func, int nargs)
 {
 	/* 栈上已推入 nargs 个参数: [arg1, arg2, ..., argN] */
-	duk_get_global_string(ctx, "joy");
+	duk_get_global_string(ctx, "sloth");
 	if (duk_is_undefined(ctx, -1)) {
-		duk_pop_n(ctx, nargs + 1);  /* pop joy + 所有 arg */
+		duk_pop_n(ctx, nargs + 1);  /* pop sloth + 所有 arg */
 		return false;
 	}
 	duk_get_prop_string(ctx, -1, func);
 	if (duk_is_undefined(ctx, -1)) {
-		duk_pop_n(ctx, nargs + 2);  /* pop func + joy + 所有 arg */
+		duk_pop_n(ctx, nargs + 2);  /* pop func + sloth + 所有 arg */
 		return false;
 	}
-	/* 栈: [args..., joy, func] */
-	duk_remove(ctx, -2);           /* 去掉 joy → [args..., func] */
+	/* 栈: [args..., sloth, func] */
+	duk_remove(ctx, -2);           /* 去掉 sloth → [args..., func] */
 
 	/* 移动 func 到 args 之下: [func, args...] */
 	duk_insert(ctx, -(nargs + 1));
 
 	if (duk_pcall(ctx, nargs)) {
-		joy_core_log_error("joy.%s: %s", func, duk_to_string(ctx, -1));
+		sloth_core_log_error("sloth.%s: %s", func, duk_to_string(ctx, -1));
 		duk_pop(ctx);
 		return false;
 	}
@@ -57,7 +57,7 @@ static bool call_joy_js(duk_context* ctx, const char* func, int nargs)
 	return true;
 }
 
-/* ===== 默认回调，自动转发到 joy.* ===== */
+/* ===== 默认回调，自动转发到 sloth.* ===== */
 
 static void default_mousepressed(float x, float y, int b, void* arg)
 {
@@ -66,7 +66,7 @@ static void default_mousepressed(float x, float y, int b, void* arg)
 	duk_push_number(ctx, (duk_double_t)x);
 	duk_push_number(ctx, (duk_double_t)y);
 	duk_push_number(ctx, (duk_double_t)b);
-	call_joy_js(ctx, "mousepressed", 3);
+	call_sloth_js(ctx, "mousepressed", 3);
 }
 
 static void default_mousereleased(float x, float y, int b, void* arg)
@@ -76,7 +76,7 @@ static void default_mousereleased(float x, float y, int b, void* arg)
 	duk_push_number(ctx, (duk_double_t)x);
 	duk_push_number(ctx, (duk_double_t)y);
 	duk_push_number(ctx, (duk_double_t)b);
-	call_joy_js(ctx, "mousereleased", 3);
+	call_sloth_js(ctx, "mousereleased", 3);
 }
 
 static void default_mousemoved(float x, float y, float dx, float dy, void* arg)
@@ -87,7 +87,7 @@ static void default_mousemoved(float x, float y, float dx, float dy, void* arg)
 	duk_push_number(ctx, (duk_double_t)y);
 	duk_push_number(ctx, (duk_double_t)dx);
 	duk_push_number(ctx, (duk_double_t)dy);
-	call_joy_js(ctx, "mousemoved", 4);
+	call_sloth_js(ctx, "mousemoved", 4);
 }
 
 static void default_keypressed(const char* key, int sc, bool rep, bool ctrl, bool shift, bool alt, void* arg)
@@ -100,7 +100,7 @@ static void default_keypressed(const char* key, int sc, bool rep, bool ctrl, boo
 	duk_push_boolean(ctx, ctrl ? 1 : 0);
 	duk_push_boolean(ctx, shift ? 1 : 0);
 	duk_push_boolean(ctx, alt ? 1 : 0);
-	call_joy_js(ctx, "keypressed", 6);
+	call_sloth_js(ctx, "keypressed", 6);
 }
 
 static void default_keyreleased(const char* key, int sc, void* arg)
@@ -109,7 +109,7 @@ static void default_keyreleased(const char* key, int sc, void* arg)
 	duk_context* ctx = jsx->ctx;
 	duk_push_string(ctx, key);
 	duk_push_number(ctx, (duk_double_t)sc);
-	call_joy_js(ctx, "keyreleased", 2);
+	call_sloth_js(ctx, "keyreleased", 2);
 }
 
 static void default_textinput(const char* text, void* arg)
@@ -117,7 +117,7 @@ static void default_textinput(const char* text, void* arg)
 	jsx_p jsx = (jsx_p)arg;
 	duk_context* ctx = jsx->ctx;
 	duk_push_string(ctx, text);
-	call_joy_js(ctx, "textinput", 1);
+	call_sloth_js(ctx, "textinput", 1);
 }
 
 static void default_resize(int w, int h, void* arg)
@@ -126,7 +126,7 @@ static void default_resize(int w, int h, void* arg)
 	duk_context* ctx = jsx->ctx;
 	duk_push_number(ctx, (duk_double_t)w);
 	duk_push_number(ctx, (duk_double_t)h);
-	call_joy_js(ctx, "resize", 2);
+	call_sloth_js(ctx, "resize", 2);
 }
 
 static void default_process_event(const void* event, void* arg)
@@ -134,7 +134,7 @@ static void default_process_event(const void* event, void* arg)
 	jsx_p jsx = (jsx_p)arg;
 	duk_context* ctx = jsx->ctx;
 	duk_push_pointer(ctx, (void*)event);
-	call_joy_js(ctx, "process_event", 1);
+	call_sloth_js(ctx, "process_event", 1);
 }
 
 jsx_p jsx_create(void)
@@ -169,9 +169,9 @@ jsx_p jsx_create(void)
 	jsopen_api(jsx->ctx);
 
 
-	/* 创建全局 joy 对象 */
+	/* 创建全局 sloth 对象 */
 	duk_push_object(jsx->ctx);
-	duk_put_global_string(jsx->ctx, "joy");
+	duk_put_global_string(jsx->ctx, "sloth");
 
 	/* 注册全局 set_env / get_env（与 Lua API 一致）*/
 	duk_push_c_function(jsx->ctx, js_set_env, 2);
@@ -199,13 +199,13 @@ void* jsx_get_context(jsx_p jsx)
 bool jsx_dofile(jsx_p jsx, const char* filename)
 {
 	size_t data_size = 0;
-	char* data = joy_core_utils_read_file(filename, &data_size);
+	char* data = sloth_core_utils_read_file(filename, &data_size);
 	if (data) {
 		duk_push_lstring(jsx->ctx, data, data_size);
 		if (duk_peval(jsx->ctx) != 0) {
 			/* 执行错误，错误消息在栈顶 */
 			SDL_free(data);
-			joy_core_log_info("%s", duk_to_string(jsx->ctx, -1));
+			sloth_core_log_info("%s", duk_to_string(jsx->ctx, -1));
 			duk_pop(jsx->ctx);
 			return false;
 		}
@@ -227,27 +227,27 @@ void jsx_release(jsx_p jsx)
 
 void jsx_dispatch_event(jsx_p jsx, const void* event)
 {
-	joy_core_dispatch_event(jsx->cbs, event, jsx);
+	sloth_core_dispatch_event(jsx->cbs, event, jsx);
 }
 
 
-bool jsx_call_joy(jsx_p jsx, const char* func, int argc, float dt)
+bool jsx_call_sloth(jsx_p jsx, const char* func, int argc, float dt)
 {
 	duk_context* ctx = jsx->ctx;
 	int top = duk_get_top(ctx);
 
-	duk_get_global_string(ctx, "joy");
+	duk_get_global_string(ctx, "sloth");
 	if (duk_is_undefined(ctx, -1)) { duk_pop(ctx); return false; }
 	duk_get_prop_string(ctx, -1, func);
 	if (duk_is_undefined(ctx, -1)) { duk_pop_n(ctx, 2); return false; }
 
-	duk_remove(ctx, -2);  /* 移除 joy，留下 func */
+	duk_remove(ctx, -2);  /* 移除 sloth，留下 func */
 
 	if (argc > 0)
 		duk_push_number(ctx, (duk_double_t)dt);
 
 	if (duk_pcall(ctx, argc)) {
-		joy_core_log_error("joy.%s error: %s", func, duk_to_string(ctx, -1));
+		sloth_core_log_error("sloth.%s error: %s", func, duk_to_string(ctx, -1));
 		duk_pop(ctx);
 		duk_set_top(ctx, top);
 		return false;
@@ -330,10 +330,10 @@ bool jsx_poll_reload(jsx_p jsx)
 	if (info.modify_time == jsx->last_mtime)
 		return false;
 	jsx->last_mtime = info.modify_time;
-	joy_core_log_info("[CHANGED] %s", jsx->watch_file);
+	sloth_core_log_info("[CHANGED] %s", jsx->watch_file);
 	if (!jsx_reload(jsx, jsx->watch_file))
 		return false;
-	jsx_call_joy(jsx, "hotfix", 0, 0);
+	jsx_call_sloth(jsx, "hotfix", 0, 0);
 	return true;
 }
 

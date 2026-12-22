@@ -4,7 +4,7 @@ name: Web examples (cpp / lua / js)
 # C# 后端是 C/C++ 宿主嵌入 MonoVM（mono_jit_init + mono_add_internal_call +
 # 动态库 + 真实文件系统里的 BCL）；.NET 8 虽正式支持 browser-wasm，但那是
 # SDK 托管的 interpreter 应用（dotnet.js 启动 mono_wasm_load_runtime），
-# 宿主模型不兼容，Joy.dll 的 InternalCall 绑定也没有注册入口。
+# 宿主模型不兼容，Sloth.dll 的 InternalCall 绑定也没有注册入口。
 #
 # 打包按 Android 的「每后端自包含」模型，不是桌面的「共享资源目录」：
 # 每个 wasm 模块在链接期用 --preload-file 把资源打进自己的 .data，
@@ -96,8 +96,8 @@ jobs:
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <meta charset="utf-8">
-          <title>joy examples</title>
-          <h1>joy examples (Web)</h1>
+          <title>sloth examples</title>
+          <h1>sloth examples (Web)</h1>
           <ul>
             <li><a href="cpp/">C++</a></li>
             <li><a href="lua/">Lua</a></li>
@@ -115,7 +115,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          name: joy-examples-web
+          name: sloth-examples-web
           path: _site/
           retention-days: 7
 
@@ -123,7 +123,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: joy-examples-web-logs
+          name: sloth-examples-web-logs
           path: '*.log'
           if-no-files-found: warn
           retention-days: 7
@@ -149,4 +149,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
         with:
-          artifact_name: joy-examples-web
+          artifact_name: sloth-examples-web

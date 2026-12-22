@@ -1,4 +1,4 @@
-namespace JoyGame
+namespace SlothGame
 {
     internal sealed class MenuScene : IScene
     {
@@ -7,7 +7,7 @@ namespace JoyGame
         public void Enter(GameApp app)
         {
             _app = app;
-            Joy.Host.log("[scene] Menu");
+            Sloth.Host.log("[scene] Menu");
         }
 
         public void Update(float dt)
@@ -19,7 +19,7 @@ namespace JoyGame
             }
             if (_app.Input.Pressed(Keys.Escape))
             {
-                Joy.Host.quit();
+                Sloth.Host.quit();
             }
         }
 
@@ -41,9 +41,9 @@ namespace JoyGame
             }
 
             Painter.Sprite(_app, _app.Assets.PlayerImage, cx, h * 0.5f - 74f, 34f, 90, 200, 140);
-            Painter.TextCenter(_app, "JOY C# TOPDOWN", cx, h * 0.5f - 26f, big: true, r: 120, g: 220, b: 255);
+            Painter.TextCenter(_app, "SlothLite C# TOPDOWN", cx, h * 0.5f - 26f, big: true, r: 120, g: 220, b: 255);
             Painter.TextCenter(_app,
-                Texts.Pick(_app, "C# 业务逻辑 + joy 引擎（Mono 宿主）", "C# gameplay + joy engine (CoreCLR)"),
+                Texts.Pick(_app, "C# 业务逻辑 + SlothLite 引擎（Mono 宿主）", "C# gameplay + SlothLite engine (CoreCLR)"),
                 cx, h * 0.5f + 4f, r: 150, g: 160, b: 180);
 
             if ((_app.Frame / 30) % 2 == 0)

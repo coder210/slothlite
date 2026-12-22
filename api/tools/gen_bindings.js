@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /*
- * joy 绑定 API 契约工具（P0）
+ * SlothLite 绑定 API 契约工具（P0）
  *
- * 只做三件事：解析 DECL_SOURCES 契约头、维护 api/idl/joy.idl、产出 api/generated/coverage.md。
+ * 只做三件事：解析 DECL_SOURCES 契约头、维护 api/idl/sloth.idl、产出 api/generated/coverage.md。
  * P0 阶段不生成任何会被调用的胶水代码，现有各模块的 bindings 目录一行不动。
- * 契约头共 11 个：jdefs.h + 9 个 src/j<域>.h + generated/jmath_wrappers.h。
- * japi.h 只做 include 聚合，本身不含声明；声明按域归属到对应配套头。
+ * 契约头共 11 个：defs.h + 9 个 src/j<域>.h + generated/sloth_math_wrappers.h。
+ * api.h 只做 include 聚合，本身不含声明；声明按域归属到对应配套头。
  *
  * 用法（任意目录，零 npm 依赖，只用 Node 内置 fs/path）：
- *   node api/tools/gen_bindings.js            从 joy.idl 重生成 coverage.md（幂等）
- *   node api/tools/gen_bindings.js --scan     从契约头更新 joy.idl（保留人工字段）并重生成报告
+ *   node api/tools/gen_bindings.js            从 sloth.idl 重生成 coverage.md（幂等）
+ *   node api/tools/gen_bindings.js --scan     从契约头更新 sloth.idl（保留人工字段）并重生成报告
  *   node api/tools/gen_bindings.js --check    只校验不写文件，供 CI 做「生成物无 diff」门禁
  *
  * 三段结构：parse（解析契约头）→ classify（分级 / 推断所有权）→ emit（IDL / 报告）。
@@ -20,36 +20,36 @@ const fs = require('fs');
 const path = require('path');
 
 const HERE = __dirname;                              /* api/tools */
-const JOY_REPO = path.resolve(HERE, '..', '..');    /* joy 仓库根 */
-const JOY_API = path.join(JOY_REPO, 'api');
-const JOY_H = path.join(JOY_REPO, 'include/joy/joy.h');
-const JMATH_H = path.join(JOY_REPO, 'include/joy/jmath.h');
-/* 第二个契约来源：jmath_wrap.js 生成的数学包装声明。主头只留一行 include，
- * 生成代码不再混进 joy.h；两者都是 --scan / --check 的输入。
+const SLOTH_REPO = path.resolve(HERE, '..', '..');    /* SlothLite 仓库根 */
+const SLOTH_API = path.join(SLOTH_REPO, 'api');
+const SLOTH_H = path.join(SLOTH_REPO, 'include/sloth/sloth.h');
+const MATH_H = path.join(SLOTH_REPO, 'include/sloth/math.h');
+/* 第二个契约来源：sloth_math_wrap.js 生成的数学包装声明。主头只留一行 include，
+ * 生成代码不再混进 sloth.h；两者都是 --scan / --check 的输入。
  * api/ 目录约定：tools/ 人工生成器、idl/ 唯一真相源、generated/ 全部入库产物。 */
-const JMATH_WRAPPERS_H = path.join(JOY_API, 'generated', 'jmath_wrappers.h');
-const IDL = path.join(JOY_API, 'idl', 'joy.idl');
-const REPORT = path.join(JOY_API, 'generated', 'coverage.md');
-const THUNKS = path.join(JOY_API, 'generated', 'thunks_generated.c');
+const SLOTH_MATH_WRAPPERS_H = path.join(SLOTH_API, 'generated', 'sloth_math_wrappers.h');
+const IDL = path.join(SLOTH_API, 'idl', 'sloth.idl');
+const REPORT = path.join(SLOTH_API, 'generated', 'coverage.md');
+const THUNKS = path.join(SLOTH_API, 'generated', 'thunks_generated.c');
 /* 出参 API 的 bundle 结构：thunks 与 cs 适配共用，避免各自重复定义。 */
-const OUT_TYPES = path.join(JOY_API, 'generated', 'joy_out_types.h');
+const OUT_TYPES = path.join(SLOTH_API, 'generated', 'sloth_out_types.h');
 /* C++ 后端强签名 vtable（当前纵向切片试点），同样是入库生成物。 */
-const VTABLE_H = path.join(JOY_API, 'generated', 'joy_api_vtable.h');
-const VTABLE_C = path.join(JOY_API, 'generated', 'joy_api_vtable.c');
-/* cs 后端薄适配也是入库生成物：由 joy.idl 的 status:on 条目驱动。 */
-const CS_C = path.join(JOY_REPO, 'modules/cs/bindings/api/api_generated.c');
-const CS_CS = path.join(JOY_REPO, 'modules/cs/scripts/Api.generated.cs');
+const VTABLE_H = path.join(SLOTH_API, 'generated', 'sloth_api_vtable.h');
+const VTABLE_C = path.join(SLOTH_API, 'generated', 'sloth_api_vtable.c');
+/* cs 后端薄适配也是入库生成物：由 sloth.idl 的 status:on 条目驱动。 */
+const CS_C = path.join(SLOTH_REPO, 'modules/cs/bindings/api/api_generated.c');
+const CS_CS = path.join(SLOTH_REPO, 'modules/cs/scripts/Api.generated.cs');
 const { buildThunks, buildOutTypes, canThunk, ownsIssue, THUNK_MAX_ARGS } = require('./emit_thunks');
 const { buildVtable, canVtable } = require('./emit_vtable');
 const { buildCsGlue, canEmitCs } = require('./emit_cs');
 const { isOpaque, namespacedDomain, isNamespaced } = require('./naming');
-/* jmath 包装生成器作为模块引入：--check 直接汇总它的错误，不再起子进程。 */
-const { check: checkJmathWrappers } = require('./jmath_wrap');
+/* math 包装生成器作为模块引入：--check 直接汇总它的错误，不再起子进程。 */
+const { check: checkMathWrappers } = require('./sloth_math_wrap');
 
 /* P1 分批改名：旧名 → 新名。--scan 时让新条目继承旧条目的 status/owns/note，
  * 且旧名不再变成 orphan，否则已开放的绑定会被静默关掉。每批填一次。 */
-const RENAME_MAP = path.join(JOY_API, 'idl', 'rename_map.json');
-/* joy.idl 允许的顶层键 / 参数键。mergeIdl 只复制这份白名单，拼错的标注会在
+const RENAME_MAP = path.join(SLOTH_API, 'idl', 'rename_map.json');
+/* sloth.idl 允许的顶层键 / 参数键。mergeIdl 只复制这份白名单，拼错的标注会在
  * 下一次 --scan 里被静默丢掉（安全标注失效且没有任何报错），所以 --check、
  * --scan、--enable/--disable 三条写路径都要先校验。orphan 由 mergeIdl 自动加。 */
 const IDL_KEYS = new Set([
@@ -77,9 +77,9 @@ function idlKeyIssues(entries) {
 
 /* 三端脚本参数上限：thunk 生成按 THUNK_MAX_ARGS 走，但 Lua / JS 适配层各有自己的
  * 编译期硬上限数组。门禁必须取三者最小值，否则 --check 放行、运行期才报
- * "too many arguments"（joy_r2d_set_theme 展开 65 个就是这类）。 */
-const LUA_MAX_ARGS_FILE = path.join(JOY_REPO, 'modules/lua/bindings/api/lapi.c');
-const JS_MAX_ARGS_FILE = path.join(JOY_REPO, 'modules/js/bindings/api/japi.c');
+ * "too many arguments"（sloth_r2d_set_theme 展开 65 个就是这类）。 */
+const LUA_MAX_ARGS_FILE = path.join(SLOTH_REPO, 'modules/lua/bindings/api/lapi.c');
+const JS_MAX_ARGS_FILE = path.join(SLOTH_REPO, 'modules/js/bindings/api/jsapi.c');
 
 function readDefine(file, macro) {
   if (!fs.existsSync(file)) return null;
@@ -112,18 +112,18 @@ const SCALARS = new Set([
   'int8_t', 'uint8_t', 'int16_t', 'uint16_t',
   'int32_t', 'uint32_t', 'int64_t', 'uint64_t', 'unsigned char',
   'size_t', 'ssize_t', 'intptr_t', 'uintptr_t',
-  'joy_fp_t', 'joy_ft_t',
+  'sloth_fp_t', 'sloth_ft_t',
   /* 枚举：C 侧底层类型是 int，按标量处理。四张表（本表 / emit_thunks.SCALAR /
    * emit_cs.MAP / emit_vtable.cType）必须同时收录，否则出现「判成 L0/L1、
    * 生成时又报未知类型」的自相矛盾。 */
-  'joy_checkbox_state_t', 'joy_r3d_checkbox_state_t',
-  'joy_net_client_type', 'joy_net_server_type',
-  'joy_joystick_dir_mode', 'joy_msgpack_object_type_t',
+  'sloth_checkbox_state_t', 'sloth_r3d_checkbox_state_t',
+  'sloth_net_client_type', 'sloth_net_server_type',
+  'sloth_joystick_dir_mode', 'sloth_msgpack_object_type_t',
 ]);
 
 /* ------------------------------------------------------------------ parse */
 
-/* 块注释只清字符、保留换行，否则 collectDecls 记下的 joy.h 行号会偏移。 */
+/* 块注释只清字符、保留换行，否则 collectDecls 记下的 sloth.h 行号会偏移。 */
 function stripComments(src) {
   return src
     .replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ''))
@@ -134,7 +134,7 @@ function stripComments(src) {
    L2 试点还靠它把结构体参数展开成标量序列。 */
 const { collectStructs, canExpand, expandParams, arrayElemInfo } = require('./structs');
 
-/* joy.h 里有 81 个跨行的 JOY_API 声明，必须收集到分号为止。 */
+/* sloth.h 里有 81 个跨行的 SLOTH_API 声明，必须收集到分号为止。 */
 function collectDecls(src) {
   const lines = stripComments(src).split(/\r?\n/);
   const out = [];
@@ -145,11 +145,11 @@ function collectDecls(src) {
     const line = lines[i];
     if (line.trimStart().startsWith('#')) continue;
     if (!active) {
-      const idx = line.indexOf('JOY_API');
+      const idx = line.indexOf('SLOTH_API');
       if (idx < 0) continue;
       active = true;
       startLine = i + 1;
-      buf = line.slice(idx + 'JOY_API'.length);
+      buf = line.slice(idx + 'SLOTH_API'.length);
     } else {
       buf += ' ' + line;
     }
@@ -192,7 +192,7 @@ function parseDecl(raw, line) {
   if (!m) {
     /* `char *name(...)` / `spSkeletonData *name(...)`：星号紧贴函数名，
      * 上面的模式要求返回类型与名字之间是空白，会静默漏掉这些声明
-     * （jr2d.h 的 3 条 spine API 因此一直没进 IDL / 生成链）。
+     * （sloth_r2d.h 的 3 条 spine API 因此一直没进 IDL / 生成链）。
      * 补一次带星号的匹配，返回值类型仍走 normType 归一化。 */
     const m2 = raw.match(/^(.+?)\s*\*\s*([A-Za-z_]\w*)\s*\((.*)\)$/);
     if (!m2) return null;
@@ -206,7 +206,7 @@ function parseDecl(raw, line) {
 
 /* isOpaque 统一取自 naming.js，避免三个生成器对「句柄」的判定各说各话。 */
 
-/* P1 前的旧名（形如 create_window）用第二段做域名；P1 后一律 joy_<域>_<动作>。 */
+/* P1 前的旧名（形如 create_window）用第二段做域名；P1 后一律 SLOTH_<域>_<动作>。 */
 const GENERIC_FIRST = new Set([
   'create', 'destroy', 'find', 'get', 'set', 'new', 'free', 'init',
   'make', 'load', 'save', 'add', 'remove', 'is', 'has', 'to', 'from',
@@ -227,7 +227,7 @@ function domainOf(name) {
  * 1. 只有名字里确实含 `_create` 才做精确替换；否则 replace 是恒等变换，
  *    get_* / find_* / wrap_* 会把 owns 填成自己。
  * 2. 候选 dtor 必须恰好一个参数、类型与 ret 严格相等；否则 byDomain 兜底
- *    会把 joy_r3d_destroy(joy_r3d_p) 套到返回 void* 的 GPU 对象上。 */
+ *    会把 sloth_r3d_destroy(sloth_r3d_p) 套到返回 void* 的 GPU 对象上。 */
 function inferOwns(name, ret, declByName) {
   if (!isOpaque(ret)) return null;
   const domain = domainOf(name);
@@ -280,27 +280,27 @@ function classify(name, ret, params, reason, structs) {
 }
 
 /* 契约来源按顺序列出。source 记真实文件名，IDL 里就能区分「原生声明」
- * 与「工具生成的 jmath 派生包装」；顺序也决定同名时的优先级（当前无重名）。
- * 9 个手写域的声明归属地是 src/j<域>.h；include/joy/japi.h 只是 include 聚合，
- * 本身不含任何 JOY_API 声明，因此 9 个域头必须逐个登记为来源。
- * input 已并回 core：13 个 API 统一为 joy_core_input_*，声明并入 src/jcore.h；
- * ui 已并回 r2d：218 个 API 统一为 joy_r2d_*（其中 begin/end 避让帧起止，改名
- * joy_r2d_im_*），声明并入 src/jr2d.h，见 idl/rename_map.json。 */
+ * 与「工具生成的 math 派生包装」；顺序也决定同名时的优先级（当前无重名）。
+ * 9 个手写域的声明归属地是 src/j<域>.h；include/sloth/api.h 只是 include 聚合，
+ * 本身不含任何 SLOTH_API 声明，因此 9 个域头必须逐个登记为来源。
+ * input 已并回 core：13 个 API 统一为 sloth_core_input_*，声明并入 src/sloth_core.h；
+ * ui 已并回 r2d：218 个 API 统一为 sloth_r2d_*（其中 begin/end 避让帧起止，改名
+ * sloth_r2d_im_*），声明并入 src/sloth_r2d.h，见 idl/rename_map.json。 */
 const DECL_SOURCES = [
-  { label: 'include/joy/jdefs.h', file: path.join(JOY_REPO, 'include/joy/jdefs.h') },
-  { label: 'src/jcore.h', file: path.join(JOY_REPO, 'src/jcore.h') },
-  { label: 'src/jcollision.h', file: path.join(JOY_REPO, 'src/jcollision.h') },
-  { label: 'src/jr2d.h', file: path.join(JOY_REPO, 'src/jr2d.h') },
-  { label: 'src/jr3d.h', file: path.join(JOY_REPO, 'src/jr3d.h') },
-  { label: 'src/jscene.h', file: path.join(JOY_REPO, 'src/jscene.h') },
-  { label: 'src/jnet.h', file: path.join(JOY_REPO, 'src/jnet.h') },
-  { label: 'src/jsys.h', file: path.join(JOY_REPO, 'src/jsys.h') },
-  { label: 'src/jcodec.h', file: path.join(JOY_REPO, 'src/jcodec.h') },
-  { label: 'src/jaudio.h', file: path.join(JOY_REPO, 'src/jaudio.h') },
-  { label: 'api/generated/jmath_wrappers.h', file: JMATH_WRAPPERS_H },
+  { label: 'include/sloth/defs.h', file: path.join(SLOTH_REPO, 'include/sloth/defs.h') },
+  { label: 'src/sloth_core.h', file: path.join(SLOTH_REPO, 'src/sloth_core.h') },
+  { label: 'src/sloth_collision.h', file: path.join(SLOTH_REPO, 'src/sloth_collision.h') },
+  { label: 'src/sloth_r2d.h', file: path.join(SLOTH_REPO, 'src/sloth_r2d.h') },
+  { label: 'src/sloth_r3d.h', file: path.join(SLOTH_REPO, 'src/sloth_r3d.h') },
+  { label: 'src/sloth_scene.h', file: path.join(SLOTH_REPO, 'src/sloth_scene.h') },
+  { label: 'src/sloth_net.h', file: path.join(SLOTH_REPO, 'src/sloth_net.h') },
+  { label: 'src/sloth_sys.h', file: path.join(SLOTH_REPO, 'src/sloth_sys.h') },
+  { label: 'src/sloth_codec.h', file: path.join(SLOTH_REPO, 'src/sloth_codec.h') },
+  { label: 'src/sloth_audio.h', file: path.join(SLOTH_REPO, 'src/sloth_audio.h') },
+  { label: 'api/generated/sloth_math_wrappers.h', file: SLOTH_MATH_WRAPPERS_H },
 ];
 
-function scanJoyHeader() {
+function scanSlothHeader() {
   const structs = collectStructs();
   const parsed = [];
   for (const s of DECL_SOURCES) {
@@ -331,7 +331,7 @@ function scanJoyHeader() {
 }
 
 /* --scan 只覆盖自动字段；owns / status / note 是人工字段，永不覆盖。
-   joy.h 里消失的条目保留并标 orphan，避免丢失人工标注。 */
+   sloth.h 里消失的条目保留并标 orphan，避免丢失人工标注。 */
 function loadRenames() {
   if (!fs.existsSync(RENAME_MAP)) return new Map();
   return new Map(Object.entries(JSON.parse(fs.readFileSync(RENAME_MAP, 'utf8'))));
@@ -342,14 +342,14 @@ function mergeIdl(fresh) {
   if (fs.existsSync(IDL)) old = JSON.parse(fs.readFileSync(IDL, 'utf8'));
   const badKeys = idlKeyIssues(old);
   if (badKeys.length) {
-    throw new Error('joy.idl 存在未知标注键（--scan 会丢弃它们）: ' + badKeys.slice(0, 8).join('; '));
+    throw new Error('sloth.idl 存在未知标注键（--scan 会丢弃它们）: ' + badKeys.slice(0, 8).join('; '));
   }
   const renames = loadRenames();
   const renamedFrom = new Map([...renames].map(([from, to]) => [to, from]));
   const byName = new Map(old.map(e => [e.name, e]));
-  /* 声明在文件之间搬迁（如声明从 japi.h 移到 src/jcollision.h）不应重排 IDL：
+  /* 声明在文件之间搬迁（如声明从 api.h 移到 src/sloth_collision.h）不应重排 IDL：
    * 已存在的条目沿用旧 IDL 顺序，全新条目追加末尾。否则 --scan 会顺带重排
-   * joy.idl 及所有下游生成物，产生与本次改动无关的海量 diff。 */
+   * sloth.idl 及所有下游生成物，产生与本次改动无关的海量 diff。 */
   const oldOrder = new Map(old.map((e, i) => [e.name, i]));
   /* 改名的新条目沿用旧名在 IDL 中的位置，否则会整批排到文件末尾，
    * 顺带重排 thunks / vtable / C# 胶水。先查本名（重排后幂等），
@@ -416,12 +416,12 @@ function idlText(entries) {
   return '[\n' + entries.map(e => '  ' + JSON.stringify(e)).join(',\n') + '\n]\n';
 }
 
-function jmathMeta() {
-  if (!fs.existsSync(JMATH_H)) return null;
-  const src = stripComments(fs.readFileSync(JMATH_H, 'utf8'));
+function mathMeta() {
+  if (!fs.existsSync(MATH_H)) return null;
+  const src = stripComments(fs.readFileSync(MATH_H, 'utf8'));
   return {
     lines: src.split(/\r?\n/).length,
-    inlineFns: (src.match(/\bJOY_INLINE\b/g) || []).length,
+    inlineFns: (src.match(/\bSloth_INLINE\b/g) || []).length,
     structs: (src.match(/typedef\s+struct\b/g) || []).length,
   };
 }
@@ -454,12 +454,12 @@ function buildReport(entries, meta) {
     .map(e => ({ e, why: ownsIssue(e, byName) }));
   const l3 = entries.filter(e => e.level === 'L3');
   const excluded = entries.filter(e => e.level === 'X');
-  const jm = jmathMeta();
+  const jm = mathMeta();
 
   const L = [];
-  L.push('# joy 绑定 API 覆盖率报告');
+  L.push('# SlothLite 绑定 API 覆盖率报告');
   L.push('');
-  L.push('> 自动生成，勿手改：由 `api/tools/gen_bindings.js` 从 `include/joy/{defs,api}.h` + `api/idl/joy.idl` 产出。');
+  L.push('> 自动生成，勿手改：由 `api/tools/gen_bindings.js` 从 `include/sloth/{defs,api}.h` + `api/idl/sloth.idl` 产出。');
   L.push('> 生成物（共享 thunk 与 cs 薄适配）覆盖 `status: on` 的 L0/L1，');
   L.push('> 以及按字段展开成标量序列的 L2 条目；');
   L.push('> 注册表同时携带参数 / 返回类型，供 Lua / JS / C# 三端适配层共用；');
@@ -469,8 +469,8 @@ function buildReport(entries, meta) {
   L.push('');
   L.push('| 项 | 数量 |');
   L.push('|---|---|');
-  L.push('| `joy.h` 中 `JOY_API` 声明 | ' + meta.fresh.length + ' |');
-  L.push('| `joy.h` 中值类型 `typedef struct` | ' + meta.structs.size + ' |');
+  L.push('| `sloth.h` 中 `SLOTH_API` 声明 | ' + meta.fresh.length + ' |');
+  L.push('| `sloth.h` 中值类型 `typedef struct` | ' + meta.structs.size + ' |');
   L.push('| IDL 条目 | ' + entries.length + ' |');
   L.push('| 已开放（`status: on`） | ' + on + ' |');
   const borrowedOpen = entries.filter(e => e.borrowed && e.status === 'on').length;
@@ -478,7 +478,7 @@ function buildReport(entries, meta) {
     + '（已开放 ' + borrowedOpen + '） |');
   L.push('| 待人工确认 `owns` | ' + needsOwns.length + ' |');
   L.push('| 所有权待裁决（类型不匹配 / 缺 `owns`） | ' + ownsIssues.length + ' |');
-  L.push('| orphan（`joy.h` 中已消失） | ' + orphan.length + ' |');
+  L.push('| orphan（`sloth.h` 中已消失） | ' + orphan.length + ' |');
   L.push('');
   L.push('| 级别 | 含义 | 数量 |');
   L.push('|---|---|---|');
@@ -486,7 +486,7 @@ function buildReport(entries, meta) {
     L.push('| ' + k + ' | ' + LEVEL_DESC[k] + ' | ' + counts[k] + ' |');
   }
   L.push('');
-  L.push('开放由 `joy.idl` 的 `status` 控制。`--enable` 只放行通过类型、所有权与');
+  L.push('开放由 `sloth.idl` 的 `status` 控制。`--enable` 只放行通过类型、所有权与');
   L.push('缓冲校验的条目，被跳过的原因会在命令输出和下面各节列出；**开放 ≠ 业务已调用**。');
   L.push('');
   L.push('## 按域分布');
@@ -547,24 +547,24 @@ function buildReport(entries, meta) {
     L.push('');
   }
   if (orphan.length) {
-    L.push('## orphan（joy.h 中已消失，人工标注保留）');
+    L.push('## orphan（sloth.h 中已消失，人工标注保留）');
     L.push('');
     for (const e of orphan) L.push('- `' + e.name + '`');
     L.push('');
   }
-  L.push('## `jmath.h`');
+  L.push('## `math.h`');
   L.push('');
   if (jm) {
-    L.push('`jmath.h` 是头文件内的 `JOY_INLINE` 值类型数学库，没有 `JOY_API` 声明，');
+    L.push('`math.h` 是头文件内的 `SLOTH_INLINE` 值类型数学库，没有 `SLOTH_API` 声明，');
     L.push('因此不在上面的解析范围内，P1 需要单独的解析与「记录」映射。');
     L.push('');
     L.push('| 项 | 数量（粗统计） |');
     L.push('|---|---|');
     L.push('| 行数 | ' + jm.lines + ' |');
-    L.push('| `JOY_INLINE` 函数 | ' + jm.inlineFns + ' |');
+    L.push('| `SLOTH_INLINE` 函数 | ' + jm.inlineFns + ' |');
     L.push('| `typedef struct` 值类型 | ' + jm.structs + ' |');
   } else {
-    L.push('（未找到 `jmath.h`）');
+    L.push('（未找到 `math.h`）');
   }
   L.push('');
   L.push('## 三种常见操作');
@@ -582,15 +582,15 @@ function loadIdl() {
   return JSON.parse(fs.readFileSync(IDL, 'utf8'));
 }
 
-/* 校验：IDL 字段完整、owns 指向存在、on 不能是 L3/X、joy.h 与 IDL 同步、报告最新。 */
+/* 校验：IDL 字段完整、owns 指向存在、on 不能是 L3/X、sloth.h 与 IDL 同步、报告最新。 */
 function check(entries) {
   const errors = [];
   for (const msg of idlKeyIssues(entries)) errors.push(msg);
   const argCap = backendMaxArgs();
   if (argCap.lua === null) errors.push('读不到 lapi.c 的 LUAX_MAX_ARGS，无法校验脚本参数上限');
-  if (argCap.js === null) errors.push('读不到 japi.c 的 JSAPI_MAX_ARGS，无法校验脚本参数上限');
+  if (argCap.js === null) errors.push('读不到 jsapi.c 的 JSAPI_MAX_ARGS，无法校验脚本参数上限');
   const names = new Set();
-  const meta = scanJoyHeader();
+  const meta = scanSlothHeader();
   const byNameCheck = new Map(entries.map(e => [e.name, e]));
   for (const e of entries) {
     if (names.has(e.name)) errors.push('重复 name: ' + e.name);
@@ -770,7 +770,7 @@ function check(entries) {
   }
   for (const e of entries) {
     if (e.owns && !meta.declByName.has(e.owns)) {
-      errors.push('owns 指向 joy.h 中不存在的函数: ' + e.name + ' -> ' + e.owns);
+      errors.push('owns 指向 sloth.h 中不存在的函数: ' + e.name + ' -> ' + e.owns);
     }
   }
   const byName = new Map(entries.map(e => [e.name, e]));
@@ -782,14 +782,14 @@ function check(entries) {
   const auto = e => JSON.stringify([e.name, e.domain, e.level, e.reason, e.ret, e.params, e.source]);
   for (const f of meta.fresh) {
     const e = entries.find(x => x.name === f.name);
-    if (!e) { errors.push('joy.h 新增 API 未进 IDL，请跑 --scan: ' + f.name); continue; }
-    if (auto(e) !== auto(f)) errors.push('joy.h 签名已变更，请跑 --scan: ' + f.name);
+    if (!e) { errors.push('sloth.h 新增 API 未进 IDL，请跑 --scan: ' + f.name); continue; }
+    if (auto(e) !== auto(f)) errors.push('sloth.h 签名已变更，请跑 --scan: ' + f.name);
   }
   /* 命名门禁做全量校验：迁移已收尾，豁免名单 legacy_names.txt 已删除，
-   * 所有 JOY_API 都必须形如 joy_<白名单域>_<动作>。 */
+   * 所有 SLOTH_API 都必须形如 SLOTH_<白名单域>_<动作>。 */
   for (const f of meta.fresh) {
     if (!isNamespaced(f.name)) {
-      errors.push('API 命名不合规（应形如 joy_<域>_<动作>，域见 naming.js DOMAINS）: '
+      errors.push('API 命名不合规（应形如 SLOTH_<域>_<动作>，域见 naming.js DOMAINS）: '
         + f.name);
     }
   }
@@ -815,7 +815,7 @@ function check(entries) {
   const expectedOutTypes = buildOutTypes(entries, meta.structs);
   const outTypesOnDisk = fs.existsSync(OUT_TYPES) ? fs.readFileSync(OUT_TYPES, 'utf8') : '';
   if (normEol(outTypesOnDisk) !== normEol(expectedOutTypes)) {
-    errors.push('joy_out_types.h 已过期，请跑 node api/tools/gen_bindings.js --emit');
+    errors.push('sloth_out_types.h 已过期，请跑 node api/tools/gen_bindings.js --emit');
   }
   let expectedCs = null;
   try {
@@ -836,7 +836,7 @@ function check(entries) {
   /* C++ 后端强签名 vtable：两个生成物同样纳入「无 diff」门禁；
    * 试点条目若被改坏（关掉 / 换成 L3 签名）会让表变空，这里一并拦住。 */
   if (!entries.some(canVtable)) {
-    errors.push('vtable 试点条目不可生成，请检查 joy.idl 中该 API 的 status / 签名');
+    errors.push('vtable 试点条目不可生成，请检查 sloth.idl 中该 API 的 status / 签名');
   }
   let expectedVtable = null;
   try {
@@ -848,14 +848,14 @@ function check(entries) {
     const hOnDisk = fs.existsSync(VTABLE_H) ? fs.readFileSync(VTABLE_H, 'utf8') : '';
     const cOnDisk = fs.existsSync(VTABLE_C) ? fs.readFileSync(VTABLE_C, 'utf8') : '';
     if (normEol(hOnDisk) !== normEol(expectedVtable.h)) {
-      errors.push('joy_api_vtable.h 已过期，请跑 node api/tools/gen_bindings.js --emit');
+      errors.push('sloth_api_vtable.h 已过期，请跑 node api/tools/gen_bindings.js --emit');
     }
     if (normEol(cOnDisk) !== normEol(expectedVtable.c)) {
-      errors.push('joy_api_vtable.c 已过期，请跑 node api/tools/gen_bindings.js --emit');
+      errors.push('sloth_api_vtable.c 已过期，请跑 node api/tools/gen_bindings.js --emit');
     }
   }
-  /* jmath 包装头是契约输入，它的声明与实现也是生成物，一并纳入同一门禁。 */
-  for (const e of checkJmathWrappers().errors) errors.push('jmath_wrap: ' + e);
+  /* math 包装头是契约输入，它的声明与实现也是生成物，一并纳入同一门禁。 */
+  for (const e of checkMathWrappers().errors) errors.push('sloth_math_wrap: ' + e);
   return errors;
 }
 
@@ -919,7 +919,7 @@ function main() {
         return 1;
       }
       console.log('check OK: ' + loadIdl().length
-        + ' IDL entries, report + thunks + vtable + cs glue + jmath wrappers up to date');
+        + ' IDL entries, report + thunks + vtable + cs glue + math wrappers up to date');
       return 0;
     }
     const hasEnable = args.includes('--enable');
@@ -928,17 +928,17 @@ function main() {
     let entries;
     let meta;
     if (args.includes('--scan')) {
-      meta = scanJoyHeader();
+      meta = scanSlothHeader();
       entries = mergeIdl(meta.fresh);
       fs.writeFileSync(IDL, idlText(entries), 'utf8');
-      console.log('scan: ' + meta.fresh.length + ' JOY_API decls, ' + entries.length + ' IDL entries');
+      console.log('scan: ' + meta.fresh.length + ' SLOTH_API decls, ' + entries.length + ' IDL entries');
     } else {
       entries = loadIdl();
       const badKeys = idlKeyIssues(entries);
       if (badKeys.length) {
-        throw new Error('joy.idl 存在未知标注键: ' + badKeys.slice(0, 8).join('; '));
+        throw new Error('sloth.idl 存在未知标注键: ' + badKeys.slice(0, 8).join('; '));
       }
-      meta = scanJoyHeader();
+      meta = scanSlothHeader();
     }
     if (hasEnable || hasDisable) {
       const r = applySpecs(entries, args, hasEnable);

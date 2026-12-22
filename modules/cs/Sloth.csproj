@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- SlothLite 提供的 C# 绑定程序集。业务项目通过 ProjectReference 引用，
+       不再把绑定源码以源码链接的方式编进自己的程序集。
+
+       运行时约束：产出的 Sloth.dll 必须部署到 CLR 搜索路径 lib/ 下
+       （宿主用 mono_set_dirs(lib, lib) 指定目录，依赖程序集只从那里解析，
+       放在 exe 旁会导致加载失败）。主仓 CMake 的 post-build 负责这一步。 -->
+  <PropertyGroup>
+    <!-- CoreCLR 函数指针表绑定需要 delegate* / UnmanagedCallersOnly（.NET 5+）。 -->
+    <TargetFramework>net8.0</TargetFramework>
+    <!-- 自包含 publish (dotnet publish -r <rid>) 的 restore 需要 RID 清单 -->
+    <!-- RID 由 publish 时的 -r 指定，不预声明，避免 restore 为全部 RID 拉包。 -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>Sloth</AssemblyName>
+    <RootNamespace>Sloth</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- 编译项只在 scripts/ 下；模块根还有 CMake 编译的 C 源码与生成器，
+         别让 SDK 的默认 None glob 把它们显示进 VS 的 Sloth 节点。 -->
+    <EnableDefaultNoneItems>false</EnableDefaultNoneItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- IDL 驱动的 Sloth.* 强类型绑定（自动生成，勿手改：api/tools/gen_bindings.js） -->
+    <Compile Include="scripts/Api.generated.cs" />
+    <!-- 唯一的手写绑定：启动基础设施 / 平台集成 / 宿主对象桥 -->
+    <Compile Include="scripts/SlothManual.cs" />
+  </ItemGroup>
+</Project>

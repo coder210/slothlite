@@ -1,4 +1,4 @@
-namespace JoyGame
+namespace SlothGame
 {
     internal sealed class GameOverScene : IScene
     {
@@ -15,7 +15,7 @@ namespace JoyGame
         public void Enter(GameApp app)
         {
             _app = app;
-            Joy.Host.log("[scene] GameOver kills=" + _kills + " time=" + _seconds.ToString("0.0"));
+            Sloth.Host.log("[scene] GameOver kills=" + _kills + " time=" + _seconds.ToString("0.0"));
         }
 
         public void Update(float dt)

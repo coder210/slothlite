@@ -2,50 +2,50 @@
  * cs 后端薄适配生成器（纯字符串函数，不写文件）
  *
  * 产出两个入库生成物：
- *   modules/cs/bindings/api/api_generated.c   Mono 类型 → joy_value[] → 共享 thunk
+ *   modules/cs/bindings/api/api_generated.c   Mono 类型 → sloth_value[] → 共享 thunk
  *   modules/cs/scripts/Api.generated.cs   强类型 C# 包装（脚本层看不到 IntPtr / 裸句柄）
  *
- * 这里没有任何 joy API 的业务逻辑：参数校验、句柄、所有权全在共享 thunk 里，
- * 本文件只做「Mono 值 ↔ joy_value」的翻译。
+ * 这里没有任何 SlothLite API 的业务逻辑：参数校验、句柄、所有权全在共享 thunk 里，
+ * 本文件只做「Mono 值 ↔ sloth_value」的翻译。
  */
 'use strict';
 
 const MAP = {
-  'bool':          { cs: 'bool',   c: 'int32_t',  kind: 'JOY_V_BOOL', acc: 'as.b',    wrap: 'joy_v_bool', cast: '(int32_t)' },
-  'int':           { cs: 'int',    c: 'int32_t',  kind: 'JOY_V_I32',  acc: 'as.i32',  wrap: 'joy_v_i32',  cast: '(int32_t)' },
-  'int8_t':        { cs: 'int',    c: 'int32_t',  kind: 'JOY_V_I32',  acc: 'as.i32',  wrap: 'joy_v_i32',  cast: '(int32_t)' },
-  'int16_t':       { cs: 'int',    c: 'int32_t',  kind: 'JOY_V_I32',  acc: 'as.i32',  wrap: 'joy_v_i32',  cast: '(int32_t)' },
-  'short':         { cs: 'int',    c: 'int32_t',  kind: 'JOY_V_I32',  acc: 'as.i32',  wrap: 'joy_v_i32',  cast: '(int32_t)' },
-  'unsigned short':{ cs: 'uint',   c: 'uint32_t', kind: 'JOY_V_U32',  acc: 'as.u32',  wrap: 'joy_v_u32',  cast: '(uint32_t)' },
-  'int32_t':       { cs: 'int',    c: 'int32_t',  kind: 'JOY_V_I32',  acc: 'as.i32',  wrap: 'joy_v_i32',  cast: '(int32_t)' },
-  'uint8_t':       { cs: 'uint',   c: 'uint32_t', kind: 'JOY_V_U32',  acc: 'as.u32',  wrap: 'joy_v_u32',  cast: '(uint32_t)' },
-  'unsigned char': { cs: 'uint',   c: 'uint32_t', kind: 'JOY_V_U32',  acc: 'as.u32',  wrap: 'joy_v_u32',  cast: '(uint32_t)' },
-  'uint16_t':      { cs: 'uint',   c: 'uint32_t', kind: 'JOY_V_U32',  acc: 'as.u32',  wrap: 'joy_v_u32',  cast: '(uint32_t)' },
-  'uint32_t':      { cs: 'uint',   c: 'uint32_t', kind: 'JOY_V_U32',  acc: 'as.u32',  wrap: 'joy_v_u32',  cast: '(uint32_t)' },
-  'unsigned int':  { cs: 'uint',   c: 'uint32_t', kind: 'JOY_V_U32',  acc: 'as.u32',  wrap: 'joy_v_u32',  cast: '(uint32_t)' },
-  'int64_t':       { cs: 'long',   c: 'int64_t',  kind: 'JOY_V_I64',  acc: 'as.i64',  wrap: 'joy_v_i64',  cast: '(int64_t)' },
-  'uint64_t':      { cs: 'ulong',  c: 'uint64_t', kind: 'JOY_V_U64',  acc: 'as.u64',  wrap: 'joy_v_u64',  cast: '(uint64_t)' },
-  'size_t':        { cs: 'ulong',  c: 'uint64_t', kind: 'JOY_V_U64',  acc: 'as.u64',  wrap: 'joy_v_u64',  cast: '(uint64_t)' },
-  'unsigned long': { cs: 'ulong',  c: 'uint64_t', kind: 'JOY_V_U64',  acc: 'as.u64',  wrap: 'joy_v_u64',  cast: '(uint64_t)' },
-  'float':         { cs: 'float',  c: 'float',    kind: 'JOY_V_F64',  acc: 'as.f64',  wrap: 'joy_v_f64',  cast: '(double)' },
-  'double':        { cs: 'double', c: 'double',   kind: 'JOY_V_F64',  acc: 'as.f64',  wrap: 'joy_v_f64',  cast: '(double)' },
-  /* jmath.h 的宏别名：与 emit_thunks.SCALAR 保持同源，否则分级与生成结论不一致。 */
-  'joy_ft_t':      { cs: 'float',  c: 'float',    kind: 'JOY_V_F64',  acc: 'as.f64',  wrap: 'joy_v_f64',  cast: '(double)' },
-  /* C 的 joy_fp_t 在 C# 侧用别名 Fp 表示，强调这是定点数而不是普通 int64。
+  'bool':          { cs: 'bool',   c: 'int32_t',  kind: 'SLOTH_V_BOOL', acc: 'as.b',    wrap: 'sloth_v_bool', cast: '(int32_t)' },
+  'int':           { cs: 'int',    c: 'int32_t',  kind: 'SLOTH_V_I32',  acc: 'as.i32',  wrap: 'sloth_v_i32',  cast: '(int32_t)' },
+  'int8_t':        { cs: 'int',    c: 'int32_t',  kind: 'SLOTH_V_I32',  acc: 'as.i32',  wrap: 'sloth_v_i32',  cast: '(int32_t)' },
+  'int16_t':       { cs: 'int',    c: 'int32_t',  kind: 'SLOTH_V_I32',  acc: 'as.i32',  wrap: 'sloth_v_i32',  cast: '(int32_t)' },
+  'short':         { cs: 'int',    c: 'int32_t',  kind: 'SLOTH_V_I32',  acc: 'as.i32',  wrap: 'sloth_v_i32',  cast: '(int32_t)' },
+  'unsigned short':{ cs: 'uint',   c: 'uint32_t', kind: 'SLOTH_V_U32',  acc: 'as.u32',  wrap: 'sloth_v_u32',  cast: '(uint32_t)' },
+  'int32_t':       { cs: 'int',    c: 'int32_t',  kind: 'SLOTH_V_I32',  acc: 'as.i32',  wrap: 'sloth_v_i32',  cast: '(int32_t)' },
+  'uint8_t':       { cs: 'uint',   c: 'uint32_t', kind: 'SLOTH_V_U32',  acc: 'as.u32',  wrap: 'sloth_v_u32',  cast: '(uint32_t)' },
+  'unsigned char': { cs: 'uint',   c: 'uint32_t', kind: 'SLOTH_V_U32',  acc: 'as.u32',  wrap: 'sloth_v_u32',  cast: '(uint32_t)' },
+  'uint16_t':      { cs: 'uint',   c: 'uint32_t', kind: 'SLOTH_V_U32',  acc: 'as.u32',  wrap: 'sloth_v_u32',  cast: '(uint32_t)' },
+  'uint32_t':      { cs: 'uint',   c: 'uint32_t', kind: 'SLOTH_V_U32',  acc: 'as.u32',  wrap: 'sloth_v_u32',  cast: '(uint32_t)' },
+  'unsigned int':  { cs: 'uint',   c: 'uint32_t', kind: 'SLOTH_V_U32',  acc: 'as.u32',  wrap: 'sloth_v_u32',  cast: '(uint32_t)' },
+  'int64_t':       { cs: 'long',   c: 'int64_t',  kind: 'SLOTH_V_I64',  acc: 'as.i64',  wrap: 'sloth_v_i64',  cast: '(int64_t)' },
+  'uint64_t':      { cs: 'ulong',  c: 'uint64_t', kind: 'SLOTH_V_U64',  acc: 'as.u64',  wrap: 'sloth_v_u64',  cast: '(uint64_t)' },
+  'size_t':        { cs: 'ulong',  c: 'uint64_t', kind: 'SLOTH_V_U64',  acc: 'as.u64',  wrap: 'sloth_v_u64',  cast: '(uint64_t)' },
+  'unsigned long': { cs: 'ulong',  c: 'uint64_t', kind: 'SLOTH_V_U64',  acc: 'as.u64',  wrap: 'sloth_v_u64',  cast: '(uint64_t)' },
+  'float':         { cs: 'float',  c: 'float',    kind: 'SLOTH_V_F64',  acc: 'as.f64',  wrap: 'sloth_v_f64',  cast: '(double)' },
+  'double':        { cs: 'double', c: 'double',   kind: 'SLOTH_V_F64',  acc: 'as.f64',  wrap: 'sloth_v_f64',  cast: '(double)' },
+  /* math.h 的宏别名：与 emit_thunks.SCALAR 保持同源，否则分级与生成结论不一致。 */
+  'sloth_ft_t':      { cs: 'float',  c: 'float',    kind: 'SLOTH_V_F64',  acc: 'as.f64',  wrap: 'sloth_v_f64',  cast: '(double)' },
+  /* C 的 sloth_fp_t 在 C# 侧用别名 Fp 表示，强调这是定点数而不是普通 int64。
    * 别名在生成文件头部以 global using 声明，业务代码可直接使用。 */
-  'joy_fp_t':      { cs: 'Fp',     c: 'int64_t',  kind: 'JOY_V_I64',  acc: 'as.i64',  wrap: 'joy_v_i64',  cast: '(int64_t)' },
+  'sloth_fp_t':      { cs: 'Fp',     c: 'int64_t',  kind: 'SLOTH_V_I64',  acc: 'as.i64',  wrap: 'sloth_v_i64',  cast: '(int64_t)' },
   /* 枚举：C 侧底层 int，C# 侧用 int 承载（生成器不知道枚举成员，不伪造 enum 类型）。 */
-  'joy_checkbox_state_t':     { cs: 'int', c: 'int32_t', kind: 'JOY_V_I32', acc: 'as.i32', wrap: 'joy_v_i32', cast: '(int32_t)' },
-  'joy_r3d_checkbox_state_t': { cs: 'int', c: 'int32_t', kind: 'JOY_V_I32', acc: 'as.i32', wrap: 'joy_v_i32', cast: '(int32_t)' },
-  'joy_net_client_type':      { cs: 'int', c: 'int32_t', kind: 'JOY_V_I32', acc: 'as.i32', wrap: 'joy_v_i32', cast: '(int32_t)' },
-  'joy_net_server_type':      { cs: 'int', c: 'int32_t', kind: 'JOY_V_I32', acc: 'as.i32', wrap: 'joy_v_i32', cast: '(int32_t)' },
-  'joy_joystick_dir_mode':    { cs: 'int', c: 'int32_t', kind: 'JOY_V_I32', acc: 'as.i32', wrap: 'joy_v_i32', cast: '(int32_t)' },
-  'joy_msgpack_object_type_t':{ cs: 'int', c: 'int32_t', kind: 'JOY_V_I32', acc: 'as.i32', wrap: 'joy_v_i32', cast: '(int32_t)' },
-  /* const char* 入参：C# 侧已转 UTF-8 → const char* → joy_v_str。
+  'sloth_checkbox_state_t':     { cs: 'int', c: 'int32_t', kind: 'SLOTH_V_I32', acc: 'as.i32', wrap: 'sloth_v_i32', cast: '(int32_t)' },
+  'sloth_r3d_checkbox_state_t': { cs: 'int', c: 'int32_t', kind: 'SLOTH_V_I32', acc: 'as.i32', wrap: 'sloth_v_i32', cast: '(int32_t)' },
+  'sloth_net_client_type':      { cs: 'int', c: 'int32_t', kind: 'SLOTH_V_I32', acc: 'as.i32', wrap: 'sloth_v_i32', cast: '(int32_t)' },
+  'sloth_net_server_type':      { cs: 'int', c: 'int32_t', kind: 'SLOTH_V_I32', acc: 'as.i32', wrap: 'sloth_v_i32', cast: '(int32_t)' },
+  'sloth_joystick_dir_mode':    { cs: 'int', c: 'int32_t', kind: 'SLOTH_V_I32', acc: 'as.i32', wrap: 'sloth_v_i32', cast: '(int32_t)' },
+  'sloth_msgpack_object_type_t':{ cs: 'int', c: 'int32_t', kind: 'SLOTH_V_I32', acc: 'as.i32', wrap: 'sloth_v_i32', cast: '(int32_t)' },
+  /* const char* 入参：C# 侧已转 UTF-8 → const char* → sloth_v_str。
    * CoreCLR 函数指针表绑定下不再有 MonoString*；C# 负责 Utf8/FreeUtf8。
    * 返回 char* 的 API 不走这里：所有权（谁 free）必须人工标注。 */
-  'char*':         { cs: 'string', c: 'const char*', kind: 'JOY_V_STR', acc: 'as.str',
-                     wrap: 'joy_v_str', cast: '(const char*)', str: true },
+  'char*':         { cs: 'string', c: 'const char*', kind: 'SLOTH_V_STR', acc: 'as.str',
+                     wrap: 'sloth_v_str', cast: '(const char*)', str: true },
 };
 
 const { isOpaque, methodName, handleClass, nsOf } = require('./naming');
@@ -54,7 +54,7 @@ const { collectStructs, canExpand, expandParams, effectiveEntry, arrayElemInfo,
 const { outSlots, inputParams, outBundleName, structRetOf, hasOutBundle, structSigOk, rawArrayOk } = require('./emit_thunks');
 const LAYOUTS = collectStructs();
 function paramsOf(e) {
-  /* 结构体字段展开后，C# 侧用 srcCtype（如 joy_fp_t）替代归一化的 int64_t，
+  /* 结构体字段展开后，C# 侧用 srcCtype（如 sloth_fp_t）替代归一化的 int64_t，
    * 让定点数在签名里显示为 Fp 别名；MAP 认得别名时才替换。 */
   return withSrcCtype(expandParams(e, LAYOUTS));
 }
@@ -66,14 +66,14 @@ function withSrcCtype(ps) {
 }
 function rawArrayElem(p) { return arrayElemInfo(p, LAYOUTS); }
 /* 裸数组入参在 C# 侧收一维托管数组：元素是结构体时用其统一叶子标量类型，
- * 按 C 的 AoS 内存布局直接固定（vec2 的 float[2N] 与 joy_vec2_t[N] 同布局）。 */
+ * 按 C 的 AoS 内存布局直接固定（vec2 的 float[2N] 与 sloth_vec2_t[N] 同布局）。 */
 function arrayCsElem(p) {
   const e = rawArrayElem(p);
   return infoOf(e.elemSrcCtype || e.elemCtype).cs;
 }
 function q(s) { return '"' + s + '"'; }
 
-/* C# 关键字不能直接做形参名：joy 的 `event` 参数会生成 `JoyConstRaw event`，
+/* C# 关键字不能直接做形参名：SlothLite 的 `event` 参数会生成 `SlothConstRaw event`，
  * 编译期报 CS1055。统一加 @ 前缀转义（@event 是合法标识符，nameof(@event) 也成立）。 */
 const CS_KEYWORDS = new Set(('abstract as base bool break byte case catch char checked class const '
   + 'continue decimal default delegate do double else enum event explicit extern false finally fixed '
@@ -88,8 +88,8 @@ function csIdent(p, i) {
 
 function infoOf(t) {
   if (isOpaque(t)) {
-    return { cs: 'ulong', c: 'uint64_t', kind: 'JOY_V_HANDLE', acc: 'as.handle',
-      wrap: 'joy_v_handle', cast: '(uint64_t)', handle: true, cls: handleClass(t) };
+    return { cs: 'ulong', c: 'uint64_t', kind: 'SLOTH_V_HANDLE', acc: 'as.handle',
+      wrap: 'sloth_v_handle', cast: '(uint64_t)', handle: true, cls: handleClass(t) };
   }
   const m = MAP[t];
   if (!m) throw new Error('cs 适配暂不支持类型：' + t + '（结构体 / 数组需手写）');
@@ -102,7 +102,7 @@ function infoOf(t) {
  *   string-> byte*（UTF-8，C# 侧 Utf8/FreeUtf8）
  *   句柄  -> ulong
  *   其余 blittable 数值原样。
- * 注意 float/double：C 侧 wrap 用 joy_v_f64，但函数形参签名仍是 float/double，
+ * 注意 float/double：C 侧 wrap 用 sloth_v_f64，但函数形参签名仍是 float/double，
  * 故这里按 infoOf(...).c 走（'float'/'double'），不是 kind。 */
 function nativeParamType(t) {
   const ti = infoOf(t);
@@ -257,9 +257,9 @@ function accCType(ctype) {
     case 'uint8_t': case 'uint16_t': case 'uint32_t': case 'unsigned int':
     case 'unsigned char': case 'unsigned short':
       return 'uint32_t';
-    case 'int64_t': case 'joy_fp_t': return 'int64_t';
+    case 'int64_t': case 'sloth_fp_t': return 'int64_t';
     case 'uint64_t': case 'size_t': case 'unsigned long': return 'uint64_t';
-    case 'float': case 'joy_ft_t': return 'float';
+    case 'float': case 'sloth_ft_t': return 'float';
     case 'double': return 'double';
     default: return null;
   }
@@ -267,8 +267,8 @@ function accCType(ctype) {
 
 function accCsType(ctype) {
   if (ctype === 'bool') return 'int';           // C 侧返回 int32_t
-  if (ctype === 'joy_fp_t') return 'long';
-  if (ctype === 'joy_ft_t') return 'float';
+  if (ctype === 'sloth_fp_t') return 'long';
+  if (ctype === 'sloth_ft_t') return 'float';
   return infoOf(ctype).cs;
 }
 
@@ -287,21 +287,21 @@ function emitOutIcall(e) {
   const L = [];
   L.push('static uint64_t icall_' + mn + '(' + (decl || 'void') + ')');
   L.push('{');
-  L.push('        joy_status_t st = JOY_OK;');
-  L.push('        joy_value_t r;');
-  if (n) L.push('        joy_value_t args[' + n + '];');
+  L.push('        sloth_status_t st = SLOTH_OK;');
+  L.push('        sloth_value_t r;');
+  if (n) L.push('        sloth_value_t args[' + n + '];');
   flat.forEach((p, i) => {
     if (p.rawArray) {
-      L.push('        args[' + i + '] = joy_v_str((const char*)p' + i + ');');
+      L.push('        args[' + i + '] = sloth_v_str((const char*)p' + i + ');');
       return;
     }
     const ti = infoOf(p.ctype);
     L.push('        args[' + i + '] = ' + ti.wrap + '(' + ti.cast + 'p' + i + ');');
   });
-  L.push('        r = joy_api_call(' + q(e.name) + ', ' + (n ? 'args' : 'NULL') + ', ' + n + ', &st);');
-  L.push('        if (st != JOY_OK) {');
-  L.push('                fprintf(stderr, "[joy.api] %s failed: %s at %s\\n", '
-    + q(e.name) + ', joy_status_name(st), joy_last_error_where());');
+  L.push('        r = sloth_api_call(' + q(e.name) + ', ' + (n ? 'args' : 'NULL') + ', ' + n + ', &st);');
+  L.push('        if (st != SLOTH_OK) {');
+  L.push('                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\\n", '
+    + q(e.name) + ', sloth_status_name(st), sloth_last_error_where());');
   L.push('                return 0;');
   L.push('        }');
   L.push('        return (uint64_t)r.as.handle;');
@@ -321,11 +321,11 @@ function emitOutAccessors(e) {
       const ck = f.key === 'ret' ? 'ret_len' : 'n' + f.key.slice(1);
       L.push('static int32_t icall_out_' + mn + '_' + f.key + '(uint64_t h, void* dst, int32_t cap)');
       L.push('{');
-      L.push('        joy_status_t st = JOY_OK;');
-      L.push('        ' + bundle + '* b = (' + bundle + '*)joy_obj_deref(h, ' + q(bundle) + ', &st);');
+      L.push('        sloth_status_t st = SLOTH_OK;');
+      L.push('        ' + bundle + '* b = (' + bundle + '*)sloth_obj_deref(h, ' + q(bundle) + ', &st);');
       L.push('        if (!b) {');
-      L.push('                fprintf(stderr, "[joy.api] out %s failed: %s at %s\\n", '
-        + q(e.name) + ', joy_status_name(st), joy_last_error_where());');
+      L.push('                fprintf(stderr, "[Sloth.api] out %s failed: %s at %s\\n", '
+        + q(e.name) + ', sloth_status_name(st), sloth_last_error_where());');
       L.push('                return 0;');
       L.push('        }');
       L.push('        int32_t n = (int32_t)(b->' + ck + ');');
@@ -343,11 +343,11 @@ function emitOutAccessors(e) {
       const ct = accCType(f.ctype);
       L.push('static int32_t icall_out_' + mn + '_' + f.key + '(uint64_t h, void* dst, int32_t cap)');
       L.push('{');
-      L.push('        joy_status_t st = JOY_OK;');
-      L.push('        ' + bundle + '* b = (' + bundle + '*)joy_obj_deref(h, ' + q(bundle) + ', &st);');
+      L.push('        sloth_status_t st = SLOTH_OK;');
+      L.push('        ' + bundle + '* b = (' + bundle + '*)sloth_obj_deref(h, ' + q(bundle) + ', &st);');
       L.push('        if (!b) {');
-      L.push('                fprintf(stderr, "[joy.api] out %s failed: %s at %s\\n", '
-        + q(e.name) + ', joy_status_name(st), joy_last_error_where());');
+      L.push('                fprintf(stderr, "[Sloth.api] out %s failed: %s at %s\\n", '
+        + q(e.name) + ', sloth_status_name(st), sloth_last_error_where());');
       L.push('                return 0;');
       L.push('        }');
       L.push('        int32_t n = (int32_t)(' + (f.lenExpr || String(f.arrayLen)) + ');');
@@ -364,11 +364,11 @@ function emitOutAccessors(e) {
     L.push('static ' + ct + ' icall_out_' + mn + '_' + f.key + '(uint64_t h'
       + (f.array ? ', int32_t idx' : '') + ')');
     L.push('{');
-    L.push('        joy_status_t st = JOY_OK;');
-    L.push('        ' + bundle + '* b = (' + bundle + '*)joy_obj_deref(h, ' + q(bundle) + ', &st);');
+    L.push('        sloth_status_t st = SLOTH_OK;');
+    L.push('        ' + bundle + '* b = (' + bundle + '*)sloth_obj_deref(h, ' + q(bundle) + ', &st);');
     L.push('        if (!b) {');
-    L.push('                fprintf(stderr, "[joy.api] out %s failed: %s at %s\\n", '
-      + q(e.name) + ', joy_status_name(st), joy_last_error_where());');
+    L.push('                fprintf(stderr, "[Sloth.api] out %s failed: %s at %s\\n", '
+      + q(e.name) + ', sloth_status_name(st), sloth_last_error_where());');
     L.push('                return (' + ct + ')0;');
     L.push('        }');
     if (f.array) {
@@ -384,13 +384,13 @@ function emitOutAccessors(e) {
 }
 
 /* ---------- math 域直连 ----------
- * math 域（jmath.h 的全标量包装）函数体本身只是一次算术，但走 thunk 时每次调用都要：
- * 打包 joy_value[] → joy_api_call 线性扫约 1200 条 thunk 表（strcmp）→ 解包。
+ * math 域（math.h 的全标量包装）函数体本身只是一次算术，但走 thunk 时每次调用都要：
+ * 打包 sloth_value[] → sloth_api_call 线性扫约 1200 条 thunk 表（strcmp）→ 解包。
  * 定点运算在游戏逻辑里每帧数千次，这条链路是主要开销。
- * 这些符号都在 joy 核心库内（api/generated/jmath_wrappers.c），链接期直接可解析，
+ * 这些符号都在 SlothLite 核心库内（api/generated/sloth_math_wrappers.c），链接期直接可解析，
  * 因此 icall 直接调用真实 C 函数：脚本层仍只调 C 层唯一实现，只是不再按名查表。 */
 function isDirectMath(e) {
-  if (!e.name || e.name.indexOf('joy_math_') !== 0) return false;
+  if (!e.name || e.name.indexOf('sloth_math_') !== 0) return false;
   if (hasOutBundle(e)) return false;
   for (const p of paramsOf(e)) {
     if (p.rawArray) return false;
@@ -430,23 +430,23 @@ function emitIcall(e) {
   const decl = flat.map((p, i) => (p.rawArray ? 'const void*' : infoOf(p.ctype).c) + ' p' + i).join(', ');
   L.push('static ' + (ret ? ret.c : 'void') + ' icall_' + mn + '(' + (decl || 'void') + ')');
   L.push('{');
-  L.push('        joy_status_t st = JOY_OK;');
-  if (ret) L.push('        joy_value_t r;');
-  if (n) L.push('        joy_value_t args[' + n + '];');
+  L.push('        sloth_status_t st = SLOTH_OK;');
+  if (ret) L.push('        sloth_value_t r;');
+  if (n) L.push('        sloth_value_t args[' + n + '];');
   flat.forEach((p, i) => {
     if (p.rawArray) {
-      L.push('        args[' + i + '] = joy_v_str((const char*)p' + i + ');');
+      L.push('        args[' + i + '] = sloth_v_str((const char*)p' + i + ');');
       return;
     }
     const ti = infoOf(p.ctype);
     // CoreCLR：C# 侧已把 string 转成 UTF-8 的 byte*（const char*），无需 mono_string_to_utf8。
     L.push('        args[' + i + '] = ' + ti.wrap + '(' + ti.cast + 'p' + i + ');');
   });
-  L.push('        ' + (ret ? 'r = ' : '(void)') + 'joy_api_call('
+  L.push('        ' + (ret ? 'r = ' : '(void)') + 'sloth_api_call('
     + q(e.name) + ', ' + (n ? 'args' : 'NULL') + ', ' + n + ', &st);');
-  L.push('        if (st != JOY_OK) {');
-  L.push('                fprintf(stderr, "[joy.api] %s failed: %s at %s\\n", '
-    + q(e.name) + ', joy_status_name(st), joy_last_error_where());');
+  L.push('        if (st != SLOTH_OK) {');
+  L.push('                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\\n", '
+    + q(e.name) + ', sloth_status_name(st), sloth_last_error_where());');
   L.push('                return' + (e.ret === 'void' ? ';' : ' 0;'));
   L.push('        }');
   if (!ret) {
@@ -463,18 +463,18 @@ function buildC(open) {
   const L = [];
   L.push('/* ============================================================');
   L.push(' * 自动生成，勿手改：node api/tools/gen_bindings.js --emit');
-  L.push(' * cs 后端薄适配：CoreCLR 函数指针表 → joy_value[] → 共享 thunk（不含业务逻辑）。');
-  L.push(' * joy.idl 里 status:on 的 L0/L1，以及可展开的 L2 试点条目会出现在这里。');
+  L.push(' * cs 后端薄适配：CoreCLR 函数指针表 → sloth_value[] → 共享 thunk（不含业务逻辑）。');
+  L.push(' * sloth.idl 里 status:on 的 L0/L1，以及可展开的 L2 试点条目会出现在这里。');
   L.push(' * ============================================================ */');
   L.push('#include <stdint.h>');
   L.push('#include <stdio.h>');
   /* CoreCLR 函数指针表绑定：string 由 C# 侧转 UTF-8，这里不再 include mono 头。 */
-  L.push('#include <joy/joy.h>');
-  L.push('#include <joy/api/runtime/joy_value.h>');
-  L.push('#include <joy/api/runtime/joy_obj.h>');
-  L.push('#include <joy/api/runtime/joy_thunk.h>');
-  L.push('#include "generated/joy_out_types.h"');
-  L.push('#include "joy_csharp.h"');
+  L.push('#include <sloth/sloth.h>');
+  L.push('#include <api/runtime/sloth_value.h>');
+  L.push('#include <api/runtime/sloth_obj.h>');
+  L.push('#include <api/runtime/sloth_thunk.h>');
+  L.push('#include "generated/sloth_out_types.h"');
+  L.push('#include "sloth_csharp.h"');
   L.push('#include <string.h>');
   L.push('');
   for (const e of open) {
@@ -485,14 +485,14 @@ function buildC(open) {
     if (hasOutBundle(e)) L.push(emitOutAccessors(e));
   }
   L.push('/* 句柄对象被 GC 时由 C# finalizer 调这里；计数仅供自检。 */');
-  L.push('static void icall_release(uint64_t h) { joy_obj_release((uint64_t)h); }');
-  L.push('static uint32_t icall_live_count(void) { return joy_obj_live_count(); }');
-  L.push('static uint32_t icall_destroy_count(void) { return joy_obj_destroy_count(); }');
+  L.push('static void icall_release(uint64_t h) { sloth_obj_release((uint64_t)h); }');
+  L.push('static uint32_t icall_live_count(void) { return sloth_obj_live_count(); }');
+  L.push('static uint32_t icall_destroy_count(void) { return sloth_obj_destroy_count(); }');
   L.push('');
   L.push('void csopen_api(void)');
   L.push('{');
   for (const e of open) {
-    L.push('        csx_register_internal_call(' + q('Joy.Internal.Native::' + methodName(e.name))
+    L.push('        csx_register_internal_call(' + q('Sloth.Internal.Native::' + methodName(e.name))
       + ', (const void*)icall_' + methodName(e.name) + ');');
   }
   for (const e of open) {
@@ -500,13 +500,13 @@ function buildC(open) {
     const mn = methodName(e.name);
     for (const f of outFields(e)) {
       L.push('        csx_register_internal_call('
-        + q('Joy.Internal.Native::Out_' + mn + '_' + f.key)
+        + q('Sloth.Internal.Native::Out_' + mn + '_' + f.key)
         + ', (const void*)icall_out_' + mn + '_' + f.key + ');');
     }
   }
-  L.push('        csx_register_internal_call("Joy.Internal.Native::Release", (const void*)icall_release);');
-  L.push('        csx_register_internal_call("Joy.Internal.Native::DebugLiveCount", (const void*)icall_live_count);');
-  L.push('        csx_register_internal_call("Joy.Internal.Native::DebugDestroyCount", (const void*)icall_destroy_count);');
+  L.push('        csx_register_internal_call("Sloth.Internal.Native::Release", (const void*)icall_release);');
+  L.push('        csx_register_internal_call("Sloth.Internal.Native::DebugLiveCount", (const void*)icall_live_count);');
+  L.push('        csx_register_internal_call("Sloth.Internal.Native::DebugDestroyCount", (const void*)icall_destroy_count);');
   L.push('}');
   L.push('');
   return L.join('\n');
@@ -580,7 +580,7 @@ function resultFieldType(e, f) {
   if (f.bulk) return accCsType(f.ctype) + '[]';
   if (f.isRet && f.handle) return handleClass(e.ret);
   if (f.ctype === 'bool') return 'bool';
-  /* srcCtype 是结构体字段折叠别名前的拼写（如 joy_fp_t），据此显示 Fp 而不是 long。 */
+  /* srcCtype 是结构体字段折叠别名前的拼写（如 sloth_fp_t），据此显示 Fp 而不是 long。 */
   return infoOf(f.srcCtype || f.ctype).cs;
 }
 
@@ -776,8 +776,8 @@ function emitOutBinding(e, mn, pubName = mn) {
 /* ----------------------------------------------------------------- 公开外观 */
 /* 域 → 次级命名空间映射与 Lua/JS 共用 naming.js 的 NAMESPACES。 */
 function csNsOf(e) { return nsOf(e.domain); }
-/* class / method 是 joy.idl 里手工冻结的分组字段。生成器不做字符串切分推导：
- * 历史名（JMathFpOne、ImageDrawEx）边界不统一，切出来必然有歧义。 */
+/* class / method 是 sloth.idl 里手工冻结的分组字段。生成器不做字符串切分推导：
+ * 历史名（MathFpOne、ImageDrawEx）边界不统一，切出来必然有歧义。 */
 function csClsOf(e) { return e.class || 'App'; }
 function csMethodOf(e) { return e.method || methodName(e.name); }
 
@@ -858,26 +858,26 @@ function buildCs(open) {
   const L = [];
   L.push('// <auto-generated> node api/tools/gen_bindings.js --emit </auto-generated>');
   L.push('// 强类型包装：脚本层只见对象，不见 IntPtr / 裸句柄。');
-  /* 定点数别名：C 的 joy_fp_t 是 Q32.32 定点，C# 侧统一写 Fp，避免与普通 long 混淆。
-   * global using 作用于 Joy 程序集的全部文件；游戏程序集需要自己的 using 才能使用。 */
+  /* 定点数别名：C 的 sloth_fp_t 是 Q32.32 定点，C# 侧统一写 Fp，避免与普通 long 混淆。
+   * global using 作用于 SlothLite 程序集的全部文件；游戏程序集需要自己的 using 才能使用。 */
   L.push('global using Fp = global::System.Int64;');
   L.push('using System;');
   L.push('using System.Runtime.CompilerServices;');
   /* borrowed char* 返回需要 Marshal.PtrToStringUTF8 拷成托管字符串。 */
   if (open.some(e => e.ret === 'char*')) L.push('using System.Runtime.InteropServices;');
-  /* 公开 API 分散在 Joy.<域> 命名空间；句柄/结果结构体可能跨域引用，统一引入。
+  /* 公开 API 分散在 Sloth.<域> 命名空间；句柄/结果结构体可能跨域引用，统一引入。
    * 各域的类型名互不重复（r3d 控件统一 R3d 前缀），不存在二义性。 */
-  for (const ns of ['Core', 'JMath', 'Collision', 'R2d', 'R3d', 'Scene', 'Net', 'Sys', 'Audio', 'Codec']) {
-    L.push('using Joy.' + ns + ';');
+  for (const ns of ['Core', 'Math', 'Collision', 'R2d', 'R3d', 'Scene', 'Net', 'Sys', 'Audio', 'Codec']) {
+    L.push('using Sloth.' + ns + ';');
   }
-  L.push('using Joy.Internal;');
+  L.push('using Sloth.Internal;');
   L.push('');
   /* 汇总所有 internal call：生成 API + 3 个辅助（Release / Debug*）。
    * 每项保留展开后的参数列表，供函数指针签名与包装体共用。 */
   const calls = open.map(e => {
     const bundle = hasOutBundle(e);
     return {
-      reg: 'Joy.Internal.Native::' + methodName(e.name),
+      reg: 'Sloth.Internal.Native::' + methodName(e.name),
       mn: methodName(e.name),
       ret: e.ret,
       out: bundle,
@@ -885,17 +885,17 @@ function buildCs(open) {
       entry: e,
     };
   });
-  calls.push({ reg: 'Joy.Internal.Native::Release', mn: 'Release', ret: 'void',
+  calls.push({ reg: 'Sloth.Internal.Native::Release', mn: 'Release', ret: 'void',
     params: [{ ctype: 'uint64_t', name: 'handle' }] });
-  calls.push({ reg: 'Joy.Internal.Native::DebugLiveCount', mn: 'DebugLiveCount', ret: 'uint32_t', params: [] });
-  calls.push({ reg: 'Joy.Internal.Native::DebugDestroyCount', mn: 'DebugDestroyCount', ret: 'uint32_t', params: [] });
+  calls.push({ reg: 'Sloth.Internal.Native::DebugLiveCount', mn: 'DebugLiveCount', ret: 'uint32_t', params: [] });
+  calls.push({ reg: 'Sloth.Internal.Native::DebugDestroyCount', mn: 'DebugDestroyCount', ret: 'uint32_t', params: [] });
 
   /* 出参 accessor：bundle 句柄 → 单个字段。 */
   const accs = [];
   for (const c of calls) {
     if (!c.out) continue;
     for (const f of outFields(c.entry)) {
-      accs.push({ reg: 'Joy.Internal.Native::Out_' + c.mn + '_' + f.key,
+      accs.push({ reg: 'Sloth.Internal.Native::Out_' + c.mn + '_' + f.key,
         mn: 'Out_' + c.mn + '_' + f.key, ctype: f.ctype,
         bulk: !!f.bulk || !!f.bytesBulk,
         /* 字节缓冲固定用 byte[]：uint8_t 的标量映射是 uint32_t，不能直接当数组元素。 */
@@ -904,8 +904,8 @@ function buildCs(open) {
     }
   }
 
-  /* 内部 icall 跳板：仅同程序集可见，不再对外暴露 Joy.Api / Bindings。 */
-  L.push('namespace Joy.Internal');
+  /* 内部 icall 跳板：仅同程序集可见，不再对外暴露 Sloth.Api / Bindings。 */
+  L.push('namespace Sloth.Internal');
   L.push('{');
   L.push('    internal static unsafe class Native');
   L.push('    {');
@@ -1023,8 +1023,8 @@ function buildCs(open) {
   L.push('    }');
   L.push('}');
   L.push('');
-  /* 调试计数放在 Joy 根命名空间，替代原来的 Joy.Api.Diagnostics。 */
-  L.push('namespace Joy');
+  /* 调试计数放在 Sloth 根命名空间，替代原来的 Sloth.Api.Diagnostics。 */
+  L.push('namespace Sloth');
   L.push('{');
   L.push('    public static class Diagnostics');
   L.push('    {');
@@ -1033,8 +1033,8 @@ function buildCs(open) {
   L.push('    }');
   L.push('}');
   L.push('');
-  /* 按 Joy.<域> 分组输出。同一域内 class 名与句柄类名相同的合并成一个类：
-   * 句柄实例成员 + 静态方法（Joy.R2d.Image.DrawEx 与 new Image(h) 共存）。 */
+  /* 按 Sloth.<域> 分组输出。同一域内 class 名与句柄类名相同的合并成一个类：
+   * 句柄实例成员 + 静态方法（Sloth.R2d.Image.DrawEx 与 new Image(h) 共存）。 */
   const handleNs = handleNsMap(open);
   const groups = new Map();       // 'Core.Window' -> entries[]
   for (const e of open) {
@@ -1046,12 +1046,12 @@ function buildCs(open) {
   for (const h of handles) {
     handleByKey.set((handleNs.get(h) || 'Core') + '.' + handleClass(h), h);
   }
-  for (const ns of ['Core', 'JMath', 'Collision', 'R2d', 'R3d', 'Scene', 'Net', 'Sys', 'Audio', 'Codec']) {
+  for (const ns of ['Core', 'Math', 'Collision', 'R2d', 'R3d', 'Scene', 'Net', 'Sys', 'Audio', 'Codec']) {
     const keys = new Set();
     for (const k of groups.keys()) if (k.slice(0, k.indexOf('.')) === ns) keys.add(k);
     for (const k of handleByKey.keys()) if (k.slice(0, k.indexOf('.')) === ns) keys.add(k);
     if (!keys.size) continue;
-    L.push('namespace Joy.' + ns);
+    L.push('namespace Sloth.' + ns);
     L.push('{');
     /* 出参 bundle 的结果结构体放本域，名字仍用全局唯一的旧方法名 + Result。 */
     for (const e of open) {
