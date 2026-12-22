@@ -254,7 +254,7 @@ function(sloth_ide_source_groups)
 endfunction()
 
 # ------------------------------------------------------------ Windows 可执行文件图标
-# 把仓根的 slothlite-icon.ico 编进 PE 的 .rsrc 段：资源管理器、任务栏、文件属性
+# 把仓根的 logo-icon.ico 编进 PE 的 .rsrc 段：资源管理器、任务栏、文件属性
 # 面板才会显示 logo。SDL_SetWindowIcon 只管窗口，改不了 exe 自身。
 #
 # 只对 Windows 可执行文件生效：Android 出的是 libmain.so（图标走 APK 的
@@ -270,14 +270,17 @@ function(sloth_attach_executable_icon _target)
     if(NOT _root)
         set(_root "${SLOTH_ROOT}")
     endif()
-    set(_ico "${_root}/slothlite-icon.ico")
+    set(_ico "${_root}/logo-icon.ico")
     if(NOT EXISTS "${_ico}")
         message(WARNING "sloth_attach_executable_icon: 缺图标 ${_ico}")
         return()
     endif()
     file(TO_NATIVE_PATH "${_ico}" _ico_native)
+    # rc.exe 会把字符串里的 \a \t \n 等当转义（CI 的 D:\a\... 里 \a 会变成 BEL，
+    # 报 RC2135 file not found），所以反斜杠必须写成 \\。
+    string(REPLACE "\\" "\\\\" _ico_rc "${_ico_native}")
     set(_rc "${CMAKE_CURRENT_BINARY_DIR}/${_target}_icon.rc")
-    file(WRITE "${_rc}" "1 ICON DISCARDABLE \"${_ico_native}\"\n")
+    file(WRITE "${_rc}" "1 ICON DISCARDABLE \"${_ico_rc}\"\n")
     target_sources(${_target} PRIVATE "${_rc}")
     source_group("Resource Files" FILES "${_rc}")
 endfunction()
