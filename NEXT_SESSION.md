@@ -426,7 +426,7 @@ orphan 0、IDL `domain` 里 `ui` 归零（`r2d` 114→332）。
 - Web examples (cpp/lua/js) #60，19:00:50Z 完成。
 
 本机没有 `gh` CLI，用的是公开 Actions REST 接口
-`https://api.github.com/repos/coder210/sloth/actions/runs?head_sha=HEAD_SHA`（仓库为 public，
+`https://api.github.com/repos/coder210/SlothLite/actions/runs?head_sha=HEAD_SHA`（仓库为 public，
 `head_sha` 必须传完整 40 位，短 SHA 会返回 `total_count: 0`）。
 本项已结；之后纯文档提交也会触发三条 CI，按 §6 仍需确认结果，但不属于本轮遗留待办。
 
@@ -619,7 +619,7 @@ git --no-pager diff --check                   # 无输出
 git status -sb                                # 确认 src/ 新文件已 add，不是 ??
 git push origin main                          # 然后等三条 CI 全绿再收工
 # 查 CI：本机未装 gh；用公开 Actions API，head_sha 必须传完整 40 位（短 SHA 返回 0）
-# https://api.github.com/repos/coder210/sloth/actions/runs?head_sha=<完整SHA>
+# https://api.github.com/repos/coder210/SlothLite/actions/runs?head_sha=<完整SHA>
 ```
 
 ## 6. 协作约定（用户偏好，已被多次强调）

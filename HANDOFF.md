@@ -45,7 +45,7 @@ API），`status:on` +18 条（这 13 条再加 §3 的 23 修复 `Uint8` 分类
   `sloth_collision_tilemap_sweep_x|y`，全部落在白名单域内，不再依赖豁免；
   `legacy_names.txt` 后已退役：存量全部落在白名单域内，门禁改为全量校验。
 - Android：CI 已多次跑通（`Android APKs` 工作流 `success`），**已产出 4 个 APK**（见 §6）。
-- Web：已部署到 GitHub Pages（`web.yml` 仅 push 触发），站点 https://coder210.github.io/sloth/ 可访问。
+- Web：已部署到 GitHub Pages（`web.yml` 仅 push 触发），站点 https://coder210.github.io/SlothLite/ 可访问。
 
 ## 3. 已经做完的事（按提交）
 
@@ -58,7 +58,7 @@ API），`status:on` +18 条（这 13 条再加 §3 的 23 修复 `Uint8` 分类
 7. **Web/WASM 走 GitHub Pages**：`web.yml` 改为仅 `push(main)` 触发，`configure-pages` 用
    `enablement:true` 在 Actions 里开 Pages Source=GitHub Actions；Emscripten 构建修复
    `BUILD_SHARED_LIBS=OFF`（msgpack SHARED 在 wasm 不支持）、`CMAKE_EXECUTABLE_SUFFIX=.html`、
-   各后端 `--preload-file` 资源。线上站点 https://coder210.github.io/sloth/。
+   各后端 `--preload-file` 资源。线上站点 https://coder210.github.io/SlothLite/。
 8. **P0 命名基础设施**：`naming.js` 加 10 域白名单 `DOMAINS` + `ALIASES`（冻结脚本层 PascalCase
    方法名）、`gen_bindings.js` 加 `domainOf()` / `SKIP_DOMAINS` / `--check` lint / `RENAME_MAP`
    继承逻辑；`legacy_names.txt` 冻结存量（后已删除）；`compat.h` 放旧名 `#define` 桥接。
@@ -599,7 +599,7 @@ Get-ChildItem build-android/_monovm -Recurse -File     # Android 解包暂存：
 | 项 | 状态 |
 |---|---|
 | Android 交叉编译 | **已多次在 CI 跑通**（`Android APKs` 工作流 `success`）；本机无 NDK，仍靠 CI 验证 |
-| Web / WASM | **已部署 GitHub Pages**（仅 push 触发），站点 https://coder210.github.io/sloth/ 可访问；方案 A（只发 cpp/lua/js）已落地 |
+| Web / WASM | **已部署 GitHub Pages**（仅 push 触发），站点 https://coder210.github.io/SlothLite/ 可访问；方案 A（只发 cpp/lua/js）已落地 |
 | APK 打包 | **已完成**：`android/app.build.gradle` 4 个 productFlavor，`android.yml` 的 `assembleDebug` 产出 4 个 APK 并校验清单、上传 Artifacts |
 | 根构建的 CLR 探测 | **已修复**（2026-11-10）：根 `CMakeLists.txt` 已与 `examples/CMakeLists.txt` 同步，支持 `SLOTH_CLR_PLATFORM` / Android ABI 映射 / 全部平台库名；`-DSLOTH_CLR_PLATFORM=android-arm64` 在根入口实测能找到 `libmonosgen-2.0.so`。**Android toolchain 真配置仍只能靠 CI** |
 | Android 真机冒烟 | 未做。桌面 `--smoke` 走 dummy 驱动，不能替代 |
@@ -736,10 +736,10 @@ success。四项均已满足，所以没有遗留任务。
    去掉 `gen_bindings.js` 里对应的跳过项即可，命名已就位。
 
 8. **本机无 NDK / Emscripten，CI 只能靠 GitHub REST API 查。**
-   `Invoke-RestMethod -Uri "https://api.github.com/repos/coder210/sloth/actions/runs?per_page=10"`
+   `Invoke-RestMethod -Uri "https://api.github.com/repos/coder210/SlothLite/actions/runs?per_page=10"`
    可看三个构建型工作流（Android APKs / Desktop examples / Web examples）的状态；
    第四个 `cleanup-artifacts.yml` 是定时清理，没有 push 运行记录。出网正常。
-   Web 站点本身用 `Invoke-WebRequest` 直接 GET `https://coder210.github.io/sloth/` 验证。
+   Web 站点本身用 `Invoke-WebRequest` 直接 GET `https://coder210.github.io/SlothLite/` 验证。
 
 9. **类型名统一（P2）新增的坑**：见 `api/tools/rename_types.js`。
    - 替换工具**必须把自己加入排除名单**：它内含旧映射表字面量，否则 `--write` 会改坏自身。

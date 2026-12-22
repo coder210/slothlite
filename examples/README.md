@@ -351,7 +351,7 @@ $env:SDL_VIDEODRIVER="dummy"
 
 ## 8. 接手须知
 
-1. **SlothLite 是独立仓**（`https://github.com/coder210/sloth.git`），本示例在它的
+1. **SlothLite 是独立仓**（`https://github.com/coder210/SlothLite.git`），本示例在它的
    `examples/` 下。改动要在 SlothLite 仓提交推送。
 2. **不要为了示例改引擎**：例子只调 `include/sloth/*.h` 与 `modules/*/sloth_*.h` 的
    公开接口。确实缺能力时，先在本文件第 5 节记一笔再决定。
