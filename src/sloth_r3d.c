@@ -826,7 +826,7 @@ sloth_r3d_p sloth_r3d_create(sloth_window_p win, const char* shader_dir)
 	r->light_block.ambient[2] = 0.15f;
 	r->light_block.ambient[3] = 1.0f;
 	r->light_block.lights[0].enabled = 1;
-	r->light_block.lights[0].type = JR3D_LIGHT_DIRECTIONAL;
+	r->light_block.lights[0].type = SLOTH_R3D_LIGHT_DIRECTIONAL;
 	r->light_block.lights[0].position[0] = 30.0f;
 	r->light_block.lights[0].position[1] = 25.0f;
 	r->light_block.lights[0].position[2] = 30.0f;
@@ -2005,7 +2005,7 @@ sloth_r3d_button_p sloth_r3d_button_create(float x, float y, float w, float h, c
 	b->x = x; b->y = y; b->w = w; b->h = h;
 	b->text[0] = '\0';
 	if (text) SDL_strlcpy(b->text, text, sizeof(b->text));
-	b->state = JR3D_BTN_NORMAL;
+	b->state = SLOTH_R3D_BTN_NORMAL;
 	b->pressedInside = false;
 	b->onClick = NULL;
 	return b;
@@ -2030,11 +2030,11 @@ bool sloth_r3d_button_is_pressed(sloth_r3d_p r, sloth_r3d_button_p btn, bool mou
 	if (!btn) return false;
 	bool hover = sloth_r3d_button_is_hovered(r, btn, mx, my);
 	if (hover && mouse_down) {
-		btn->state = JR3D_BTN_PRESSED;
+		btn->state = SLOTH_R3D_BTN_PRESSED;
 		btn->pressedInside = true;
 		return true;
 	}
-	btn->state = hover ? JR3D_BTN_HOVER : JR3D_BTN_NORMAL;
+	btn->state = hover ? SLOTH_R3D_BTN_HOVER : SLOTH_R3D_BTN_NORMAL;
 	return false;
 }
 
@@ -2047,7 +2047,7 @@ void sloth_r3d_button_release(sloth_r3d_p r, sloth_r3d_button_p btn, float mx, f
 		btn->onClick(btn);
 	}
 	btn->pressedInside = false;
-	btn->state = hover ? JR3D_BTN_HOVER : JR3D_BTN_NORMAL;
+	btn->state = hover ? SLOTH_R3D_BTN_HOVER : SLOTH_R3D_BTN_NORMAL;
 }
 
 void sloth_r3d_button_draw(sloth_r3d_p r, sloth_render_mesh_p m, sloth_r3d_button_p btn, float winW, float winH)
@@ -2056,8 +2056,8 @@ void sloth_r3d_button_draw(sloth_r3d_p r, sloth_render_mesh_p m, sloth_r3d_butto
 
 	/* 配色(仿 project_proxy2d 主菜单按钮): normal 白 / hover 浅灰 / pressed 灰, 黑边框 + 黑文字 */
 	Uint8 fr = 255, fg = 255, fb = 255;
-	if (btn->state == JR3D_BTN_HOVER)   { fr = 220; fg = 225; fb = 235; }
-	if (btn->state == JR3D_BTN_PRESSED) { fr = 200; fg = 200; fb = 210; }
+	if (btn->state == SLOTH_R3D_BTN_HOVER)   { fr = 220; fg = 225; fb = 235; }
+	if (btn->state == SLOTH_R3D_BTN_PRESSED) { fr = 200; fg = 200; fb = 210; }
 
 	/* 按钮坐标与 winW/winH 同为逻辑坐标(窗口缩放自适应由 sloth_r3d_begin 的 ui_sx/ui_sy 决定,
 	   绘制时直接以逻辑尺寸做正交投影, 无需再缩放矩形) */
@@ -2123,8 +2123,8 @@ void sloth_r3d_button_draw_circle(sloth_r3d_p r, sloth_render_mesh_p m, sloth_r3
 {
 	if (!r || !btn || winW <= 0 || winH <= 0) return;
 	Uint8 fr = 255, fg = 255, fb = 255;
-	if (btn->state == JR3D_BTN_HOVER)   { fr = 220; fg = 225; fb = 235; }
-	if (btn->state == JR3D_BTN_PRESSED) { fr = 200; fg = 200; fb = 210; }
+	if (btn->state == SLOTH_R3D_BTN_HOVER)   { fr = 220; fg = 225; fb = 235; }
+	if (btn->state == SLOTH_R3D_BTN_PRESSED) { fr = 200; fg = 200; fb = 210; }
 	sloth_render_mesh_p disc = r3d_unit_disc(r);
 	if (!disc) return;
 	float cx = btn->x + btn->w * 0.5f, cy = btn->y + btn->h * 0.5f;
@@ -4134,8 +4134,8 @@ void sloth_r3d_draw_grid(sloth_r3d_p r, int slices, float spacing, float line_wi
 
 /* ==================== 合并自 src/jlight.c ==================== */
 
-#define JLIGHT_MAX 128
-#define JLIGHT_OCCLUDER_MAX 512
+#define SLOTH_LIGHT_MAX 128
+#define SLOTH_LIGHT_OCCLUDER_MAX 512
 
 
 
@@ -4149,11 +4149,11 @@ struct sloth_light_sys {
         int width, height;
         sloth_image_p lightmap;
         sloth_image_p gradient;
-        sloth_light_t lights[JLIGHT_MAX];
-        bool active[JLIGHT_MAX];
+        sloth_light_t lights[SLOTH_LIGHT_MAX];
+        bool active[SLOTH_LIGHT_MAX];
         int count;
         uint8_t ambient_r, ambient_g, ambient_b;
-        sloth_light_occluder_t occluders[JLIGHT_OCCLUDER_MAX];
+        sloth_light_occluder_t occluders[SLOTH_LIGHT_OCCLUDER_MAX];
         int occluder_count;
 };
 
@@ -4361,7 +4361,7 @@ static sloth_image_p make_grad(sloth_r2d_p r2d){
     sloth_rect_t full = {0, 0, GSZ, GSZ};
     sloth_r2d_image_update(t, &full, px, GSZ*4);
     free(px);
-    sloth_r2d_image_set_blend_mode(t, JR2D_BLEND_ADD);
+    sloth_r2d_image_set_blend_mode(t, SLOTH_R2D_BLEND_ADD);
     return t;
 }
 
@@ -4387,19 +4387,19 @@ void sloth_r3d_light_sys_resize(sloth_light_sys_p s,int w,int h){
     s->width=w;s->height=h;
 }
 int sloth_r3d_light_add(sloth_light_sys_p s,sloth_light_t l){
-    if(!s||s->count>=JLIGHT_MAX)return -1;
+    if(!s||s->count>=SLOTH_LIGHT_MAX)return -1;
     int id=-1;
-    for(int i=0;i<JLIGHT_MAX;i++)if(!s->active[i]){id=i;break;}
+    for(int i=0;i<SLOTH_LIGHT_MAX;i++)if(!s->active[i]){id=i;break;}
     if(id<0)return -1;
     s->lights[id]=l;s->active[id]=true;s->count++;
     return id;
 }
 void sloth_r3d_light_remove(sloth_light_sys_p s,int id){
-    if(!s||id<0||id>=JLIGHT_MAX||!s->active[id])return;
+    if(!s||id<0||id>=SLOTH_LIGHT_MAX||!s->active[id])return;
     s->active[id]=false;s->count--;
 }
 void sloth_r3d_light_set(sloth_light_sys_p s,int id,sloth_light_t l){
-    if(!s||id<0||id>=JLIGHT_MAX||!s->active[id])return;
+    if(!s||id<0||id>=SLOTH_LIGHT_MAX||!s->active[id])return;
     s->lights[id]=l;
 }
 void sloth_r3d_light_clear(sloth_light_sys_p s){
@@ -4407,7 +4407,7 @@ void sloth_r3d_light_clear(sloth_light_sys_p s){
 }
 void sloth_r3d_light_clear_occluders(sloth_light_sys_p s){if(s)s->occluder_count=0;}
 int sloth_r3d_light_add_occluder(sloth_light_sys_p s,float x1,float y1,float x2,float y2){
-    if(!s||s->occluder_count>=JLIGHT_OCCLUDER_MAX)return -1;
+    if(!s||s->occluder_count>=SLOTH_LIGHT_OCCLUDER_MAX)return -1;
     int id=s->occluder_count++;
     s->occluders[id].x1=x1;s->occluders[id].y1=y1;
     s->occluders[id].x2=x2;s->occluders[id].y2=y2;
@@ -4424,7 +4424,7 @@ void sloth_r3d_light_render(sloth_light_sys_p s, sloth_r2d_p r2d){
     VC* vc=vc_new();
     if(!vc)return;
     sloth_image_p grad = s->gradient;
-    for(int li=0;li<JLIGHT_MAX;li++){
+    for(int li=0;li<SLOTH_LIGHT_MAX;li++){
         if(!s->active[li])continue;
         sloth_light_t* l=&s->lights[li];
         if(l->intensity<=0||l->radius<=0)continue;
@@ -4436,7 +4436,7 @@ void sloth_r3d_light_render(sloth_light_sys_p s, sloth_r2d_p r2d){
         if(s->occluder_count==0){
             float d=rr*2;
             sloth_rect_t dst={lx-rr,ly-rr,d,d};
-            sloth_r2d_image_set_blend_mode(grad, JR2D_BLEND_ADD);
+            sloth_r2d_image_set_blend_mode(grad, SLOTH_R2D_BLEND_ADD);
             sloth_r2d_image_set_alpha(grad, 255);
             sloth_r2d_image_draw1(grad, NULL, &dst);
             continue;
@@ -4454,7 +4454,7 @@ void sloth_r3d_light_render(sloth_light_sys_p s, sloth_r2d_p r2d){
         if(n_out<2)continue;
 
         /* 调试轮廓（绿色线框） */
-        sloth_r2d_set_blend_mode(r2d, JR2D_BLEND_NONE);
+        sloth_r2d_set_blend_mode(r2d, SLOTH_R2D_BLEND_NONE);
         sloth_r2d_set_color(r2d, 0,255,0,255);
         for(int i=0;i<n_out-1;i++)
             sloth_r2d_shape_draw_line(r2d, vc->out.a[i].x,vc->out.a[i].y,
@@ -4487,7 +4487,7 @@ void sloth_r3d_light_render(sloth_light_sys_p s, sloth_r2d_p r2d){
             idx[ni++]=0;idx[ni++]=n_out;idx[ni++]=1;
         }
         if(ni>0){
-            sloth_r2d_image_set_blend_mode(grad, JR2D_BLEND_ADD);
+            sloth_r2d_image_set_blend_mode(grad, SLOTH_R2D_BLEND_ADD);
             sloth_r2d_image_set_alpha(grad, 255);
             sloth_r2d_render_geometry(r2d, grad, verts, nv, idx, ni);
         }
@@ -4497,8 +4497,8 @@ void sloth_r3d_light_render(sloth_light_sys_p s, sloth_r2d_p r2d){
 }
 
 /* 恢复「独立 TU」语义：本分片的私有宏不外泄到同域后续分片 */
-#undef JLIGHT_MAX
-#undef JLIGHT_OCCLUDER_MAX
+#undef SLOTH_LIGHT_MAX
+#undef SLOTH_LIGHT_OCCLUDER_MAX
 #undef EP_POS
 #undef EP_ANG
 #undef EP_BGN

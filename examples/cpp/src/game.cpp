@@ -42,7 +42,7 @@ enum {
  * 仅用于 ABI 自检；跨 DLL 边界传递的只有标量，没有结构体。 */
 struct sloth_vec2_t  { float x, y; };
 struct sloth_rect_t { float x, y, w, h; };
-#define JR2D_BLEND_BLEND 1
+#define SLOTH_R2D_BLEND_BLEND 1
 
 /* 引擎裸指针在 SlothApi 里是强句柄薄包装；用别名让游戏逻辑主体少改，
  * 空值判断统一用 .h（uint64_t），编译期仍不能混传不同类型的句柄。 */
@@ -262,12 +262,12 @@ static float text_width_estimate(const char* s, int size)
     return (float)(n * size) * 0.58f;
 }
 
-/* JtextPrintx 是 L2 展开签名：sloth_color_t 按 r/g/b/a 四个 uint8_t 摊平 */
+/* TextPrintx 是 L2 展开签名：sloth_color_t 按 r/g/b/a 四个 uint8_t 摊平 */
 static void draw_text(const char* s, float x, float y,
                       int r = 232, int gr = 236, int b = 245)
 {
     if (!g_game->font_small.h) return;
-    g_api->JtextPrintx(g_api->ctx, g_game->r2d, g_game->font_small,
+    g_api->TextPrintx(g_api->ctx, g_game->r2d, g_game->font_small,
                        s, (uint8_t)r, (uint8_t)gr,
                        (uint8_t)b, (uint8_t)255, x, y);
 }
@@ -279,7 +279,7 @@ static void draw_text_center(const char* s, float cx, float cy, bool big = false
     if (!f.h) return;
     int size = big ? 22 : 12;
     float w = text_width_estimate(s, size);
-    g_api->JtextPrintx(g_api->ctx, g_game->r2d, f, s,
+    g_api->TextPrintx(g_api->ctx, g_game->r2d, f, s,
                        (uint8_t)r, (uint8_t)gr, (uint8_t)b, (uint8_t)255,
                        cx - w * 0.5f, cy - (float)size * 0.5f);
 }
@@ -861,7 +861,7 @@ static bool game_init(void* game, const SlothApi* api, int smoke_frames)
         fprintf(stderr, "[host] sloth_r2d_create failed\n");
         return false;
     }
-    api->R2dSetBlendMode(api->ctx, g->r2d, JR2D_BLEND_BLEND);
+    api->R2dSetBlendMode(api->ctx, g->r2d, SLOTH_R2D_BLEND_BLEND);
     /* 对齐 sloth_topdown_template/logical_presentation.h 的 presentation_set_design：
      * 覆盖 sloth_r2d_create 默认的「窗口物理尺寸 + STRETCH」，否则 Android 全屏下
      * 按 480x320 绘制只占屏幕一角。2 == SLOTH_LOGICAL_PRESENTATION_LETTERBOX。 */

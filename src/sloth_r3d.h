@@ -182,9 +182,9 @@ extern "C" {
         /* ---------- 2D UI: button (仿 jr2d, 用屏幕正交投影渲染, 不随相机变化) ---------- */
         /* 按钮状态 */
         typedef enum {
-            JR3D_BTN_NORMAL  = 0,
-            JR3D_BTN_HOVER   = 1,
-            JR3D_BTN_PRESSED = 2
+            SLOTH_R3D_BTN_NORMAL  = 0,
+            SLOTH_R3D_BTN_HOVER   = 1,
+            SLOTH_R3D_BTN_PRESSED = 2
         } sloth_r3d_button_state_t;
 
         /* 按钮对象(屏幕像素坐标, 原点左上) */

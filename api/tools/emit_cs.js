@@ -282,7 +282,7 @@ function accFnPtrType(a) {
 function emitOutIcall(e) {
   const flat = withSrcCtype(inputParams(e, LAYOUTS));
   const n = flat.length;
-  const mn = methodName(e.name);
+  const mn = methodName(e);
   const decl = flat.map((p, i) => (p.rawArray ? 'const void*' : infoOf(p.ctype).c) + ' p' + i).join(', ');
   const L = [];
   L.push('static uint64_t icall_' + mn + '(' + (decl || 'void') + ')');
@@ -312,7 +312,7 @@ function emitOutIcall(e) {
 
 function emitOutAccessors(e) {
   const L = [];
-  const mn = methodName(e.name);
+  const mn = methodName(e);
   const bundle = outBundleName(e);
   for (const f of outFields(e)) {
     if (f.bytes && f.bytesBulk) {
@@ -407,7 +407,7 @@ function isDirectMath(e) {
 function emitDirectMathIcall(e) {
   const flat = paramsOf(e);
   const ret = e.ret === 'void' ? null : infoOf(e.ret);
-  const mn = methodName(e.name);
+  const mn = methodName(e);
   /* 形参/返回类型与 thunk 路径保持完全一致（infoOf().c），ABI 不变。 */
   const decl = flat.map((p, i) => infoOf(p.ctype).c + ' p' + i).join(', ');
   const args = flat.map((p, i) => 'p' + i).join(', ');
@@ -426,7 +426,7 @@ function emitIcall(e) {
   const flat = paramsOf(e);
   const n = flat.length;
   const ret = e.ret === 'void' ? null : infoOf(e.ret);
-  const mn = methodName(e.name);
+  const mn = methodName(e);
   const decl = flat.map((p, i) => (p.rawArray ? 'const void*' : infoOf(p.ctype).c) + ' p' + i).join(', ');
   L.push('static ' + (ret ? ret.c : 'void') + ' icall_' + mn + '(' + (decl || 'void') + ')');
   L.push('{');
@@ -492,12 +492,12 @@ function buildC(open) {
   L.push('void csopen_api(void)');
   L.push('{');
   for (const e of open) {
-    L.push('        csx_register_internal_call(' + q('Sloth.Internal.Native::' + methodName(e.name))
-      + ', (const void*)icall_' + methodName(e.name) + ');');
+    L.push('        csx_register_internal_call(' + q('Sloth.Internal.Native::' + methodName(e))
+      + ', (const void*)icall_' + methodName(e) + ');');
   }
   for (const e of open) {
     if (!hasOutBundle(e)) continue;
-    const mn = methodName(e.name);
+    const mn = methodName(e);
     for (const f of outFields(e)) {
       L.push('        csx_register_internal_call('
         + q('Sloth.Internal.Native::Out_' + mn + '_' + f.key)
@@ -571,7 +571,7 @@ function outBindingInfo(e) {
     || (!!ret && outs.length > 0)
     || outs.length > 1);
   return { fields, arrays, ret, outs, sfields, structMode, fastArray,
-    sname: methodName(e.name) + 'Result' };
+    sname: methodName(e) + 'Result' };
 }
 
 /* 结果结构体字段类型：与 out 参数/返回值保持同一套托管映射。 */
@@ -779,7 +779,7 @@ function csNsOf(e) { return nsOf(e.domain); }
 /* class / method 是 sloth.idl 里手工冻结的分组字段。生成器不做字符串切分推导：
  * 历史名（MathFpOne、ImageDrawEx）边界不统一，切出来必然有歧义。 */
 function csClsOf(e) { return e.class || 'App'; }
-function csMethodOf(e) { return e.method || methodName(e.name); }
+function csMethodOf(e) { return e.method || methodName(e); }
 
 /* 句柄类的命名空间：优先「创建/加载它的 API」所在域，否则取出现次数最多的域。 */
 function handleNsMap(open) {
@@ -807,7 +807,7 @@ function handleNsMap(open) {
 /* 一条普通（非出参 bundle）公开方法。Native 侧仍用全局唯一的历史名，
  * 公开侧用域.类.短方法名；两者必须分开，否则 Native 方法会撞名。 */
 function emitPublicMethod(e) {
-  const nat = methodName(e.name);
+  const nat = methodName(e);
   const pub = csMethodOf(e);
   const L = [];
   const retHandle = isOpaque(e.ret);
@@ -877,8 +877,8 @@ function buildCs(open) {
   const calls = open.map(e => {
     const bundle = hasOutBundle(e);
     return {
-      reg: 'Sloth.Internal.Native::' + methodName(e.name),
-      mn: methodName(e.name),
+      reg: 'Sloth.Internal.Native::' + methodName(e),
+      mn: methodName(e),
       ret: e.ret,
       out: bundle,
       params: bundle ? withSrcCtype(inputParams(e, LAYOUTS)) : paramsOf(e),
@@ -1079,7 +1079,7 @@ function buildCs(open) {
         if (errs.length) L.push('');
       }
       for (const e of errs) {
-        const nat = methodName(e.name);
+        const nat = methodName(e);
         L.push(hasOutBundle(e) ? emitOutBinding(e, nat, csMethodOf(e)) : emitPublicMethod(e));
       }
       L.push('    }');

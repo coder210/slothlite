@@ -166,90 +166,90 @@ int sloth_codec_msgpack_pack_f64(sloth_msgpack_packer_p pk, double d)
 /* sloth_msgpack_object_t 在内部就是 msgpack_object（对上层为不透明句柄）。
  * 所有字段访问都收敛到这里，任何平台/版本的布局差异只影响本文件，
  * 上层代码不再依赖结构体尺寸，杜绝 wasm32 下镜像错位之类的静默 bug。 */
-#define JMP_OBJ(o) ((const msgpack_object*)(const void*)(o))
+#define SLOTH_MSGPACK_OBJ(o) ((const msgpack_object*)(const void*)(o))
 
 sloth_msgpack_object_type_t sloth_codec_msgpack_object_type(sloth_msgpack_const_object_p o)
 {
-    return o ? (sloth_msgpack_object_type_t)JMP_OBJ(o)->type : JMSGPACK_OBJECT_NIL;
+    return o ? (sloth_msgpack_object_type_t)SLOTH_MSGPACK_OBJ(o)->type : SLOTH_MSGPACK_OBJECT_NIL;
 }
 
 uint32_t sloth_codec_msgpack_object_array_size(sloth_msgpack_const_object_p o)
 {
-    if (!o || JMP_OBJ(o)->type != MSGPACK_OBJECT_ARRAY) return 0;
-    return JMP_OBJ(o)->via.array.size;
+    if (!o || SLOTH_MSGPACK_OBJ(o)->type != MSGPACK_OBJECT_ARRAY) return 0;
+    return SLOTH_MSGPACK_OBJ(o)->via.array.size;
 }
 
 sloth_msgpack_const_object_p sloth_codec_msgpack_object_array_at(sloth_msgpack_const_object_p o, uint32_t i)
 {
-    if (!o || JMP_OBJ(o)->type != MSGPACK_OBJECT_ARRAY) return NULL;
-    if (i >= JMP_OBJ(o)->via.array.size) return NULL;
-    return (sloth_msgpack_const_object_p)(const void*)&JMP_OBJ(o)->via.array.ptr[i];
+    if (!o || SLOTH_MSGPACK_OBJ(o)->type != MSGPACK_OBJECT_ARRAY) return NULL;
+    if (i >= SLOTH_MSGPACK_OBJ(o)->via.array.size) return NULL;
+    return (sloth_msgpack_const_object_p)(const void*)&SLOTH_MSGPACK_OBJ(o)->via.array.ptr[i];
 }
 
 uint32_t sloth_codec_msgpack_object_map_size(sloth_msgpack_const_object_p o)
 {
-    if (!o || JMP_OBJ(o)->type != MSGPACK_OBJECT_MAP) return 0;
-    return JMP_OBJ(o)->via.map.size;
+    if (!o || SLOTH_MSGPACK_OBJ(o)->type != MSGPACK_OBJECT_MAP) return 0;
+    return SLOTH_MSGPACK_OBJ(o)->via.map.size;
 }
 
 sloth_msgpack_const_object_p sloth_codec_msgpack_object_map_key_at(sloth_msgpack_const_object_p o, uint32_t i)
 {
-    if (!o || JMP_OBJ(o)->type != MSGPACK_OBJECT_MAP) return NULL;
-    if (i >= JMP_OBJ(o)->via.map.size) return NULL;
-    return (sloth_msgpack_const_object_p)(const void*)&JMP_OBJ(o)->via.map.ptr[i].key;
+    if (!o || SLOTH_MSGPACK_OBJ(o)->type != MSGPACK_OBJECT_MAP) return NULL;
+    if (i >= SLOTH_MSGPACK_OBJ(o)->via.map.size) return NULL;
+    return (sloth_msgpack_const_object_p)(const void*)&SLOTH_MSGPACK_OBJ(o)->via.map.ptr[i].key;
 }
 
 sloth_msgpack_const_object_p sloth_codec_msgpack_object_map_value_at(sloth_msgpack_const_object_p o, uint32_t i)
 {
-    if (!o || JMP_OBJ(o)->type != MSGPACK_OBJECT_MAP) return NULL;
-    if (i >= JMP_OBJ(o)->via.map.size) return NULL;
-    return (sloth_msgpack_const_object_p)(const void*)&JMP_OBJ(o)->via.map.ptr[i].val;
+    if (!o || SLOTH_MSGPACK_OBJ(o)->type != MSGPACK_OBJECT_MAP) return NULL;
+    if (i >= SLOTH_MSGPACK_OBJ(o)->via.map.size) return NULL;
+    return (sloth_msgpack_const_object_p)(const void*)&SLOTH_MSGPACK_OBJ(o)->via.map.ptr[i].val;
 }
 
 uint32_t sloth_codec_msgpack_object_str_size(sloth_msgpack_const_object_p o)
 {
-    if (!o || JMP_OBJ(o)->type != MSGPACK_OBJECT_STR) return 0;
-    return JMP_OBJ(o)->via.str.size;
+    if (!o || SLOTH_MSGPACK_OBJ(o)->type != MSGPACK_OBJECT_STR) return 0;
+    return SLOTH_MSGPACK_OBJ(o)->via.str.size;
 }
 
 uint8_t sloth_codec_msgpack_object_str_byte_at(sloth_msgpack_const_object_p o, uint32_t i)
 {
-    if (!o || JMP_OBJ(o)->type != MSGPACK_OBJECT_STR) return 0;
-    if (i >= JMP_OBJ(o)->via.str.size) return 0;
-    return (uint8_t)JMP_OBJ(o)->via.str.ptr[i];
+    if (!o || SLOTH_MSGPACK_OBJ(o)->type != MSGPACK_OBJECT_STR) return 0;
+    if (i >= SLOTH_MSGPACK_OBJ(o)->via.str.size) return 0;
+    return (uint8_t)SLOTH_MSGPACK_OBJ(o)->via.str.ptr[i];
 }
 
 uint32_t sloth_codec_msgpack_object_bin_size(sloth_msgpack_const_object_p o)
 {
-    if (!o || JMP_OBJ(o)->type != MSGPACK_OBJECT_BIN) return 0;
-    return JMP_OBJ(o)->via.bin.size;
+    if (!o || SLOTH_MSGPACK_OBJ(o)->type != MSGPACK_OBJECT_BIN) return 0;
+    return SLOTH_MSGPACK_OBJ(o)->via.bin.size;
 }
 
 uint8_t sloth_codec_msgpack_object_bin_byte_at(sloth_msgpack_const_object_p o, uint32_t i)
 {
-    if (!o || JMP_OBJ(o)->type != MSGPACK_OBJECT_BIN) return 0;
-    if (i >= JMP_OBJ(o)->via.bin.size) return 0;
-    return (uint8_t)JMP_OBJ(o)->via.bin.ptr[i];
+    if (!o || SLOTH_MSGPACK_OBJ(o)->type != MSGPACK_OBJECT_BIN) return 0;
+    if (i >= SLOTH_MSGPACK_OBJ(o)->via.bin.size) return 0;
+    return (uint8_t)SLOTH_MSGPACK_OBJ(o)->via.bin.ptr[i];
 }
 
 uint64_t sloth_codec_msgpack_object_u64(sloth_msgpack_const_object_p o)
 {
-    return o ? JMP_OBJ(o)->via.u64 : 0;
+    return o ? SLOTH_MSGPACK_OBJ(o)->via.u64 : 0;
 }
 
 int64_t sloth_codec_msgpack_object_i64(sloth_msgpack_const_object_p o)
 {
-    return o ? JMP_OBJ(o)->via.i64 : 0;
+    return o ? SLOTH_MSGPACK_OBJ(o)->via.i64 : 0;
 }
 
 bool sloth_codec_msgpack_object_boolean(sloth_msgpack_const_object_p o)
 {
-    return o ? JMP_OBJ(o)->via.boolean : false;
+    return o ? SLOTH_MSGPACK_OBJ(o)->via.boolean : false;
 }
 
 double sloth_codec_msgpack_object_f64(sloth_msgpack_const_object_p o)
 {
-    return o ? JMP_OBJ(o)->via.f64 : 0.0;
+    return o ? SLOTH_MSGPACK_OBJ(o)->via.f64 : 0.0;
 }
 
 void sloth_codec_msgpack_unpacked_init(sloth_msgpack_unpacked_p result)
@@ -320,6 +320,6 @@ sloth_msgpack_const_object_p sloth_codec_msgpack_unpacked_data(sloth_msgpack_unp
 }
 
 /* 恢复「独立 TU」语义：本分片的私有宏不外泄到同域后续分片 */
-#undef JMP_OBJ
+#undef SLOTH_MSGPACK_OBJ
 
 /* ==================== 结束 src/jmsgpack.c ==================== */

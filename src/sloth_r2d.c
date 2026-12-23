@@ -1180,8 +1180,8 @@ void sloth_r2d_text_printf_scaled(sloth_r2d_p r2d, sloth_font_p font, const char
  * 因此 label / button 这类自己缓存 jtext 的控件不受影响。
  */
 
-#define JTEXT_CACHE_BUCKETS       1024
-#define JTEXT_CACHE_DEFAULT_LIMIT 900
+#define SLOTH_TEXT_CACHE_BUCKETS       1024
+#define SLOTH_TEXT_CACHE_DEFAULT_LIMIT 900
 
 typedef struct sloth_text_entry {
         struct sloth_text_entry* hash_next;
@@ -1196,11 +1196,11 @@ typedef struct sloth_text_entry {
         Uint64    last_frame;   /* 以 owner->frame 为时间基准 */
 } sloth_text_entry_t;
 
-static sloth_text_entry_t* g_buckets[JTEXT_CACHE_BUCKETS];
+static sloth_text_entry_t* g_buckets[SLOTH_TEXT_CACHE_BUCKETS];
 static sloth_text_entry_t* g_lru_head;    /* 最近使用 */
 static sloth_text_entry_t* g_lru_tail;    /* 最久未用 */
 static int            g_cache_count = 0;
-static int            g_cache_limit = JTEXT_CACHE_DEFAULT_LIMIT;
+static int            g_cache_limit = SLOTH_TEXT_CACHE_DEFAULT_LIMIT;
 
 static Uint64 jtext_hash(sloth_r2d_p owner, sloth_font_p font,
         sloth_color_t c, const char* s, int len)
@@ -1208,7 +1208,7 @@ static Uint64 jtext_hash(sloth_r2d_p owner, sloth_font_p font,
         Uint64 h = 1469598103934665603ULL;          /* FNV-1a 64 */
         const unsigned char* p;
         int i;
-#define JTEXT_HASH_BYTES(pv, n) do {                        \
+#define SLOTH_TEXT_HASH_BYTES(pv, n) do {                        \
                 p = (const unsigned char*)(pv);             \
                 for (i = 0; i < (int)(n); i++) {            \
                         h ^= (Uint64)p[i];                  \
@@ -1217,11 +1217,11 @@ static Uint64 jtext_hash(sloth_r2d_p owner, sloth_font_p font,
         } while (0)
         /* owner 必须进键：SDL 纹理不可跨 renderer 使用，两个 renderer
          * 打印同一段文字也不能命中同一张纹理。 */
-        JTEXT_HASH_BYTES(&owner, sizeof(owner));
-        JTEXT_HASH_BYTES(&font, sizeof(font));
-        JTEXT_HASH_BYTES(&c, sizeof(c));
-        if (s && len > 0) JTEXT_HASH_BYTES(s, len);
-#undef JTEXT_HASH_BYTES
+        SLOTH_TEXT_HASH_BYTES(&owner, sizeof(owner));
+        SLOTH_TEXT_HASH_BYTES(&font, sizeof(font));
+        SLOTH_TEXT_HASH_BYTES(&c, sizeof(c));
+        if (s && len > 0) SLOTH_TEXT_HASH_BYTES(s, len);
+#undef SLOTH_TEXT_HASH_BYTES
         return h;
 }
 
@@ -1260,7 +1260,7 @@ static void jtext_entry_remove(sloth_text_entry_t* e)
 
         if (!e) return;
         bucket = jtext_hash(e->owner, e->font, e->color, e->str, e->len)
-                 % JTEXT_CACHE_BUCKETS;
+                 % SLOTH_TEXT_CACHE_BUCKETS;
         pp = &g_buckets[bucket];
         while (*pp) {
                 if (*pp == e) { *pp = e->hash_next; break; }
@@ -1310,7 +1310,7 @@ static sloth_text_p jtext_cache_get(sloth_r2d_p r2d, sloth_font_p font,
 
         if (!r2d || !font || !str || len <= 0) return NULL;
 
-        bucket = jtext_hash(r2d, font, color, str, len) % JTEXT_CACHE_BUCKETS;
+        bucket = jtext_hash(r2d, font, color, str, len) % SLOTH_TEXT_CACHE_BUCKETS;
 
         for (e = g_buckets[bucket]; e; e = e->hash_next) {
                 if (e->owner == r2d && e->font == font && e->len == len
@@ -1670,9 +1670,9 @@ bool sloth_r2d_set_blend_mode(sloth_r2d_p r2d, int mode)
 {
         SDL_BlendMode sdl_mode = SDL_BLENDMODE_NONE;
         switch (mode) {
-        case JR2D_BLEND_BLEND: sdl_mode = SDL_BLENDMODE_BLEND; break;
-        case JR2D_BLEND_ADD:   sdl_mode = SDL_BLENDMODE_ADD;   break;
-        case JR2D_BLEND_MOD:   sdl_mode = SDL_BLENDMODE_MOD;   break;
+        case SLOTH_R2D_BLEND_BLEND: sdl_mode = SDL_BLENDMODE_BLEND; break;
+        case SLOTH_R2D_BLEND_ADD:   sdl_mode = SDL_BLENDMODE_ADD;   break;
+        case SLOTH_R2D_BLEND_MOD:   sdl_mode = SDL_BLENDMODE_MOD;   break;
         default: break;
         }
         return SDL_SetRenderDrawBlendMode(r2d->sdl, sdl_mode);
@@ -1698,9 +1698,9 @@ void sloth_r2d_set_texture_blend_mode(void* texture, int mode)
 {
         SDL_BlendMode sdl_mode = SDL_BLENDMODE_NONE;
         switch (mode) {
-        case JR2D_BLEND_BLEND: sdl_mode = SDL_BLENDMODE_BLEND; break;
-        case JR2D_BLEND_ADD:   sdl_mode = SDL_BLENDMODE_ADD;   break;
-        case JR2D_BLEND_MOD:   sdl_mode = SDL_BLENDMODE_MOD;   break;
+        case SLOTH_R2D_BLEND_BLEND: sdl_mode = SDL_BLENDMODE_BLEND; break;
+        case SLOTH_R2D_BLEND_ADD:   sdl_mode = SDL_BLENDMODE_ADD;   break;
+        case SLOTH_R2D_BLEND_MOD:   sdl_mode = SDL_BLENDMODE_MOD;   break;
         default: break;
         }
         SDL_SetTextureBlendMode((SDL_Texture*)texture, sdl_mode);
@@ -1722,9 +1722,9 @@ bool sloth_r2d_render_texture(sloth_r2d_p r2d, void* texture, const sloth_rect_t
 bool sloth_r2d_render_texture_rotated(sloth_r2d_p r2d, void* texture, const sloth_rect_t* src, const sloth_rect_t* dst, double angle, int flip)
 {
         SDL_FlipMode f = SDL_FLIP_NONE;
-        if (flip == JR2D_FLIP_H)  f = SDL_FLIP_HORIZONTAL;
-        if (flip == JR2D_FLIP_V)  f = SDL_FLIP_VERTICAL;
-        if (flip == JR2D_FLIP_HV) f = (SDL_FlipMode)(SDL_FLIP_HORIZONTAL | SDL_FLIP_VERTICAL);
+        if (flip == SLOTH_R2D_FLIP_H)  f = SDL_FLIP_HORIZONTAL;
+        if (flip == SLOTH_R2D_FLIP_V)  f = SDL_FLIP_VERTICAL;
+        if (flip == SLOTH_R2D_FLIP_HV) f = (SDL_FlipMode)(SDL_FLIP_HORIZONTAL | SDL_FLIP_VERTICAL);
         return SDL_RenderTextureRotated(r2d->sdl, (SDL_Texture*)texture,
                 (const SDL_FRect*)src, (const SDL_FRect*)dst, angle, NULL, f);
 }
@@ -1866,9 +1866,9 @@ void sloth_r2d_fov_draw_2d(sloth_r2d_p r, float px, float py,
 
 /* 恢复「独立 TU」语义：本分片的私有宏不外泄到同域后续分片 */
 #undef R2D_CLIP_STACK_MAX
-#undef JTEXT_CACHE_BUCKETS
-#undef JTEXT_CACHE_DEFAULT_LIMIT
-#undef JTEXT_HASH_BYTES
+#undef SLOTH_TEXT_CACHE_BUCKETS
+#undef SLOTH_TEXT_CACHE_DEFAULT_LIMIT
+#undef SLOTH_TEXT_HASH_BYTES
 #undef SLOTH_FOV_2D_DEG2RAD
 #undef PUT_VERT
 
@@ -2509,8 +2509,8 @@ bool sloth_r2d_spine_instance_set_animation(sloth_spine_instance_p inst, int tra
         animation = spSkeletonData_findAnimation(inst->asset->data, name);
         if (!animation) return false;
         spAnimationState_setAnimation(inst->state, track, animation, loop ? 1 : 0);
-        strncpy(inst->animation, name, JSPINE_NAME_MAX - 1);
-        inst->animation[JSPINE_NAME_MAX - 1] = '\0';
+        strncpy(inst->animation, name, SLOTH_SPINE_NAME_MAX - 1);
+        inst->animation[SLOTH_SPINE_NAME_MAX - 1] = '\0';
         return true;
 }
 
@@ -5855,18 +5855,18 @@ void sloth_r2d_popup_draw(sloth_popup_p p, sloth_font_p title_font, sloth_font_p
         float x = p->x, y = p->y, w = p->w, h = p->h;
 
         /* 半透明背景遮罩（使用 blend 模式） */
-        sloth_r2d_set_blend_mode(r, JR2D_BLEND_BLEND);
+        sloth_r2d_set_blend_mode(r, SLOTH_R2D_BLEND_BLEND);
         sloth_r2d_set_color(r, 0, 0, 0, 120);
         sloth_rect_t full = { 0, 0, 1920, 1080 };
         sloth_r2d_shape_draw_rectangle(r, "fill", full);
-        sloth_r2d_set_blend_mode(r, JR2D_BLEND_NONE);
+        sloth_r2d_set_blend_mode(r, SLOTH_R2D_BLEND_NONE);
 
         /* 边框 */
         sloth_r2d_set_color(r, p->border_color.r, p->border_color.g, p->border_color.b, p->border_color.a);
         sloth_r2d_shape_draw_rectangle(r, "line", (sloth_rect_t) { x - 1, y - 1, w + 2, h + 2 });
 
         /* 背景 */
-        sloth_r2d_set_blend_mode(r, JR2D_BLEND_BLEND);
+        sloth_r2d_set_blend_mode(r, SLOTH_R2D_BLEND_BLEND);
         sloth_r2d_set_color(r, p->bg_color.r, p->bg_color.g, p->bg_color.b, p->bg_color.a);
         sloth_r2d_shape_draw_rectangle(r, "fill", (sloth_rect_t) { x, y, w, h });
 
@@ -5902,12 +5902,12 @@ void sloth_r2d_popup_draw(sloth_popup_p p, sloth_font_p title_font, sloth_font_p
 
         /* 内容文字 */
         if (p->content[0] && content_font) {
-                sloth_r2d_set_blend_mode(r, JR2D_BLEND_BLEND);
+                sloth_r2d_set_blend_mode(r, SLOTH_R2D_BLEND_BLEND);
                 popup_draw_text_lines(r, content_font, p->content,
                         x + p->padding, y + p->title_height + p->padding,
                         w - p->padding * 2, p->content_color);
         }
-        sloth_r2d_set_blend_mode(r, JR2D_BLEND_NONE);
+        sloth_r2d_set_blend_mode(r, SLOTH_R2D_BLEND_NONE);
 }
 
 bool sloth_r2d_popup_is_close_clicked(sloth_popup_p p, float mx, float my)
@@ -5993,12 +5993,12 @@ void sloth_r2d_tooltip_draw(sloth_tooltip_p t, sloth_font_p font)
         float th = fh + t->padding;
 
         /* 背景 */
-        sloth_r2d_set_blend_mode(r, JR2D_BLEND_BLEND);
+        sloth_r2d_set_blend_mode(r, SLOTH_R2D_BLEND_BLEND);
         sloth_r2d_set_color(r, t->bg_color.r, t->bg_color.g, t->bg_color.b, t->bg_color.a);
         sloth_r2d_shape_draw_rectangle(r, "fill", (sloth_rect_t) { t->x, t->y, tw, th });
 
         /* 边框 */
-        sloth_r2d_set_blend_mode(r, JR2D_BLEND_NONE);
+        sloth_r2d_set_blend_mode(r, SLOTH_R2D_BLEND_NONE);
         sloth_r2d_set_color(r, t->border_color.r, t->border_color.g, t->border_color.b, t->border_color.a);
         sloth_r2d_shape_draw_rectangle(r, "line", (sloth_rect_t) { t->x, t->y, tw, th });
 
@@ -6622,7 +6622,7 @@ static sloth_ui_theme_t jui_default_theme(void)
 
 /* ------------------------------ 工具 ------------------------------ */
 
-static sloth_rect_t JUI_RECT(float x, float y, float w, float h)
+static sloth_rect_t SLOTH_UI_RECT(float x, float y, float w, float h)
 {
         sloth_rect_t r; r.x = x; r.y = y; r.w = w; r.h = h; return r;
 }
@@ -6920,11 +6920,11 @@ void sloth_r2d_panel_begin(sloth_ui_ctx_p ctx, sloth_rect_t r, const char* title
 {
         if (!ctx) return;
         sloth_r2d_fill_rect(ctx, r, ctx->theme.panel);
-        sloth_rect_t th = JUI_RECT(r.x, r.y, r.w, 22.0f);
+        sloth_rect_t th = SLOTH_UI_RECT(r.x, r.y, r.w, 22.0f);
         sloth_r2d_fill_rect(ctx, th, ctx->theme.panel_title);
         if (title) sloth_r2d_text(ctx, r.x + 8.0f, r.y + 5.0f, title, (sloth_color_t){ 133, 133, 133, 255 });
         sloth_r2d_line(ctx, r.x, r.y + 22.0f, r.x + r.w, r.y + 22.0f, ctx->theme.border);
-        sloth_r2d_push_clip(ctx, JUI_RECT(r.x + 1.0f, r.y + 23.0f, r.w - 2.0f, r.h - 24.0f));
+        sloth_r2d_push_clip(ctx, SLOTH_UI_RECT(r.x + 1.0f, r.y + 23.0f, r.w - 2.0f, r.h - 24.0f));
 }
 
 void sloth_r2d_panel_end(sloth_ui_ctx_p ctx)
@@ -6999,9 +6999,9 @@ void sloth_r2d_scrollbar(sloth_ui_ctx_p ctx, sloth_rect_t view, float content_h,
         if (thumb_h < 24.0f) thumb_h = 24.0f;
         float t = content_h > view.h ? off / (content_h - view.h) : 0.0f;
         float ty = view.y + (view.h - thumb_h) * t;
-        sloth_r2d_fill_rect(ctx, JUI_RECT(view.x + view.w - 6.0f, view.y, 5.0f, view.h),
+        sloth_r2d_fill_rect(ctx, SLOTH_UI_RECT(view.x + view.w - 6.0f, view.y, 5.0f, view.h),
                       ctx->theme.panel_title);
-        sloth_r2d_fill_rect(ctx, JUI_RECT(view.x + view.w - 6.0f, ty, 5.0f, thumb_h),
+        sloth_r2d_fill_rect(ctx, SLOTH_UI_RECT(view.x + view.w - 6.0f, ty, 5.0f, thumb_h),
                       (sloth_color_t){ 110, 110, 116, 255 });
 }
 

@@ -41,7 +41,7 @@ const STDLIB = new Set([
 const MACRO_FNS = new Set(['jvector_t', 'jvector_p']);
 /* 注意：源码注释里曾有一处 r3d 句柄的笔误旧称（少写了项目前缀 j），
  * 不是真实 typedef。采集时剥离注释，避免它进映射表后把冻结表
- * sloth_r3d_p 对应的类名从 Jr3d 覆盖成 R3d。该注释已在批 2 修正。 */
+ * sloth_r3d_p 对应的类名从 R3dRenderer 覆盖成 R3d。该注释已在批 2 修正。 */
 
 /* 不参与替换的路径（生成物由生成器重出、文档是历史留档、第三方与构建产物） */
 const EXCLUDE_PREFIX = [

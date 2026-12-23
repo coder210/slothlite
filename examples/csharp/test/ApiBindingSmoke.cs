@@ -39,7 +39,7 @@ namespace SlothGame
          * Math* 三条用于确认 math.h 的包装层确实能被脚本调用。 */
         private static bool CheckRealCalls()
         {
-            // sloth_scene_procmap_wave_seed(base, wave) = base + wave * 1000003（jprocmap.c:285）
+            // sloth_scene_procmap_wave_seed(base, wave) = base + wave * 1000003（src/sloth_scene.c:2687）
             uint seed = Sloth.Scene.Pm.WaveSeed(12345u, 2);
             bool seedOk = seed == 2012351u;
 

@@ -27,7 +27,7 @@
 #define LUAX_HANDLE_MT "sloth.handle"
 /* 与 api/tools/emit_thunks.js 的 THUNK_MAX_ARGS、jsapi.c 的 JSAPI_MAX_ARGS 保持一致。
  * 这是单次调用的栈上 sloth_value_t 数组长度，别为了个别大参数接口抬上去：
- * sloth_r2d_set_theme 的 65 个颜色分量已改成按字段读写（JuiSetThemeColor）。 */
+ * sloth_r2d_set_theme 的 65 个颜色分量已改成按字段读写（UiSetThemeColor）。 */
 #define LUAX_MAX_ARGS  32
 
 typedef struct sloth_luax_handle {

@@ -156,7 +156,7 @@ endif()
 
 # ---- Android：把 MonoVM 主库 + CoreLib shim 放进 APK 的 lib/<abi> ----
 # 只有 Android 需要这一步（系统加载器只从 lib/<abi> 解压加载 .so）。
-# 桌面示例不再需要：cs 模块已不链接 mono_*（jcsx.c 动态加载 hostfxr），
+# 桌面示例不再需要：cs 模块已不链接 mono_*（modules/cs/csx.c 动态加载 hostfxr），
 # csharp 示例的运行时由 runtimes/nupkg 自包含部署，cpp/lua/js 从不初始化 CLR。
 #
 # 必须做成函数让子目录自己调用：add_custom_command(TARGET) 只能在创建该
@@ -183,7 +183,7 @@ function(sloth_examples_deploy_clr _target)
                     "${MONO_LIBRARIES}" ${_clr_shims} "${_apk_lib}/"
             COMMENT "Deploying ${_clr_file} + CoreLib shims into APK lib/${ANDROID_ABI}/")
     elseif(UNIX)
-        # 桌面：cs 模块已不链接 mono_*（jcsx.c 动态加载 hostfxr），csharp 示例的
+        # 桌面：cs 模块已不链接 mono_*（modules/cs/csx.c 动态加载 hostfxr），csharp 示例的
         # CLR 运行时由 runtimes/nupkg 自包含部署，lua/js/cpp 示例从不初始化 CLR。
         # 因此这里不再拷 runtimes/ 下的 MonoVM 主库与 shim——那会覆盖自包含的
         # 真 CoreCLR（Linux/macOS segfault 的根因）。只保留 rpath 供 SDL3 解析。

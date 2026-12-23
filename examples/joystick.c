@@ -1,4 +1,4 @@
-//#include "../joystick.h"
+//#include "../include/sloth/sloth.h"
 //#include <stdio.h>
 //
 //#define BACKGROUND_COLOR 0x333333FF

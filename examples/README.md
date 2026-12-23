@@ -130,7 +130,7 @@ SDL_SharedObject* lib = SDL_LoadObject("cpp/SlothGameCpp.dll");
 const SlothGameHooks* hooks = ((const SlothGameHooks* (*)(void))
     SDL_LoadFunction(lib, "sloth_game_get_hooks"))();
 
-SlothApi api;                        /* 721 个强签名函数指针 */
+SlothApi api;                        /* 1043 个强签名函数指针 */
 sloth_api_vtable_init(&api, NULL);   /* 宿主是唯一链接 sloth::all 的一方 */
 hooks->init(hooks->game, &api, smoke_frames);
 hooks->on_frame(hooks->game, dt, &input, &result);

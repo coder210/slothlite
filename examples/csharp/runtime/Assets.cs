@@ -14,7 +14,7 @@ namespace SlothGame
     {
         // 仓内只保留含中文字形的字体。早先随模板分发的 ARIALNB.TTF 及 Arial 系列变体
         // 只有拉丁字形，中文码点查不到字形会落到 .notdef，渲染成豆腐块/乱码，已全部移除。
-        // 底层 jfont.c 用 stbtt_InitFont(data, 0)，只稳妥支持 TrueType glyf 轮廓的
+        // 底层 src/sloth_r2d.c 用 stbtt_InitFont(data, 0)，只稳妥支持 TrueType glyf 轮廓的
         // 单字体 .ttf，不要放 .ttc 字体集合或 CFF 轮廓的 .otf。
         // simsunb.ttf 是宋体扩展汉字补充，不保证覆盖常用字，故不列入 UI 字体候选。
         private static readonly string[] CjkFonts =

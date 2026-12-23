@@ -260,7 +260,7 @@ extern "C" {
         /* 借用句柄：spine-c 的 SkeletonData 归 asset 所有，调用方不得释放 */
         typedef spSkeletonData* sloth_r2d_spine_skeleton_data_p;
 
-#define JSPINE_NAME_MAX 64
+#define SLOTH_SPINE_NAME_MAX 64
 
         /* ECS 组件：ecs.emplace<sloth_spine_instance_t>(e) 后调用 sloth_r2d_spine_instance_init，
          * 销毁前必须调用 sloth_r2d_spine_instance_free（不会释放 asset）。 */
@@ -280,7 +280,7 @@ extern "C" {
                 bool flip_x;                       /* 水平翻转 */
                 bool visible;                      /* 是否参与绘制 */
                 int zorder;                        /* 绘制排序（system 侧使用） */
-                char animation[JSPINE_NAME_MAX];   /* 当前动画名 */
+                char animation[SLOTH_SPINE_NAME_MAX];   /* 当前动画名 */
         } sloth_spine_instance_t, * sloth_spine_instance_p;
 
         /* ---- 共享资源 ---- */

@@ -31,16 +31,16 @@ extern "C" {
  */
 
 /* ---------- 混合模式 ---------- */
-#define JR2D_BLEND_NONE  0
-#define JR2D_BLEND_BLEND 1
-#define JR2D_BLEND_ADD   2
-#define JR2D_BLEND_MOD   3
+#define SLOTH_R2D_BLEND_NONE  0
+#define SLOTH_R2D_BLEND_BLEND 1
+#define SLOTH_R2D_BLEND_ADD   2
+#define SLOTH_R2D_BLEND_MOD   3
 
 /* ---------- 翻转模式 ---------- */
-#define JR2D_FLIP_NONE 0
-#define JR2D_FLIP_H    1
-#define JR2D_FLIP_V    2
-#define JR2D_FLIP_HV   3
+#define SLOTH_R2D_FLIP_NONE 0
+#define SLOTH_R2D_FLIP_H    1
+#define SLOTH_R2D_FLIP_V    2
+#define SLOTH_R2D_FLIP_HV   3
 
 /* ===================== 单位换算（米 ↔ 像素） ===================== */
 /* 1 米 = PIXELS_PER_METER 屏幕像素；渲染坐标 = 世界坐标(米) × PIXELS_PER_METER。
@@ -69,22 +69,22 @@ static inline float pixels_to_meters(float pixels) { return pixels / (float)PIXE
 #define SLOTH_TOOLTIP_MAX_TEXT 256
 
 /* ---------- 分层类型常量 ---------- */
-#define JTILEMAP_LAYER_TILE     0
-#define JTILEMAP_LAYER_OBJECT   1
-#define JTILEMAP_LAYER_IMAGE    2
+#define SLOTH_TILEMAP_LAYER_TILE     0
+#define SLOTH_TILEMAP_LAYER_OBJECT   1
+#define SLOTH_TILEMAP_LAYER_IMAGE    2
 
 /* ---------- 形状常量 ---------- */
-#define JTILEMAP_SHAPE_RECT     0
-#define JTILEMAP_SHAPE_POLYGON  1
-#define JTILEMAP_SHAPE_POLYLINE 2
-#define JTILEMAP_SHAPE_ELLIPSE  3
-#define JTILEMAP_SHAPE_POINT    4
+#define SLOTH_TILEMAP_SHAPE_RECT     0
+#define SLOTH_TILEMAP_SHAPE_POLYGON  1
+#define SLOTH_TILEMAP_SHAPE_POLYLINE 2
+#define SLOTH_TILEMAP_SHAPE_ELLIPSE  3
+#define SLOTH_TILEMAP_SHAPE_POINT    4
 
 /* ---------- GID 翻转标志（Tiled 规范，编码在 GID 高位） ---------- */
-#define JTILEMAP_FLIP_H       0x80000000
-#define JTILEMAP_FLIP_V       0x40000000
-#define JTILEMAP_FLIP_D       0x20000000
-#define JTILEMAP_GID_MASK     0x1FFFFFFF
+#define SLOTH_TILEMAP_FLIP_H       0x80000000
+#define SLOTH_TILEMAP_FLIP_V       0x40000000
+#define SLOTH_TILEMAP_FLIP_D       0x20000000
+#define SLOTH_TILEMAP_GID_MASK     0x1FFFFFFF
 
 #define SLOTH_ACCUMULATE_IMPULSES 1
 #define SLOTH_WARM_STARTING 1
@@ -250,10 +250,10 @@ static void jvector_destroy_##name(jvector_##name##_p vec) \
         // 参数全部可配置（网格尺寸、出生点/安全区、障碍密度/高度、簇大小范围）。
 
         // 网格/容量上限（固定数组，避免动态分配；实际尺寸由 sloth_pm_config_t.grid_n 决定）
-        #define JPM_MAX_GRID_N 128         // 网格边长上限（格，对齐 128×128 手绘大图容量）
-        #define JPM_MAX_CELLS  (JPM_MAX_GRID_N*JPM_MAX_GRID_N)
-        #define JPM_MAX_OBS    160         // 障碍物数量上限
-        #define JPM_MAX_SPAWN  8           // 出生安全区数量上限
+        #define SLOTH_PM_MAX_GRID_N 128         // 网格边长上限（格，对齐 128×128 手绘大图容量）
+        #define SLOTH_PM_MAX_CELLS  (SLOTH_PM_MAX_GRID_N*SLOTH_PM_MAX_GRID_N)
+        #define SLOTH_PM_MAX_OBS    160         // 障碍物数量上限
+        #define SLOTH_PM_MAX_SPAWN  8           // 出生安全区数量上限
 
         // 单个障碍实体（世界坐标用十分之一米整数）
         typedef struct sloth_pm_obstacle {
@@ -282,15 +282,15 @@ static void jvector_destroy_##name(jvector_##name##_p vec) \
                 int cluster_min;   // 每簇最小格数，默认 5
                 int cluster_max;   // 每簇最大格数，默认 10
                 int spawn_count;               // 出生安全区数量
-                sloth_pm_spawn_t spawns[JPM_MAX_SPAWN];  // 出生安全区列表（spawns[0] = 玩家区）
+                sloth_pm_spawn_t spawns[SLOTH_PM_MAX_SPAWN];  // 出生安全区列表（spawns[0] = 玩家区）
         } sloth_pm_config_t, * sloth_pm_config_p;
 
         // 生成结果布局
         typedef struct sloth_pm_layout {
-                sloth_pm_obstacle_t obs[JPM_MAX_OBS];
+                sloth_pm_obstacle_t obs[SLOTH_PM_MAX_OBS];
                 int  count;                     // 实际障碍数
                 int  seed;                      // 实际使用的生成 seed（调试用）
-                bool walkable[JPM_MAX_CELLS];   // 生成后的可通行栅格（含 pad 外扩）
+                bool walkable[SLOTH_PM_MAX_CELLS];   // 生成后的可通行栅格（含 pad 外扩）
         } sloth_pm_layout_t, * sloth_pm_layout_p;
 
         // 默认配置：填充一组与游戏一致的默认参数（20×20、玩家(0,0)+敌人(10m,10m) 安全区等）

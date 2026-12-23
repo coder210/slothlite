@@ -29,7 +29,7 @@ extern "C" {
         typedef struct sloth_scene_tilemap_object_layer_get_result_t {
                 bool found;
                 int id;
-                int shape;              /* JTILEMAP_SHAPE_* */
+                int shape;              /* SLOTH_TILEMAP_SHAPE_* */
                 float x;
                 float y;
                 float width;

@@ -16,7 +16,7 @@
  * 覆盖 status:on 的全部 L0/L1，以及可按字段展开的 L2：
  *   - 标量（含 float/double/bool/unsigned long）用原始 C 类型；
  *   - const char* 保持 const char*（非 const char* 是输出缓冲，thunk 也拒绝）；
- *   - 不透明指针 sloth_r2d_p → Jr2d 等强句柄薄包装，不同类型编译期不可混传；
+ *   - 不透明指针 sloth_r2d_p → R2dRenderer 等强句柄薄包装，不同类型编译期不可混传；
  *   - L2 值结构体（sloth_rect_t / sloth_color_t）按字段展开成标量，与 thunk 表 argc 一致。
  * L3（结构体指针 / 输出参数）仍是 status:off，不进表。
  */
@@ -99,7 +99,7 @@ function paramDecl(e) {
     paramsOf(e).map(p => cType(p.ctype, p.isConst) + ' ' + p.name)).join(', ');
 }
 function fnPtr(e) {
-  return cType(e.ret) + ' (*' + methodName(e.name) + ')(' + paramDecl(e) + ')';
+  return cType(e.ret) + ' (*' + methodName(e) + ')(' + paramDecl(e) + ')';
 }
 function sampleExpr(p) {
   if (p.ctype === 'char*') return '(const char*)' + SAMPLE['char*'];
@@ -141,8 +141,8 @@ function buildVtableHeader(entries) {
   L.push('');
   L.push('#define SLOTH_API_VTABLE_ABI 1u');
   L.push('');
-  L.push('/* 不透明句柄的强类型薄包装：sloth_r2d_p → Jr2d。');
-  L.push(' * Jr2d / Font / Jwindow 在 C 里互不兼容，编译期即可拦住混传。 */');
+  L.push('/* 不透明句柄的强类型薄包装：sloth_r2d_p → R2dRenderer。');
+  L.push(' * R2dRenderer / Font / Window 在 C 里互不兼容，编译期即可拦住混传。 */');
   for (const h of handles) {
     L.push('typedef struct ' + h + ' { uint64_t h; } ' + h + ';');
   }
@@ -252,7 +252,7 @@ function emitInit(open) {
   L.push('        api->size = (uint32_t)sizeof(SlothApi);');
   L.push('        api->ctx = ctx;');
   for (const e of open) {
-    L.push('        api->' + methodName(e.name) + ' = ' + shimName(e) + ';');
+    L.push('        api->' + methodName(e) + ' = ' + shimName(e) + ';');
   }
   L.push('        return 0;');
   L.push('}');
@@ -268,7 +268,7 @@ function emitSelftest(open) {
   L.push('        if (api.abi_version != SLOTH_API_VTABLE_ABI) return "abi_version";');
   L.push('        if (api.size != sizeof(SlothApi)) return "size";');
   for (const e of open.filter(x => SELFTEST_SAFE.has(x.name))) {
-    const m = methodName(e.name);
+    const m = methodName(e);
     const args = paramsOf(e).map(sampleExpr).join(', ');
     const ret = cType(e.ret);
     L.push('        if (!api.' + m + ') return ' + q('missing shim: ' + m) + ';');
@@ -281,7 +281,7 @@ function emitSelftest(open) {
   const probe = open.find(e => e.name === HANDLE_PROBE && paramsOf(e).length === 1
     && okHandle(paramsOf(e)[0].ctype) && !okHandle(e.ret) && e.ret !== 'void');
   if (probe) {
-    const m = methodName(probe.name);
+    const m = methodName(probe);
     L.push('        /* 强句柄链路：传 h=0，thunk 的 sloth_obj_deref 必须拒绝，');
     L.push('         * shim 应翻译成零值而不是崩溃（不触碰任何真实对象）。 */');
     L.push('        if (!api.' + m + ') return ' + q('missing shim: ' + m) + ';');

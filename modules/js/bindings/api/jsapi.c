@@ -24,7 +24,7 @@
 
 /* 与 api/tools/emit_thunks.js 的 THUNK_MAX_ARGS、lapi.c 的 LUAX_MAX_ARGS 一致。
  * 这是单次调用的栈上 sloth_value_t 数组长度，别为了个别大参数接口抬上去：
- * sloth_r2d_set_theme 的 65 个颜色分量已改成按字段读写（JuiSetThemeColor）。 */
+ * sloth_r2d_set_theme 的 65 个颜色分量已改成按字段读写（UiSetThemeColor）。 */
 #define JSAPI_MAX_ARGS 32
 #define JSAPI_IDX_KEY  "\xFF" "slothi"
 /* 句柄拆成两个 32 位整数放在普通对象上：plain buffer 不是 object，

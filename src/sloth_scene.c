@@ -564,10 +564,10 @@ int sloth_scene_manager_get_count(sloth_scene_manager_p mgr)
 
 /* ========== Internal Types ========== */
 
-#define JANIM_MAX_NAME 64
+#define SLOTH_ANIM_MAX_NAME 64
 
 typedef struct {
-    char param_name[JANIM_MAX_NAME];
+    char param_name[SLOTH_ANIM_MAX_NAME];
     sloth_anim_cond_mode_t mode;
     float threshold;
 } sloth_anim_condition_t;
@@ -588,14 +588,14 @@ typedef struct {
 } sloth_anim_motion_t;
 
 typedef struct {
-    char name[JANIM_MAX_NAME];
+    char name[SLOTH_ANIM_MAX_NAME];
     kvec_t(sloth_anim_motion_t) clips;      /* frame list */
     bool loop;
     float speed;
 
     /* blend tree */
     bool is_blended;
-    char blend_param[JANIM_MAX_NAME];
+    char blend_param[SLOTH_ANIM_MAX_NAME];
     kvec_t(sloth_anim_motion_t) motions;
     kvec_t(float) thresholds;
 
@@ -607,7 +607,7 @@ typedef struct {
 } sloth_anim_state_t;
 
 typedef struct {
-    char name[JANIM_MAX_NAME];
+    char name[SLOTH_ANIM_MAX_NAME];
     sloth_anim_param_type_t type;
     union {
         float f;
@@ -664,7 +664,7 @@ static sloth_anim_param_t* get_or_create_param(sloth_animator_p anim, const char
         return p;
     }
     sloth_anim_param_t p;
-    SDL_strlcpy(p.name, name, JANIM_MAX_NAME);
+    SDL_strlcpy(p.name, name, SLOTH_ANIM_MAX_NAME);
     p.type = type;
     p.v.f = 0.0f;
     p.trigger_consumed = true;  /* trigger starts unset */
@@ -744,25 +744,25 @@ void sloth_scene_animator_destroy(sloth_animator_p anim)
 
 void sloth_scene_animator_set_float(sloth_animator_p anim, const char* name, float v)
 {
-    sloth_anim_param_t* p = get_or_create_param(anim, name, JANIM_PARAM_FLOAT);
+    sloth_anim_param_t* p = get_or_create_param(anim, name, SLOTH_ANIM_PARAM_FLOAT);
     p->v.f = v;
 }
 
 void sloth_scene_animator_set_int(sloth_animator_p anim, const char* name, int v)
 {
-    sloth_anim_param_t* p = get_or_create_param(anim, name, JANIM_PARAM_INT);
+    sloth_anim_param_t* p = get_or_create_param(anim, name, SLOTH_ANIM_PARAM_INT);
     p->v.i = v;
 }
 
 void sloth_scene_animator_set_bool(sloth_animator_p anim, const char* name, bool v)
 {
-    sloth_anim_param_t* p = get_or_create_param(anim, name, JANIM_PARAM_BOOL);
+    sloth_anim_param_t* p = get_or_create_param(anim, name, SLOTH_ANIM_PARAM_BOOL);
     p->v.b = v ? 1 : 0;
 }
 
 void sloth_scene_animator_set_trigger(sloth_animator_p anim, const char* name)
 {
-    sloth_anim_param_t* p = get_or_create_param(anim, name, JANIM_PARAM_TRIGGER);
+    sloth_anim_param_t* p = get_or_create_param(anim, name, SLOTH_ANIM_PARAM_TRIGGER);
     p->trigger_consumed = false;
 }
 
@@ -792,7 +792,7 @@ bool sloth_scene_animator_get_bool(sloth_animator_p anim, const char* name)
 void sloth_scene_animator_add_state(sloth_animator_p anim, const char* name)
 {
     sloth_anim_state_t s;
-    SDL_strlcpy(s.name, name, JANIM_MAX_NAME);
+    SDL_strlcpy(s.name, name, SLOTH_ANIM_MAX_NAME);
     kv_init(s.clips);
     s.loop = true;
     s.speed = 1.0f;
@@ -874,7 +874,7 @@ void sloth_scene_animator_state_set_blend(sloth_animator_p anim, const char* sta
     if (sidx < 0) return;
     sloth_anim_state_t* s = &kv_A(anim->states, sidx);
     s->is_blended = true;
-    SDL_strlcpy(s->blend_param, param_name, JANIM_MAX_NAME);
+    SDL_strlcpy(s->blend_param, param_name, SLOTH_ANIM_MAX_NAME);
 }
 
 void sloth_scene_animator_state_add_motion(sloth_animator_p anim, const char* state_name,
@@ -927,7 +927,7 @@ void sloth_scene_animator_transition_add_cond(sloth_animator_p anim, int trans_i
     if (trans_idx < 0 || (unsigned)trans_idx >= kv_size(anim->transitions))
         return;
     sloth_anim_condition_t c;
-    SDL_strlcpy(c.param_name, param_name, JANIM_MAX_NAME);
+    SDL_strlcpy(c.param_name, param_name, SLOTH_ANIM_MAX_NAME);
     c.mode = (sloth_anim_cond_mode_t)mode;
     c.threshold = threshold;
     kv_push(sloth_anim_condition_t, kv_A(anim->transitions, trans_idx).conditions, c);
@@ -949,33 +949,33 @@ static bool check_condition(sloth_animator_p anim, const sloth_anim_condition_t*
     sloth_anim_param_t* p = &kv_A(anim->params, pidx);
 
     switch (c->mode) {
-    case JANIM_COND_GREATER:
-        return (p->type == JANIM_PARAM_FLOAT) ? (p->v.f > c->threshold) :
-               (p->type == JANIM_PARAM_INT)   ? (p->v.i > (int)c->threshold) :
+    case SLOTH_ANIM_COND_GREATER:
+        return (p->type == SLOTH_ANIM_PARAM_FLOAT) ? (p->v.f > c->threshold) :
+               (p->type == SLOTH_ANIM_PARAM_INT)   ? (p->v.i > (int)c->threshold) :
                false;
-    case JANIM_COND_LESS:
-        return (p->type == JANIM_PARAM_FLOAT) ? (p->v.f < c->threshold) :
-               (p->type == JANIM_PARAM_INT)   ? (p->v.i < (int)c->threshold) :
+    case SLOTH_ANIM_COND_LESS:
+        return (p->type == SLOTH_ANIM_PARAM_FLOAT) ? (p->v.f < c->threshold) :
+               (p->type == SLOTH_ANIM_PARAM_INT)   ? (p->v.i < (int)c->threshold) :
                false;
-    case JANIM_COND_EQUALS: {
+    case SLOTH_ANIM_COND_EQUALS: {
         float eps = 0.001f;
-        return (p->type == JANIM_PARAM_FLOAT) ? (SDL_fabsf(p->v.f - c->threshold) < eps) :
-               (p->type == JANIM_PARAM_INT)   ? (p->v.i == (int)c->threshold) :
+        return (p->type == SLOTH_ANIM_PARAM_FLOAT) ? (SDL_fabsf(p->v.f - c->threshold) < eps) :
+               (p->type == SLOTH_ANIM_PARAM_INT)   ? (p->v.i == (int)c->threshold) :
                false;
     }
-    case JANIM_COND_NOT_EQUALS: {
+    case SLOTH_ANIM_COND_NOT_EQUALS: {
         float eps = 0.001f;
-        return (p->type == JANIM_PARAM_FLOAT) ? (SDL_fabsf(p->v.f - c->threshold) >= eps) :
-               (p->type == JANIM_PARAM_INT)   ? (p->v.i != (int)c->threshold) :
+        return (p->type == SLOTH_ANIM_PARAM_FLOAT) ? (SDL_fabsf(p->v.f - c->threshold) >= eps) :
+               (p->type == SLOTH_ANIM_PARAM_INT)   ? (p->v.i != (int)c->threshold) :
                false;
     }
-    case JANIM_COND_IF_TRUE:
-        return (p->type == JANIM_PARAM_BOOL) && (p->v.b != 0);
-    case JANIM_COND_IF_FALSE:
-        return (p->type == JANIM_PARAM_BOOL) && (p->v.b == 0);
-    case JANIM_COND_TRIGGER: {
+    case SLOTH_ANIM_COND_IF_TRUE:
+        return (p->type == SLOTH_ANIM_PARAM_BOOL) && (p->v.b != 0);
+    case SLOTH_ANIM_COND_IF_FALSE:
+        return (p->type == SLOTH_ANIM_PARAM_BOOL) && (p->v.b == 0);
+    case SLOTH_ANIM_COND_TRIGGER: {
         /* don't consume here; check_transition will consume after all conditions pass */
-        return (p->type == JANIM_PARAM_TRIGGER && !p->trigger_consumed);
+        return (p->type == SLOTH_ANIM_PARAM_TRIGGER && !p->trigger_consumed);
     }
     default:
         return false;
@@ -994,7 +994,7 @@ static bool check_transition(sloth_animator_p anim, const sloth_anim_transition_
     /* all conditions passed → now consume triggers */
     for (i = 0; i < kv_size(t->conditions); i++) {
         const sloth_anim_condition_t* c = &kv_A(t->conditions, i);
-        if (c->mode == JANIM_COND_TRIGGER) {
+        if (c->mode == SLOTH_ANIM_COND_TRIGGER) {
             int pidx = find_param(anim, c->param_name);
             if (pidx >= 0)
                 kv_A(anim->params, pidx).trigger_consumed = true;
@@ -1061,7 +1061,7 @@ after_transition:
         float val = 0.0f;
         if (pidx >= 0) {
             sloth_anim_param_t* p = &kv_A(anim->params, pidx);
-            val = (p->type == JANIM_PARAM_FLOAT) ? p->v.f : (float)p->v.i;
+            val = (p->type == SLOTH_ANIM_PARAM_FLOAT) ? p->v.f : (float)p->v.i;
         }
         unsigned int mi;
         int best = 0;
@@ -1169,7 +1169,7 @@ void sloth_scene_animator_set_on_exit(sloth_animator_p anim, sloth_anim_state_cb
 }
 
 /* 恢复「独立 TU」语义：本分片的私有宏不外泄到同域后续分片 */
-#undef JANIM_MAX_NAME
+#undef SLOTH_ANIM_MAX_NAME
 
 /* ==================== 结束 src/janimator.c ==================== */
 
@@ -1244,7 +1244,7 @@ struct sloth_tilemap_tileset {
 
 /* ---------- 图层基类 ---------- */
 typedef struct sloth_tilemap_layer {
-        int   type;          /* JTILEMAP_LAYER_* */
+        int   type;          /* SLOTH_TILEMAP_LAYER_* */
         char* name;
         bool  visible;
         float opacity;
@@ -1322,9 +1322,9 @@ struct sloth_tilemap_render_t {
 
 
 /* 提取干净 GID（去掉翻转标志） */
-SLOTH_INLINE int jtilemap_clean_gid(int raw_gid) { return raw_gid & JTILEMAP_GID_MASK; }
+SLOTH_INLINE int jtilemap_clean_gid(int raw_gid) { return raw_gid & SLOTH_TILEMAP_GID_MASK; }
 /* 提取翻转标志 */
-SLOTH_INLINE int jtilemap_gid_flags(int raw_gid) { return raw_gid & ~JTILEMAP_GID_MASK; }
+SLOTH_INLINE int jtilemap_gid_flags(int raw_gid) { return raw_gid & ~SLOTH_TILEMAP_GID_MASK; }
 
 /* ==================== 构建 tileset 动画加速表 ==================== */
 
@@ -1494,7 +1494,7 @@ static sloth_tilemap_tile_layer_p parse_tile_layer_cjson(cJSON* j)
     sloth_tilemap_tile_layer_p layer = (sloth_tilemap_tile_layer_p)calloc(1, sizeof(sloth_tilemap_tile_layer_t));
     if (!layer) return NULL;
 
-    layer->base.type = JTILEMAP_LAYER_TILE;
+    layer->base.type = SLOTH_TILEMAP_LAYER_TILE;
     layer->base.name      = cj_get_string(j, "name");
     layer->base.visible   = cj_get_boolean(j, "visible", true);
     layer->base.opacity   = cj_get_number(j, "opacity", 1.0f);
@@ -1532,7 +1532,7 @@ static sloth_tilemap_object_layer_p parse_object_layer_cjson(cJSON* j)
     sloth_tilemap_object_layer_p layer = (sloth_tilemap_object_layer_p)calloc(1, sizeof(sloth_tilemap_object_layer_t));
     if (!layer) return NULL;
 
-    layer->base.type = JTILEMAP_LAYER_OBJECT;
+    layer->base.type = SLOTH_TILEMAP_LAYER_OBJECT;
     layer->base.name      = cj_get_string(j, "name");
     layer->base.visible   = cj_get_boolean(j, "visible", true);
     layer->base.opacity   = cj_get_number(j, "opacity", 1.0f);
@@ -1566,17 +1566,17 @@ static sloth_tilemap_object_layer_p parse_object_layer_cjson(cJSON* j)
                否则按 Tiled JSON 原生的 point/ellipse/polygon/polyline 标志判定。 */
             char* shape_str = cj_get_string(o, "shape");
             if (shape_str) {
-                if      (strcmp(shape_str, "rectangle") == 0) obj.shape = JTILEMAP_SHAPE_RECT;
-                else if (strcmp(shape_str, "ellipse") == 0)   obj.shape = JTILEMAP_SHAPE_ELLIPSE;
-                else if (strcmp(shape_str, "polygon") == 0)   obj.shape = JTILEMAP_SHAPE_POLYGON;
-                else if (strcmp(shape_str, "polyline") == 0)  obj.shape = JTILEMAP_SHAPE_POLYLINE;
-                else if (strcmp(shape_str, "point") == 0)     obj.shape = JTILEMAP_SHAPE_POINT;
+                if      (strcmp(shape_str, "rectangle") == 0) obj.shape = SLOTH_TILEMAP_SHAPE_RECT;
+                else if (strcmp(shape_str, "ellipse") == 0)   obj.shape = SLOTH_TILEMAP_SHAPE_ELLIPSE;
+                else if (strcmp(shape_str, "polygon") == 0)   obj.shape = SLOTH_TILEMAP_SHAPE_POLYGON;
+                else if (strcmp(shape_str, "polyline") == 0)  obj.shape = SLOTH_TILEMAP_SHAPE_POLYLINE;
+                else if (strcmp(shape_str, "point") == 0)     obj.shape = SLOTH_TILEMAP_SHAPE_POINT;
                 free(shape_str);
-            } else if (cj_get_boolean(o, "point", false))      obj.shape = JTILEMAP_SHAPE_POINT;
-            else if (cj_get_boolean(o, "ellipse", false))     obj.shape = JTILEMAP_SHAPE_ELLIPSE;
-            else if (cJSON_GetObjectItem(o, "polygon"))       obj.shape = JTILEMAP_SHAPE_POLYGON;
-            else if (cJSON_GetObjectItem(o, "polyline"))      obj.shape = JTILEMAP_SHAPE_POLYLINE;
-            else                                             obj.shape = JTILEMAP_SHAPE_RECT;
+            } else if (cj_get_boolean(o, "point", false))      obj.shape = SLOTH_TILEMAP_SHAPE_POINT;
+            else if (cj_get_boolean(o, "ellipse", false))     obj.shape = SLOTH_TILEMAP_SHAPE_ELLIPSE;
+            else if (cJSON_GetObjectItem(o, "polygon"))       obj.shape = SLOTH_TILEMAP_SHAPE_POLYGON;
+            else if (cJSON_GetObjectItem(o, "polyline"))      obj.shape = SLOTH_TILEMAP_SHAPE_POLYLINE;
+            else                                             obj.shape = SLOTH_TILEMAP_SHAPE_RECT;
 
             kv_push(sloth_tilemap_object_t, layer->objects, obj);
         }
@@ -1589,7 +1589,7 @@ static sloth_tilemap_image_layer_p parse_image_layer_cjson(cJSON* j)
     sloth_tilemap_image_layer_p layer = (sloth_tilemap_image_layer_p)calloc(1, sizeof(sloth_tilemap_image_layer_t));
     if (!layer) return NULL;
 
-    layer->base.type = JTILEMAP_LAYER_IMAGE;
+    layer->base.type = SLOTH_TILEMAP_LAYER_IMAGE;
     layer->base.name      = cj_get_string(j, "name");
     layer->base.visible   = cj_get_boolean(j, "visible", true);
     layer->base.opacity   = cj_get_number(j, "opacity", 1.0f);
@@ -1774,19 +1774,19 @@ static void destroy_layer(void* layer)
     free(base->name);
 
     switch (base->type) {
-    case JTILEMAP_LAYER_TILE: {
+    case SLOTH_TILEMAP_LAYER_TILE: {
         sloth_tilemap_tile_layer_p tl = (sloth_tilemap_tile_layer_p)layer;
         free(tl->data);
         break;
     }
-    case JTILEMAP_LAYER_OBJECT: {
+    case SLOTH_TILEMAP_LAYER_OBJECT: {
         sloth_tilemap_object_layer_p ol = (sloth_tilemap_object_layer_p)layer;
         for (size_t i = 0; i < kv_size(ol->objects); i++)
             destroy_object(&kv_A(ol->objects, i));
         kv_destroy(ol->objects);
         break;
     }
-    case JTILEMAP_LAYER_IMAGE: {
+    case SLOTH_TILEMAP_LAYER_IMAGE: {
         sloth_tilemap_image_layer_p il = (sloth_tilemap_image_layer_p)layer;
         free(il->image);
         break;
@@ -1952,7 +1952,7 @@ sloth_tilemap_tile_layer_p sloth_scene_tilemap_find_tile_layer(const sloth_tilem
 
     for (size_t i = 0; i < kv_size(tm->layers); i++) {
         sloth_tilemap_layer_p base = (sloth_tilemap_layer_p)kv_A(tm->layers, i);
-        if (base->type == JTILEMAP_LAYER_TILE && base->name &&
+        if (base->type == SLOTH_TILEMAP_LAYER_TILE && base->name &&
             strcmp(base->name, name) == 0) {
             return (sloth_tilemap_tile_layer_p)base;
         }
@@ -1967,7 +1967,7 @@ sloth_tilemap_object_layer_p sloth_scene_tilemap_find_object_layer(const sloth_t
 
     for (size_t i = 0; i < kv_size(tm->layers); i++) {
         sloth_tilemap_layer_p base = (sloth_tilemap_layer_p)kv_A(tm->layers, i);
-        if (base->type == JTILEMAP_LAYER_OBJECT && base->name &&
+        if (base->type == SLOTH_TILEMAP_LAYER_OBJECT && base->name &&
             strcmp(base->name, name) == 0) {
             return (sloth_tilemap_object_layer_p)base;
         }
@@ -1980,7 +1980,7 @@ void sloth_scene_tilemap_object_layer_foreach(sloth_tilemap_object_layer_p ol, v
     if (ol) {
         for (size_t i = 0; i < kv_size(ol->objects); i++) {
             sloth_tilemap_object_t* obj = &kv_A(ol->objects, i);
-            if (obj->shape != JTILEMAP_SHAPE_RECT)
+            if (obj->shape != SLOTH_TILEMAP_SHAPE_RECT)
                 continue;
             callback(obj, arg);
         }
@@ -2200,9 +2200,9 @@ static void render_tile_layer_internal(sloth_tilemap_render_p r, sloth_tilemap_p
                          *   D=1:  angle=90°，flip_h=V, flip_v=!H
                          * sloth_r2d_image_draw_ex 的 rotation 参数按弧度处理（内部 *180/π）。
                          */
-                        bool tiled_h = (flags & JTILEMAP_FLIP_H) != 0;
-                        bool tiled_v = (flags & JTILEMAP_FLIP_V) != 0;
-                        bool tiled_d = (flags & JTILEMAP_FLIP_D) != 0;
+                        bool tiled_h = (flags & SLOTH_TILEMAP_FLIP_H) != 0;
+                        bool tiled_v = (flags & SLOTH_TILEMAP_FLIP_V) != 0;
+                        bool tiled_d = (flags & SLOTH_TILEMAP_FLIP_D) != 0;
 
                         bool sdl_flip_h, sdl_flip_v;
                         float angle_rad;
@@ -2237,7 +2237,7 @@ static void render_object_layer_internal(const sloth_tilemap_object_layer_p laye
         sloth_r2d_set_color(r2d, 255, 85, 0, 255);
         for (size_t i = 0; i < kv_size(layer->objects); i++) {
                 sloth_tilemap_object_t* obj = &kv_A(layer->objects, i);
-                if (!obj->visible || obj->shape != JTILEMAP_SHAPE_RECT) continue;
+                if (!obj->visible || obj->shape != SLOTH_TILEMAP_SHAPE_RECT) continue;
                 if (obj->width <= 0.0f || obj->height <= 0.0f || obj->width > 10000.0f || obj->height > 10000.0f) continue;
                 sloth_r2d_shape_draw_rectangle(r2d, "line", (sloth_rect_t) { obj->x - cam_x, obj->y - cam_y, obj->width, obj->height });
         }
@@ -2323,13 +2323,13 @@ void sloth_scene_tilemap_render_all(sloth_tilemap_render_p r, sloth_tilemap_p tm
         for (size_t i = 0; i < kv_size(tm->layers); i++) {
                 sloth_tilemap_layer_p base = (sloth_tilemap_layer_p)kv_A(tm->layers, i);
                 switch (base->type) {
-                case JTILEMAP_LAYER_TILE:
+                case SLOTH_TILEMAP_LAYER_TILE:
                         render_tile_layer_internal(r, tm, (sloth_tilemap_tile_layer_p)base, camera_x, camera_y, time_ms);
                         break;
-                case JTILEMAP_LAYER_OBJECT:
+                case SLOTH_TILEMAP_LAYER_OBJECT:
                         render_object_layer_internal((sloth_tilemap_object_layer_p)base, camera_x, camera_y, r->r2d);
                         break;
-                case JTILEMAP_LAYER_IMAGE:
+                case SLOTH_TILEMAP_LAYER_IMAGE:
                         render_image_layer_internal(r, (sloth_tilemap_image_layer_p)base, camera_x, camera_y);
                         break;
                 }
@@ -2348,7 +2348,7 @@ void sloth_scene_tilemap_render_tiles(sloth_tilemap_render_p r, sloth_tilemap_p 
 
         for (size_t i = 0; i < kv_size(tm->layers); i++) {
                 sloth_tilemap_layer_p base = (sloth_tilemap_layer_p)kv_A(tm->layers, i);
-                if (base->type == JTILEMAP_LAYER_TILE)
+                if (base->type == SLOTH_TILEMAP_LAYER_TILE)
                         render_tile_layer_internal(r, tm, (sloth_tilemap_tile_layer_p)base, camera_x, camera_y, time_ms);
         }
 }
@@ -2366,13 +2366,13 @@ bool sloth_scene_tilemap_render_layer(sloth_tilemap_render_p r, sloth_tilemap_p 
                 sloth_tilemap_layer_p base = (sloth_tilemap_layer_p)kv_A(tm->layers, i);
                 if (!base->name || strcmp(base->name, layer_name) != 0) continue;
                 switch (base->type) {
-                case JTILEMAP_LAYER_TILE:
+                case SLOTH_TILEMAP_LAYER_TILE:
                         render_tile_layer_internal(r, tm, (sloth_tilemap_tile_layer_p)base, camera_x, camera_y, time_ms);
                         return true;
-                case JTILEMAP_LAYER_OBJECT:
+                case SLOTH_TILEMAP_LAYER_OBJECT:
                         render_object_layer_internal((sloth_tilemap_object_layer_p)base, camera_x, camera_y, r->r2d);
                         return true;
-                case JTILEMAP_LAYER_IMAGE:
+                case SLOTH_TILEMAP_LAYER_IMAGE:
                         render_image_layer_internal(r, (sloth_tilemap_image_layer_p)base, camera_x, camera_y);
                         return true;
                 }
@@ -2442,7 +2442,7 @@ static bool jpm_in_spawn_zone(const sloth_pm_config_t* cfg, int gx, int gz)
 }
 
 /* 整数栅格化（含 pad 外扩）：把我方障碍实体重建为可通行栅格。内部使用 sloth_scene_procmap_rasterize 的统一口径 */
-static void jpm_rasterize_impl(const sloth_pm_config_t* cfg, bool walkable[JPM_MAX_CELLS],
+static void jpm_rasterize_impl(const sloth_pm_config_t* cfg, bool walkable[SLOTH_PM_MAX_CELLS],
                                const sloth_pm_obstacle_t* obs, int n)
 {
         int grid_n = cfg->grid_n;
@@ -2465,11 +2465,11 @@ static void jpm_rasterize_impl(const sloth_pm_config_t* cfg, bool walkable[JPM_M
 }
 
 /* 4 方向 BFS：返回从起点可达的开放格总数（用于连通性校验） */
-static int jpm_bfs_impl(const bool walkable[JPM_MAX_CELLS], int grid_n, int sx, int sz)
+static int jpm_bfs_impl(const bool walkable[SLOTH_PM_MAX_CELLS], int grid_n, int sx, int sz)
 {
-        int queue[JPM_MAX_CELLS];
+        int queue[SLOTH_PM_MAX_CELLS];
         int head = 0, tail = 0;
-        bool visited[JPM_MAX_CELLS];
+        bool visited[SLOTH_PM_MAX_CELLS];
         for (int i = 0; i < grid_n * grid_n; i++) visited[i] = false;
 
         int start = sz * grid_n + sx;
@@ -2495,7 +2495,7 @@ static int jpm_bfs_impl(const bool walkable[JPM_MAX_CELLS], int grid_n, int sx, 
 
 /* 连接每一格与所属障碍（重叠格取最小编号，确定性）；开放格为 -1 */
 static void jpm_build_cell_mask(const sloth_pm_config_t* cfg, const sloth_pm_obstacle_t* obs, int n,
-                                int cellobs[JPM_MAX_CELLS])
+                                int cellobs[SLOTH_PM_MAX_CELLS])
 {
         int grid_n = cfg->grid_n;
         const int offset10 = cfg->offset10, pad10 = cfg->pad10;
@@ -2534,10 +2534,10 @@ static void jpm_repair_connectivity(const sloth_pm_config_t* cfg, sloth_pm_layou
                 int cells = grid_n * grid_n;
 
                 /* 主连通区（开放格，从玩家 BFS） */
-                bool inmain[JPM_MAX_CELLS];
+                bool inmain[SLOTH_PM_MAX_CELLS];
                 for (int i = 0; i < cells; i++) inmain[i] = false;
                 {
-                        int mq[JPM_MAX_CELLS], mh = 0, mt = 0;
+                        int mq[SLOTH_PM_MAX_CELLS], mh = 0, mt = 0;
                         int s = sph * grid_n + sph;
                         if (w[s]) { mq[mt++] = s; inmain[s] = true; }
                         while (mh < mt) {
@@ -2558,14 +2558,14 @@ static void jpm_repair_connectivity(const sloth_pm_config_t* cfg, sloth_pm_layou
                 if (target < 0) break;   /* 全部连通 */
 
                 /* 每格属于哪块障碍 */
-                int cellobs[JPM_MAX_CELLS];
+                int cellobs[SLOTH_PM_MAX_CELLS];
                 jpm_build_cell_mask(cfg, out->obs, out->count, cellobs);
 
                 /* 多源 BFS：从主区开放格出发穿越所有格，parent 记录来向 */
-                int parent[JPM_MAX_CELLS];
+                int parent[SLOTH_PM_MAX_CELLS];
                 for (int i = 0; i < cells; i++) parent[i] = inmain[i] ? -1 : -2;
                 {
-                        int q[JPM_MAX_CELLS], h = 0, t = 0;
+                        int q[SLOTH_PM_MAX_CELLS], h = 0, t = 0;
                         for (int i = 0; i < cells; i++) if (inmain[i]) q[t++] = i;
                         while (h < t) {
                                 int c = q[h++], cx = c % grid_n, cz = c / grid_n;
@@ -2580,7 +2580,7 @@ static void jpm_repair_connectivity(const sloth_pm_config_t* cfg, sloth_pm_layou
                 }
 
                 /* 沿 parent 从 target 回凿：链上穿过的障碍整块标记移除 */
-                bool rm[JPM_MAX_OBS];
+                bool rm[SLOTH_PM_MAX_OBS];
                 for (int k = 0; k < out->count; k++) rm[k] = false;
                 for (int c = target; c != -1 && parent[c] != -1; c = parent[c])
                         if (cellobs[c] >= 0) rm[cellobs[c]] = true;
@@ -2664,7 +2664,7 @@ void sloth_scene_procmap_config_default(sloth_pm_config_p cfg)
         cfg->offset10     = 100;   /* 10m */
         cfg->pad10        = 6;     /* 0.6m，与寻路外扩一致 */
         cfg->density      = 25;
-        cfg->max_obs      = JPM_MAX_OBS;
+        cfg->max_obs      = SLOTH_PM_MAX_OBS;
         cfg->height_min10 = 5;     /* 0.5m */
         cfg->height_max10 = 18;    /* 1.8m */
         cfg->cluster_min  = 5;
@@ -2677,7 +2677,7 @@ void sloth_scene_procmap_config_default(sloth_pm_config_p cfg)
 
 void sloth_scene_procmap_config_add_spawn(sloth_pm_config_p cfg, int cx10, int cz10, int radius10)
 {
-        if (cfg->spawn_count >= JPM_MAX_SPAWN) return;
+        if (cfg->spawn_count >= SLOTH_PM_MAX_SPAWN) return;
         cfg->spawns[cfg->spawn_count].cx10 = cx10;
         cfg->spawns[cfg->spawn_count].cz10 = cz10;
         cfg->spawns[cfg->spawn_count].radius10 = radius10;
@@ -2694,8 +2694,8 @@ int sloth_scene_procmap_rasterize(
 {
         if (!cfg || !walkable) return 0;
         int cells = cfg->grid_n * cfg->grid_n;
-        if (cells > JPM_MAX_CELLS || walkable_capacity < cells) return 0;
-        bool tmp[JPM_MAX_CELLS];
+        if (cells > SLOTH_PM_MAX_CELLS || walkable_capacity < cells) return 0;
+        bool tmp[SLOTH_PM_MAX_CELLS];
         jpm_rasterize_impl(cfg, tmp, obs, n);
         for (int i = 0; i < cells; ++i) walkable[i] = tmp[i] ? 1 : 0;
         return cells;
@@ -2703,10 +2703,10 @@ int sloth_scene_procmap_rasterize(
 
 int sloth_scene_procmap_bfs(const int* walkable, int walkable_count, int grid_n, int sx, int sz)
 {
-        if (!walkable || grid_n <= 0 || grid_n > JPM_MAX_GRID_N) return 0;
+        if (!walkable || grid_n <= 0 || grid_n > SLOTH_PM_MAX_GRID_N) return 0;
         int cells = grid_n * grid_n;
         if (walkable_count < cells) return 0;
-        bool tmp[JPM_MAX_CELLS];
+        bool tmp[SLOTH_PM_MAX_CELLS];
         for (int i = 0; i < cells; ++i) tmp[i] = walkable[i] != 0;
         return jpm_bfs_impl(tmp, grid_n, sx, sz);
 }
@@ -2807,7 +2807,7 @@ int sloth_scene_procmap_sample_open_tiles(
         int basez = grid_n / 2 * 10;
         if (cfg->spawn_count > 0) { basex = cfg->spawns[0].cx10; basez = cfg->spawns[0].cz10; }
 
-        int open[JPM_MAX_CELLS], n = 0;
+        int open[SLOTH_PM_MAX_CELLS], n = 0;
         for (int gz = 0; gz < grid_n; gz++) {
                 for (int gx = 0; gx < grid_n; gx++) {
                         int i = gz * grid_n + gx;
@@ -2816,7 +2816,7 @@ int sloth_scene_procmap_sample_open_tiles(
                         int z10 = jpm_grid_center10(cfg, gz);
                         int dx = x10 - basex, dz = z10 - basez;
                         if (dx * dx + dz * dz < min_dist10 * min_dist10) continue;   /* 远离玩家 */
-                        if (n < JPM_MAX_CELLS) open[n++] = i;
+                        if (n < SLOTH_PM_MAX_CELLS) open[n++] = i;
                 }
         }
         /* Fisher-Yates 洗牌，取前 count 个 */
@@ -2825,7 +2825,7 @@ int sloth_scene_procmap_sample_open_tiles(
                 int t = open[i]; open[i] = open[j]; open[j] = t;
         }
         int take = n < count ? n : count;
-        if (take > JPM_MAX_CELLS) take = JPM_MAX_CELLS;
+        if (take > SLOTH_PM_MAX_CELLS) take = SLOTH_PM_MAX_CELLS;
         for (int i = 0; i < take; i++) out_tiles[i] = open[i];
         return take;
 }

@@ -159,7 +159,7 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
 - 不再有排除清单：历史 `SKIP_PREFIXES` / `SKIP_DOMAINS` / `SKIP_NAMES` 已删除，每个声明都按真实签名分级。
 - 迁移改名时在 `naming.js` 的 `ALIASES` 登记 `新C名 → 旧PascalCase名`，使
   三端方法名与 `api->R2dCreate` 保持冻结；不能用「剥掉 `SLOTH_<域>`」自动推导
-  （历史名如 `JanimatorCreate` 会坏）。
+  （历史名如 `AnimatorCreate` 会坏）。
 - P0 曾用 `compat.h` 放旧名 `#define` 桥接；P1 收尾已把 `src/` 与各模块里的定义与
   调用点真正改成 `SLOTH_*` 新名，随后该文件连同 `sloth.h` 的 include 一起删除。
   现在全仓不存在任何旧名兼容宏。
@@ -186,7 +186,7 @@ gate）：只统计**函数定义**（签名后紧跟 `{`），不把跨域调�
   （`jlayout_grid_*` → `sloth_ui_layout_grid_*`）并入 `ui`。这里开始用「剥离
   冗余前缀」而非无脑加域前缀：`jui_begin` → `sloth_ui_begin`，不是
   `sloth_ui_jui_begin`；`jui_process_event` 是 retained 控件的事件分发，改名
-  时顺带明确为 `sloth_ui_process_widget_event`（脚本名仍冻结为 `JuiProcessEvent`）。
+  时顺带明确为 `sloth_ui_process_widget_event`（脚本名仍冻结为 `UiProcessEvent`）。
   剩下 `ui-A2`（button / checkbox / radio / label / tooltip / popup / image /
   text，84 条）与输入类控件待迁。
 - 第六批 **`ui-A2` 84 条**：image(14) / text(7) / label(5) / button(20) /
@@ -519,7 +519,7 @@ GC 后 live 归零且 destroyed +1。
   脚本无法解包，12 条改 `status:off`。脚本请用对应的 `*_x` / `*_y` 分量接口。
 - **主题按字段读写**：`sloth_r2d_set_theme` 的 16 个颜色按字段展开是 65 个位置参数，
   脚本读不懂顺序，改 `status:off`；新增 `sloth_r2d_set_theme_u32(ctx, field, rgba)` 与
-  `sloth_r2d_get_theme_u32(ctx, field)`（脚本名 `JuiSetThemeColor` / `JuiGetThemeColor`），
+  `sloth_r2d_get_theme_u32(ctx, field)`（脚本名 `UiSetThemeColor` / `UiGetThemeColor`），
   `field` 取 `sloth_ui_theme_field_t`（0..15，顺序同 `sloth_ui_theme_t` 成员），`rgba`
   打包为 `0xRRGGBBAA`（r 在高位）。C/C++ 仍可直接传结构体。
 - **参数上限回落 32**：三端上限原本为容纳上面那 65 个参数抬到 96；现在回落到 32，
@@ -545,7 +545,7 @@ GC 后 live 归零且 destroyed +1。
 - **文本长度不再手传**：新增 `"strLen":[str, len]` 标注（19 条文本/UTF-8 接口），
   `effectiveEntry` 把 `len` 从脚本签名里移除，thunk 在调用 C API 前用 `strlen`
   补回（C ABI 不变）；thunk / vtable / C# glue 三端共用同一份 effective 参数，
-  `JtextPrintx` 的脚本 argc 从 10 降到 9，四份示例调用点同步去掉长度参数。
+  `TextPrintx` 的脚本 argc 从 10 降到 9，四份示例调用点同步去掉长度参数。
   其余 `const char*+len` 有意保留：二进制数据可能含 NUL、hash 允许只取前缀、
   `font_create(filename, fontsize)` 的第二个参数根本不是长度。
 - **公开 ABI 去掉 `size_t`**：`src/*.h` 的 25 处声明、`include/sloth/defs.h` 的

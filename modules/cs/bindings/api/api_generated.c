@@ -13,7 +13,7 @@
 #include "sloth_csharp.h"
 #include <string.h>
 
-static uint64_t icall_SlothCoreUtilsRandomCreate(uint32_t p0)
+static uint64_t icall_UtilsRandomCreate(uint32_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -27,7 +27,7 @@ static uint64_t icall_SlothCoreUtilsRandomCreate(uint32_t p0)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_SlothCoreUtilsRandomDestroy(uint64_t p0)
+static void icall_UtilsRandomDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -40,7 +40,7 @@ static void icall_SlothCoreUtilsRandomDestroy(uint64_t p0)
         return;
 }
 
-static uint32_t icall_SlothCoreUtilsRandomNext(uint64_t p0)
+static uint32_t icall_UtilsRandomNext(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -54,7 +54,7 @@ static uint32_t icall_SlothCoreUtilsRandomNext(uint64_t p0)
         return (uint32_t)r.as.u32;
 }
 
-static uint64_t icall_SlothCoreUtilsRandomGetState(uint64_t p0, int32_t p1)
+static uint64_t icall_UtilsRandomGetState(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -69,7 +69,7 @@ static uint64_t icall_SlothCoreUtilsRandomGetState(uint64_t p0, int32_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_SlothCoreUtilsRandomSetState(uint64_t p0, const void* p1, int32_t p2)
+static void icall_UtilsRandomSetState(uint64_t p0, const void* p1, int32_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -153,7 +153,7 @@ static void icall_LcgRandomSetState(uint64_t p0, uint64_t p1)
         return;
 }
 
-static void icall_JpmConfigDefault(uint64_t p0)
+static void icall_PmConfigDefault(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -166,7 +166,7 @@ static void icall_JpmConfigDefault(uint64_t p0)
         return;
 }
 
-static void icall_JpmConfigAddSpawn(uint64_t p0, int32_t p1, int32_t p2, int32_t p3)
+static void icall_PmConfigAddSpawn(uint64_t p0, int32_t p1, int32_t p2, int32_t p3)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[4];
@@ -182,7 +182,7 @@ static void icall_JpmConfigAddSpawn(uint64_t p0, int32_t p1, int32_t p2, int32_t
         return;
 }
 
-static uint32_t icall_JpmWaveSeed(uint32_t p0, int32_t p1)
+static uint32_t icall_PmWaveSeed(uint32_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -197,7 +197,7 @@ static uint32_t icall_JpmWaveSeed(uint32_t p0, int32_t p1)
         return (uint32_t)r.as.u32;
 }
 
-static void icall_JpmGenerateSeed(uint64_t p0, uint32_t p1, uint64_t p2)
+static void icall_PmGenerateSeed(uint64_t p0, uint32_t p1, uint64_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -212,7 +212,7 @@ static void icall_JpmGenerateSeed(uint64_t p0, uint32_t p1, uint64_t p2)
         return;
 }
 
-static void icall_JpmGenerate(uint64_t p0, uint64_t p1, uint64_t p2)
+static void icall_PmGenerate(uint64_t p0, uint64_t p1, uint64_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -227,7 +227,7 @@ static void icall_JpmGenerate(uint64_t p0, uint64_t p1, uint64_t p2)
         return;
 }
 
-static uint64_t icall_JpmRasterize(uint64_t p0, int32_t p1, const void* p2, int32_t p3)
+static uint64_t icall_PmRasterize(uint64_t p0, int32_t p1, const void* p2, int32_t p3)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -244,7 +244,7 @@ static uint64_t icall_JpmRasterize(uint64_t p0, int32_t p1, const void* p2, int3
         return (uint64_t)r.as.handle;
 }
 
-static int32_t icall_JpmBfs(const void* p0, int32_t p1, int32_t p2, int32_t p3, int32_t p4)
+static int32_t icall_PmBfs(const void* p0, int32_t p1, int32_t p2, int32_t p3, int32_t p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -262,7 +262,7 @@ static int32_t icall_JpmBfs(const void* p0, int32_t p1, int32_t p2, int32_t p3, 
         return (int32_t)r.as.i32;
 }
 
-static uint64_t icall_JpmSampleOpenTiles(uint64_t p0, uint64_t p1, uint64_t p2, int32_t p3, int32_t p4)
+static uint64_t icall_PmSampleOpenTiles(uint64_t p0, uint64_t p1, uint64_t p2, int32_t p3, int32_t p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -280,7 +280,7 @@ static uint64_t icall_JpmSampleOpenTiles(uint64_t p0, uint64_t p1, uint64_t p2, 
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothCoreUtilsStrdup(const char* p0)
+static uint64_t icall_UtilsStrdup(const char* p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -294,7 +294,7 @@ static uint64_t icall_SlothCoreUtilsStrdup(const char* p0)
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothCoreUtilsGetCurrentTime(void)
+static uint64_t icall_UtilsGetCurrentTime(void)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -306,7 +306,7 @@ static uint64_t icall_SlothCoreUtilsGetCurrentTime(void)
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothCoreUtilsCurrentDatetime(const char* p0, uint64_t p1)
+static uint64_t icall_UtilsCurrentDatetime(const char* p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -321,7 +321,7 @@ static uint64_t icall_SlothCoreUtilsCurrentDatetime(const char* p0, uint64_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothCoreUtilsReadFile(const char* p0)
+static uint64_t icall_UtilsReadFile(const char* p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -335,7 +335,7 @@ static uint64_t icall_SlothCoreUtilsReadFile(const char* p0)
         return (uint64_t)r.as.handle;
 }
 
-static int32_t icall_SlothCoreUtilsCheckFile(const char* p0)
+static int32_t icall_UtilsCheckFile(const char* p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -349,7 +349,7 @@ static int32_t icall_SlothCoreUtilsCheckFile(const char* p0)
         return (int32_t)r.as.b;
 }
 
-static void icall_SlothCoreUtilsAppendFile(const char* p0, const char* p1)
+static void icall_UtilsAppendFile(const char* p0, const char* p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -363,7 +363,7 @@ static void icall_SlothCoreUtilsAppendFile(const char* p0, const char* p1)
         return;
 }
 
-static uint64_t icall_SlothCoreUtilsReadScript(const char* p0)
+static uint64_t icall_UtilsReadScript(const char* p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -377,7 +377,7 @@ static uint64_t icall_SlothCoreUtilsReadScript(const char* p0)
         return (uint64_t)r.as.handle;
 }
 
-static int32_t icall_SlothCoreUtilsBit2short(const char* p0, int32_t p1)
+static int32_t icall_UtilsBit2short(const char* p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -392,7 +392,7 @@ static int32_t icall_SlothCoreUtilsBit2short(const char* p0, int32_t p1)
         return (int32_t)r.as.i32;
 }
 
-static uint64_t icall_SlothCoreUtilsShort2bit(uint64_t p0, int32_t p1)
+static uint64_t icall_UtilsShort2bit(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -407,7 +407,7 @@ static uint64_t icall_SlothCoreUtilsShort2bit(uint64_t p0, int32_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static int32_t icall_SlothCoreUtilsBit2int(const char* p0, int32_t p1)
+static int32_t icall_UtilsBit2int(const char* p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -422,7 +422,7 @@ static int32_t icall_SlothCoreUtilsBit2int(const char* p0, int32_t p1)
         return (int32_t)r.as.i32;
 }
 
-static uint64_t icall_SlothCoreUtilsInt2bit(uint64_t p0, int32_t p1)
+static uint64_t icall_UtilsInt2bit(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -437,7 +437,7 @@ static uint64_t icall_SlothCoreUtilsInt2bit(uint64_t p0, int32_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothCoreUtilsWaitDelay(uint64_t p0, uint64_t p1, uint64_t p2)
+static uint64_t icall_UtilsWaitDelay(uint64_t p0, uint64_t p1, uint64_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -453,7 +453,7 @@ static uint64_t icall_SlothCoreUtilsWaitDelay(uint64_t p0, uint64_t p1, uint64_t
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothCoreUtilsMd5x(const char* p0, uint64_t p1, uint64_t p2)
+static uint64_t icall_UtilsMd5x(const char* p0, uint64_t p1, uint64_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -469,7 +469,7 @@ static uint64_t icall_SlothCoreUtilsMd5x(const char* p0, uint64_t p1, uint64_t p
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothCoreUtilsDesCrypt(const char* p0, const char* p1, uint64_t p2)
+static uint64_t icall_UtilsDesCrypt(const char* p0, const char* p1, uint64_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -485,7 +485,7 @@ static uint64_t icall_SlothCoreUtilsDesCrypt(const char* p0, const char* p1, uin
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothCoreUtilsDesDecrypt(const char* p0, const char* p1, uint64_t p2)
+static uint64_t icall_UtilsDesDecrypt(const char* p0, const char* p1, uint64_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -807,7 +807,7 @@ static uint64_t icall_UnpackString(const char* p0, int32_t p1, int32_t p2)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_JtimerDestroy(uint64_t p0)
+static void icall_TimerDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -820,7 +820,7 @@ static void icall_JtimerDestroy(uint64_t p0)
         return;
 }
 
-static void icall_JtimerTrigger(uint64_t p0)
+static void icall_TimerTrigger(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -833,7 +833,7 @@ static void icall_JtimerTrigger(uint64_t p0)
         return;
 }
 
-static void icall_JtimerSetInterval(uint64_t p0, int32_t p1)
+static void icall_TimerSetInterval(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -847,7 +847,7 @@ static void icall_JtimerSetInterval(uint64_t p0, int32_t p1)
         return;
 }
 
-static void icall_JtimerSetActive(uint64_t p0, int32_t p1)
+static void icall_TimerSetActive(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -861,7 +861,7 @@ static void icall_JtimerSetActive(uint64_t p0, int32_t p1)
         return;
 }
 
-static void icall_JtimerReset(uint64_t p0)
+static void icall_TimerReset(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -874,7 +874,7 @@ static void icall_JtimerReset(uint64_t p0)
         return;
 }
 
-static uint64_t icall_JtimerGetElapsed(uint64_t p0)
+static uint64_t icall_TimerGetElapsed(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -2630,7 +2630,7 @@ static void icall_TextDestroy(uint64_t p0)
         return;
 }
 
-static void icall_JtextPrint(uint64_t p0, uint64_t p1, float p2, float p3)
+static void icall_TextPrint(uint64_t p0, uint64_t p1, float p2, float p3)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[4];
@@ -2646,7 +2646,7 @@ static void icall_JtextPrint(uint64_t p0, uint64_t p1, float p2, float p3)
         return;
 }
 
-static void icall_JtextPrintx(uint64_t p0, uint64_t p1, const char* p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, float p7, float p8)
+static void icall_TextPrintx(uint64_t p0, uint64_t p1, const char* p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, float p7, float p8)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[9];
@@ -2778,7 +2778,7 @@ static void icall_ImageDraw1F(uint64_t p0, uint64_t p1, float p2, float p3, floa
         return;
 }
 
-static void icall_JtextPrintf(uint64_t p0, uint64_t p1, const char* p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, float p7, float p8)
+static void icall_TextPrintf(uint64_t p0, uint64_t p1, const char* p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, float p7, float p8)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[9];
@@ -2799,7 +2799,7 @@ static void icall_JtextPrintf(uint64_t p0, uint64_t p1, const char* p2, uint32_t
         return;
 }
 
-static void icall_JtextPrintfScaled(uint64_t p0, uint64_t p1, const char* p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, float p7, float p8, float p9)
+static void icall_TextPrintfScaled(uint64_t p0, uint64_t p1, const char* p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6, float p7, float p8, float p9)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[10];
@@ -2849,7 +2849,7 @@ static int32_t icall_TextGetHeight(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static void icall_JtextCacheClear(void)
+static void icall_TextCacheClear(void)
 {
         sloth_status_t st = SLOTH_OK;
         (void)sloth_api_call("sloth_r2d_text_cache_clear", NULL, 0, &st);
@@ -2860,7 +2860,7 @@ static void icall_JtextCacheClear(void)
         return;
 }
 
-static void icall_JtextCacheSetLimit(int32_t p0)
+static void icall_TextCacheSetLimit(int32_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -2873,7 +2873,7 @@ static void icall_JtextCacheSetLimit(int32_t p0)
         return;
 }
 
-static int32_t icall_JtextCacheGetCount(void)
+static int32_t icall_TextCacheGetCount(void)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -2885,7 +2885,7 @@ static int32_t icall_JtextCacheGetCount(void)
         return (int32_t)r.as.i32;
 }
 
-static void icall_JtextCacheSweep(int32_t p0)
+static void icall_TextCacheSweep(int32_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -2898,7 +2898,7 @@ static void icall_JtextCacheSweep(int32_t p0)
         return;
 }
 
-static uint64_t icall_JtextMeasurex(uint64_t p0, uint64_t p1, const char* p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6)
+static uint64_t icall_TextMeasurex(uint64_t p0, uint64_t p1, const char* p2, uint32_t p3, uint32_t p4, uint32_t p5, uint32_t p6)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -4066,7 +4066,7 @@ static void icall_R3dDrawTex2d(uint64_t p0, uint64_t p1, float p2, float p3, flo
         return;
 }
 
-static void icall_SlothR3dDrawUiTexture(uint64_t p0, uint64_t p1, const char* p2, float p3, float p4, float p5, float p6, float p7, float p8)
+static void icall_R3dRendererDrawUiTexture(uint64_t p0, uint64_t p1, const char* p2, float p3, float p4, float p5, float p6, float p7, float p8)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[9];
@@ -5297,7 +5297,7 @@ static void icall_R3dDrawMeshLitColor(uint64_t p0, uint64_t p1, const void* p2, 
         return;
 }
 
-static float icall_SlothR3dFovRayDist(const void* p0, int32_t p1, float p2, float p3, float p4, float p5)
+static float icall_R3dRendererFovRayDist(const void* p0, int32_t p1, float p2, float p3, float p4, float p5)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -5316,7 +5316,7 @@ static float icall_SlothR3dFovRayDist(const void* p0, int32_t p1, float p2, floa
         return (float)r.as.f64;
 }
 
-static uint64_t icall_SlothR3dFovComputeRadii(const void* p0, int32_t p1, float p2, float p3, float p4, float p5, float p6, int32_t p7)
+static uint64_t icall_R3dRendererFovComputeRadii(const void* p0, int32_t p1, float p2, float p3, float p4, float p5, float p6, int32_t p7)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -5337,7 +5337,7 @@ static uint64_t icall_SlothR3dFovComputeRadii(const void* p0, int32_t p1, float 
         return (uint64_t)r.as.handle;
 }
 
-static void icall_SlothR3dFovDraw(uint64_t p0, float p1, float p2, float p3, const void* p4, int32_t p5, float p6, float p7)
+static void icall_R3dRendererFovDraw(uint64_t p0, float p1, float p2, float p3, const void* p4, int32_t p5, float p6, float p7)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[8];
@@ -5357,7 +5357,7 @@ static void icall_SlothR3dFovDraw(uint64_t p0, float p1, float p2, float p3, con
         return;
 }
 
-static void icall_SlothR2dFovDraw2d(uint64_t p0, float p1, float p2, const void* p3, int32_t p4, float p5, float p6)
+static void icall_R2dRendererFovDraw2d(uint64_t p0, float p1, float p2, const void* p3, int32_t p4, float p5, float p6)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[7];
@@ -6297,7 +6297,7 @@ static uint64_t icall_Collision2dfSweptObb(int64_t p0, int64_t p1, int64_t p2, i
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothMathTilemapSweepX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, const void* p5, int32_t p6, int32_t p7)
+static uint64_t icall_TilemapSweepX(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, const void* p5, int32_t p6, int32_t p7)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -6318,7 +6318,7 @@ static uint64_t icall_SlothMathTilemapSweepX(int64_t p0, int64_t p1, int64_t p2,
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothMathTilemapSweepY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, const void* p6, int32_t p7, int32_t p8)
+static uint64_t icall_TilemapSweepY(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, const void* p6, int32_t p7, int32_t p8)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -6903,7 +6903,7 @@ static uint64_t icall_Gjk3dInitMesh(const void* p0, int32_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_JanimatorCreate(uint64_t p0)
+static uint64_t icall_AnimatorCreate(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -6917,7 +6917,7 @@ static uint64_t icall_JanimatorCreate(uint64_t p0)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_JanimatorDestroy(uint64_t p0)
+static void icall_AnimatorDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -6930,7 +6930,7 @@ static void icall_JanimatorDestroy(uint64_t p0)
         return;
 }
 
-static void icall_JanimatorSetFloat(uint64_t p0, const char* p1, float p2)
+static void icall_AnimatorSetFloat(uint64_t p0, const char* p1, float p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -6945,7 +6945,7 @@ static void icall_JanimatorSetFloat(uint64_t p0, const char* p1, float p2)
         return;
 }
 
-static void icall_JanimatorSetInt(uint64_t p0, const char* p1, int32_t p2)
+static void icall_AnimatorSetInt(uint64_t p0, const char* p1, int32_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -6960,7 +6960,7 @@ static void icall_JanimatorSetInt(uint64_t p0, const char* p1, int32_t p2)
         return;
 }
 
-static void icall_JanimatorSetBool(uint64_t p0, const char* p1, int32_t p2)
+static void icall_AnimatorSetBool(uint64_t p0, const char* p1, int32_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -6975,7 +6975,7 @@ static void icall_JanimatorSetBool(uint64_t p0, const char* p1, int32_t p2)
         return;
 }
 
-static void icall_JanimatorSetTrigger(uint64_t p0, const char* p1)
+static void icall_AnimatorSetTrigger(uint64_t p0, const char* p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -6989,7 +6989,7 @@ static void icall_JanimatorSetTrigger(uint64_t p0, const char* p1)
         return;
 }
 
-static float icall_JanimatorGetFloat(uint64_t p0, const char* p1)
+static float icall_AnimatorGetFloat(uint64_t p0, const char* p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -7004,7 +7004,7 @@ static float icall_JanimatorGetFloat(uint64_t p0, const char* p1)
         return (float)r.as.f64;
 }
 
-static int32_t icall_JanimatorGetInt(uint64_t p0, const char* p1)
+static int32_t icall_AnimatorGetInt(uint64_t p0, const char* p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -7019,7 +7019,7 @@ static int32_t icall_JanimatorGetInt(uint64_t p0, const char* p1)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_JanimatorGetBool(uint64_t p0, const char* p1)
+static int32_t icall_AnimatorGetBool(uint64_t p0, const char* p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -7034,7 +7034,7 @@ static int32_t icall_JanimatorGetBool(uint64_t p0, const char* p1)
         return (int32_t)r.as.b;
 }
 
-static void icall_JanimatorAddState(uint64_t p0, const char* p1)
+static void icall_AnimatorAddState(uint64_t p0, const char* p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -7048,7 +7048,7 @@ static void icall_JanimatorAddState(uint64_t p0, const char* p1)
         return;
 }
 
-static void icall_JanimatorSetDefaultState(uint64_t p0, const char* p1)
+static void icall_AnimatorSetDefaultState(uint64_t p0, const char* p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -7062,7 +7062,7 @@ static void icall_JanimatorSetDefaultState(uint64_t p0, const char* p1)
         return;
 }
 
-static void icall_JanimatorStateAddClip(uint64_t p0, const char* p1, const char* p2, float p3, float p4, float p5, float p6, float p7)
+static void icall_AnimatorStateAddClip(uint64_t p0, const char* p1, const char* p2, float p3, float p4, float p5, float p6, float p7)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[8];
@@ -7082,7 +7082,7 @@ static void icall_JanimatorStateAddClip(uint64_t p0, const char* p1, const char*
         return;
 }
 
-static void icall_JanimatorStateAddColor(uint64_t p0, const char* p1, float p2, int32_t p3, int32_t p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8)
+static void icall_AnimatorStateAddColor(uint64_t p0, const char* p1, float p2, int32_t p3, int32_t p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[9];
@@ -7103,7 +7103,7 @@ static void icall_JanimatorStateAddColor(uint64_t p0, const char* p1, float p2, 
         return;
 }
 
-static void icall_JanimatorStateSetLoop(uint64_t p0, const char* p1, int32_t p2)
+static void icall_AnimatorStateSetLoop(uint64_t p0, const char* p1, int32_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -7118,7 +7118,7 @@ static void icall_JanimatorStateSetLoop(uint64_t p0, const char* p1, int32_t p2)
         return;
 }
 
-static void icall_JanimatorStateSetSpeed(uint64_t p0, const char* p1, float p2)
+static void icall_AnimatorStateSetSpeed(uint64_t p0, const char* p1, float p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -7133,7 +7133,7 @@ static void icall_JanimatorStateSetSpeed(uint64_t p0, const char* p1, float p2)
         return;
 }
 
-static void icall_JanimatorStateSetBlend(uint64_t p0, const char* p1, const char* p2)
+static void icall_AnimatorStateSetBlend(uint64_t p0, const char* p1, const char* p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -7148,7 +7148,7 @@ static void icall_JanimatorStateSetBlend(uint64_t p0, const char* p1, const char
         return;
 }
 
-static void icall_JanimatorStateAddMotion(uint64_t p0, const char* p1, const char* p2, float p3, float p4, float p5, float p6, float p7, float p8)
+static void icall_AnimatorStateAddMotion(uint64_t p0, const char* p1, const char* p2, float p3, float p4, float p5, float p6, float p7, float p8)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[9];
@@ -7169,7 +7169,7 @@ static void icall_JanimatorStateAddMotion(uint64_t p0, const char* p1, const cha
         return;
 }
 
-static int32_t icall_JanimatorAddTransition(uint64_t p0, const char* p1, const char* p2)
+static int32_t icall_AnimatorAddTransition(uint64_t p0, const char* p1, const char* p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -7185,7 +7185,7 @@ static int32_t icall_JanimatorAddTransition(uint64_t p0, const char* p1, const c
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_JanimatorAddAnyTransition(uint64_t p0, const char* p1)
+static int32_t icall_AnimatorAddAnyTransition(uint64_t p0, const char* p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -7200,7 +7200,7 @@ static int32_t icall_JanimatorAddAnyTransition(uint64_t p0, const char* p1)
         return (int32_t)r.as.i32;
 }
 
-static void icall_JanimatorTransitionAddCond(uint64_t p0, int32_t p1, const char* p2, int32_t p3, float p4)
+static void icall_AnimatorTransitionAddCond(uint64_t p0, int32_t p1, const char* p2, int32_t p3, float p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[5];
@@ -7217,7 +7217,7 @@ static void icall_JanimatorTransitionAddCond(uint64_t p0, int32_t p1, const char
         return;
 }
 
-static void icall_JanimatorTransitionSetExitTime(uint64_t p0, int32_t p1, float p2)
+static void icall_AnimatorTransitionSetExitTime(uint64_t p0, int32_t p1, float p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -7232,7 +7232,7 @@ static void icall_JanimatorTransitionSetExitTime(uint64_t p0, int32_t p1, float 
         return;
 }
 
-static void icall_JanimatorUpdate(uint64_t p0, float p1)
+static void icall_AnimatorUpdate(uint64_t p0, float p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -7246,7 +7246,7 @@ static void icall_JanimatorUpdate(uint64_t p0, float p1)
         return;
 }
 
-static void icall_JanimatorDraw(uint64_t p0, float p1, float p2)
+static void icall_AnimatorDraw(uint64_t p0, float p1, float p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -7261,7 +7261,7 @@ static void icall_JanimatorDraw(uint64_t p0, float p1, float p2)
         return;
 }
 
-static void icall_JanimatorSetFlipH(uint64_t p0, int32_t p1)
+static void icall_AnimatorSetFlipH(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -7275,7 +7275,7 @@ static void icall_JanimatorSetFlipH(uint64_t p0, int32_t p1)
         return;
 }
 
-static const char* icall_JanimatorCurrentState(uint64_t p0)
+static const char* icall_AnimatorCurrentState(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -7289,7 +7289,7 @@ static const char* icall_JanimatorCurrentState(uint64_t p0)
         return (const char*)r.as.str;
 }
 
-static uint64_t icall_JspineAssetLoad(uint64_t p0, const char* p1, const char* p2, float p3)
+static uint64_t icall_SpineAssetLoad(uint64_t p0, const char* p1, const char* p2, float p3)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -7306,7 +7306,7 @@ static uint64_t icall_JspineAssetLoad(uint64_t p0, const char* p1, const char* p
         return (uint64_t)r.as.handle;
 }
 
-static void icall_JspineAssetFree(uint64_t p0)
+static void icall_SpineAssetFree(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -7319,7 +7319,7 @@ static void icall_JspineAssetFree(uint64_t p0)
         return;
 }
 
-static int32_t icall_JspineAssetAnimationCount(uint64_t p0)
+static int32_t icall_SpineAssetAnimationCount(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -7333,7 +7333,7 @@ static int32_t icall_JspineAssetAnimationCount(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static float icall_JspineAssetAnimationDuration(uint64_t p0, int32_t p1)
+static float icall_SpineAssetAnimationDuration(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -7348,7 +7348,7 @@ static float icall_JspineAssetAnimationDuration(uint64_t p0, int32_t p1)
         return (float)r.as.f64;
 }
 
-static int32_t icall_JspineInstanceInit(uint64_t p0, uint64_t p1)
+static int32_t icall_SpineInstanceInit(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -7363,7 +7363,7 @@ static int32_t icall_JspineInstanceInit(uint64_t p0, uint64_t p1)
         return (int32_t)r.as.b;
 }
 
-static void icall_JspineInstanceFree(uint64_t p0)
+static void icall_SpineInstanceFree(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -7376,7 +7376,7 @@ static void icall_JspineInstanceFree(uint64_t p0)
         return;
 }
 
-static void icall_JspineInstanceReset(uint64_t p0)
+static void icall_SpineInstanceReset(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -7389,7 +7389,7 @@ static void icall_JspineInstanceReset(uint64_t p0)
         return;
 }
 
-static int32_t icall_JspineInstanceSetAnimation(uint64_t p0, int32_t p1, const char* p2, int32_t p3)
+static int32_t icall_SpineInstanceSetAnimation(uint64_t p0, int32_t p1, const char* p2, int32_t p3)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -7406,7 +7406,7 @@ static int32_t icall_JspineInstanceSetAnimation(uint64_t p0, int32_t p1, const c
         return (int32_t)r.as.b;
 }
 
-static int32_t icall_JspineInstanceAddAnimation(uint64_t p0, int32_t p1, const char* p2, int32_t p3, float p4)
+static int32_t icall_SpineInstanceAddAnimation(uint64_t p0, int32_t p1, const char* p2, int32_t p3, float p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -7424,7 +7424,7 @@ static int32_t icall_JspineInstanceAddAnimation(uint64_t p0, int32_t p1, const c
         return (int32_t)r.as.b;
 }
 
-static void icall_JspineInstanceUpdate(uint64_t p0, float p1)
+static void icall_SpineInstanceUpdate(uint64_t p0, float p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -7438,7 +7438,7 @@ static void icall_JspineInstanceUpdate(uint64_t p0, float p1)
         return;
 }
 
-static void icall_JspineInstanceSync(uint64_t p0)
+static void icall_SpineInstanceSync(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -7451,7 +7451,7 @@ static void icall_JspineInstanceSync(uint64_t p0)
         return;
 }
 
-static void icall_JspineInstanceDraw(uint64_t p0, uint64_t p1)
+static void icall_SpineInstanceDraw(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -7465,7 +7465,7 @@ static void icall_JspineInstanceDraw(uint64_t p0, uint64_t p1)
         return;
 }
 
-static void icall_JspineInstanceSetPosition(uint64_t p0, float p1, float p2)
+static void icall_SpineInstanceSetPosition(uint64_t p0, float p1, float p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -7480,7 +7480,7 @@ static void icall_JspineInstanceSetPosition(uint64_t p0, float p1, float p2)
         return;
 }
 
-static void icall_JspineInstanceSetScale(uint64_t p0, float p1, float p2)
+static void icall_SpineInstanceSetScale(uint64_t p0, float p1, float p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -7495,7 +7495,7 @@ static void icall_JspineInstanceSetScale(uint64_t p0, float p1, float p2)
         return;
 }
 
-static void icall_JspineInstanceSetRotation(uint64_t p0, float p1)
+static void icall_SpineInstanceSetRotation(uint64_t p0, float p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -7509,7 +7509,7 @@ static void icall_JspineInstanceSetRotation(uint64_t p0, float p1)
         return;
 }
 
-static void icall_JspineInstanceSetFlipX(uint64_t p0, int32_t p1)
+static void icall_SpineInstanceSetFlipX(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -7523,7 +7523,7 @@ static void icall_JspineInstanceSetFlipX(uint64_t p0, int32_t p1)
         return;
 }
 
-static void icall_JspineInstanceSetAlpha(uint64_t p0, float p1)
+static void icall_SpineInstanceSetAlpha(uint64_t p0, float p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -7537,7 +7537,7 @@ static void icall_JspineInstanceSetAlpha(uint64_t p0, float p1)
         return;
 }
 
-static void icall_JspineInstanceSetTint(uint64_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4)
+static void icall_SpineInstanceSetTint(uint64_t p0, uint32_t p1, uint32_t p2, uint32_t p3, uint32_t p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[5];
@@ -7554,7 +7554,7 @@ static void icall_JspineInstanceSetTint(uint64_t p0, uint32_t p1, uint32_t p2, u
         return;
 }
 
-static uint64_t icall_JspineInstanceBounds(uint64_t p0)
+static uint64_t icall_SpineInstanceBounds(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -8358,7 +8358,7 @@ static void icall_ComboboxProcessEvent(uint64_t p0, uint64_t p1)
         return;
 }
 
-static uint64_t icall_JlayoutGridCreate(float p0, float p1, float p2, float p3, int32_t p4, const void* p5, float p6)
+static uint64_t icall_LayoutGridCreate(float p0, float p1, float p2, float p3, int32_t p4, const void* p5, float p6)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -8378,7 +8378,7 @@ static uint64_t icall_JlayoutGridCreate(float p0, float p1, float p2, float p3, 
         return (uint64_t)r.as.handle;
 }
 
-static void icall_JlayoutGridDestroy(uint64_t p0)
+static void icall_LayoutGridDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -8391,7 +8391,7 @@ static void icall_JlayoutGridDestroy(uint64_t p0)
         return;
 }
 
-static void icall_JlayoutGridNextRow(uint64_t p0)
+static void icall_LayoutGridNextRow(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -8404,7 +8404,7 @@ static void icall_JlayoutGridNextRow(uint64_t p0)
         return;
 }
 
-static void icall_JlayoutGridSetRow(uint64_t p0, int32_t p1)
+static void icall_LayoutGridSetRow(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -8418,7 +8418,7 @@ static void icall_JlayoutGridSetRow(uint64_t p0, int32_t p1)
         return;
 }
 
-static uint64_t icall_JlayoutGridCell(uint64_t p0, int32_t p1)
+static uint64_t icall_LayoutGridCell(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -8433,7 +8433,7 @@ static uint64_t icall_JlayoutGridCell(uint64_t p0, int32_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_JlayoutGridLabel(uint64_t p0, uint64_t p1, uint64_t p2, const char* p3, int32_t p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8, int32_t p9)
+static uint64_t icall_LayoutGridLabel(uint64_t p0, uint64_t p1, uint64_t p2, const char* p3, int32_t p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8, int32_t p9)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -8456,7 +8456,7 @@ static uint64_t icall_JlayoutGridLabel(uint64_t p0, uint64_t p1, uint64_t p2, co
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_JlayoutGridButtonRow(uint64_t p0, uint64_t p1, uint64_t p2, const char* p3, int32_t p4)
+static uint64_t icall_LayoutGridButtonRow(uint64_t p0, uint64_t p1, uint64_t p2, const char* p3, int32_t p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10229,7 +10229,7 @@ static void icall_TooltipProcessEvent(uint64_t p0, uint64_t p1)
         return;
 }
 
-static void icall_JuiProcessEvent(uint64_t p0, uint64_t p1)
+static void icall_UiProcessEvent(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -10243,7 +10243,7 @@ static void icall_JuiProcessEvent(uint64_t p0, uint64_t p1)
         return;
 }
 
-static uint64_t icall_JuiCtxCreate(uint64_t p0, uint64_t p1)
+static uint64_t icall_UiCtxCreate(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10258,7 +10258,7 @@ static uint64_t icall_JuiCtxCreate(uint64_t p0, uint64_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_JuiCtxDestroy(uint64_t p0)
+static void icall_UiCtxDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -10271,7 +10271,7 @@ static void icall_JuiCtxDestroy(uint64_t p0)
         return;
 }
 
-static void icall_JuiBegin(uint64_t p0)
+static void icall_UiBegin(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -10284,7 +10284,7 @@ static void icall_JuiBegin(uint64_t p0)
         return;
 }
 
-static void icall_JuiEnd(uint64_t p0)
+static void icall_UiEnd(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -10297,7 +10297,7 @@ static void icall_JuiEnd(uint64_t p0)
         return;
 }
 
-static void icall_JuiInputMotion(uint64_t p0, float p1, float p2)
+static void icall_UiInputMotion(uint64_t p0, float p1, float p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -10312,7 +10312,7 @@ static void icall_JuiInputMotion(uint64_t p0, float p1, float p2)
         return;
 }
 
-static void icall_JuiInputDown(uint64_t p0, int32_t p1)
+static void icall_UiInputDown(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -10326,7 +10326,7 @@ static void icall_JuiInputDown(uint64_t p0, int32_t p1)
         return;
 }
 
-static void icall_JuiInputUp(uint64_t p0, int32_t p1)
+static void icall_UiInputUp(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -10340,7 +10340,7 @@ static void icall_JuiInputUp(uint64_t p0, int32_t p1)
         return;
 }
 
-static void icall_JuiInputWheel(uint64_t p0, float p1)
+static void icall_UiInputWheel(uint64_t p0, float p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -10354,7 +10354,7 @@ static void icall_JuiInputWheel(uint64_t p0, float p1)
         return;
 }
 
-static void icall_JuiInputKey(uint64_t p0, int32_t p1, int32_t p2)
+static void icall_UiInputKey(uint64_t p0, int32_t p1, int32_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -10369,7 +10369,7 @@ static void icall_JuiInputKey(uint64_t p0, int32_t p1, int32_t p2)
         return;
 }
 
-static uint64_t icall_JuiGetMouse(uint64_t p0)
+static uint64_t icall_UiGetMouse(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10383,7 +10383,7 @@ static uint64_t icall_JuiGetMouse(uint64_t p0)
         return (uint64_t)r.as.handle;
 }
 
-static int32_t icall_JuiIsDown(uint64_t p0)
+static int32_t icall_UiIsDown(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10397,7 +10397,7 @@ static int32_t icall_JuiIsDown(uint64_t p0)
         return (int32_t)r.as.b;
 }
 
-static int32_t icall_JuiIsPressed(uint64_t p0)
+static int32_t icall_UiIsPressed(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10411,7 +10411,7 @@ static int32_t icall_JuiIsPressed(uint64_t p0)
         return (int32_t)r.as.b;
 }
 
-static int32_t icall_JuiIsReleased(uint64_t p0)
+static int32_t icall_UiIsReleased(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10425,7 +10425,7 @@ static int32_t icall_JuiIsReleased(uint64_t p0)
         return (int32_t)r.as.b;
 }
 
-static float icall_JuiTakeWheel(uint64_t p0)
+static float icall_UiTakeWheel(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10439,7 +10439,7 @@ static float icall_JuiTakeWheel(uint64_t p0)
         return (float)r.as.f64;
 }
 
-static int32_t icall_JuiIsShift(uint64_t p0)
+static int32_t icall_UiIsShift(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10453,7 +10453,7 @@ static int32_t icall_JuiIsShift(uint64_t p0)
         return (int32_t)r.as.b;
 }
 
-static int32_t icall_JuiIsCtrl(uint64_t p0)
+static int32_t icall_UiIsCtrl(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10467,7 +10467,7 @@ static int32_t icall_JuiIsCtrl(uint64_t p0)
         return (int32_t)r.as.b;
 }
 
-static void icall_JuiPushClip(uint64_t p0, float p1, float p2, float p3, float p4)
+static void icall_UiPushClip(uint64_t p0, float p1, float p2, float p3, float p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[5];
@@ -10484,7 +10484,7 @@ static void icall_JuiPushClip(uint64_t p0, float p1, float p2, float p3, float p
         return;
 }
 
-static void icall_JuiPopClip(uint64_t p0)
+static void icall_UiPopClip(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -10497,7 +10497,7 @@ static void icall_JuiPopClip(uint64_t p0)
         return;
 }
 
-static void icall_JuiResetClip(uint64_t p0)
+static void icall_UiResetClip(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -10510,7 +10510,7 @@ static void icall_JuiResetClip(uint64_t p0)
         return;
 }
 
-static int32_t icall_JuiHit(uint64_t p0, float p1, float p2, float p3, float p4)
+static int32_t icall_UiHit(uint64_t p0, float p1, float p2, float p3, float p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10528,7 +10528,7 @@ static int32_t icall_JuiHit(uint64_t p0, float p1, float p2, float p3, float p4)
         return (int32_t)r.as.b;
 }
 
-static void icall_JuiFillRect(uint64_t p0, float p1, float p2, float p3, float p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8)
+static void icall_UiFillRect(uint64_t p0, float p1, float p2, float p3, float p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[9];
@@ -10549,7 +10549,7 @@ static void icall_JuiFillRect(uint64_t p0, float p1, float p2, float p3, float p
         return;
 }
 
-static void icall_JuiStrokeRect(uint64_t p0, float p1, float p2, float p3, float p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8)
+static void icall_UiStrokeRect(uint64_t p0, float p1, float p2, float p3, float p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[9];
@@ -10570,7 +10570,7 @@ static void icall_JuiStrokeRect(uint64_t p0, float p1, float p2, float p3, float
         return;
 }
 
-static void icall_JuiLine(uint64_t p0, float p1, float p2, float p3, float p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8)
+static void icall_UiLine(uint64_t p0, float p1, float p2, float p3, float p4, uint32_t p5, uint32_t p6, uint32_t p7, uint32_t p8)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[9];
@@ -10591,7 +10591,7 @@ static void icall_JuiLine(uint64_t p0, float p1, float p2, float p3, float p4, u
         return;
 }
 
-static int32_t icall_JuiText(uint64_t p0, float p1, float p2, const char* p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7)
+static int32_t icall_UiText(uint64_t p0, float p1, float p2, const char* p3, uint32_t p4, uint32_t p5, uint32_t p6, uint32_t p7)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10612,7 +10612,7 @@ static int32_t icall_JuiText(uint64_t p0, float p1, float p2, const char* p3, ui
         return (int32_t)r.as.i32;
 }
 
-static uint64_t icall_JuiTextMeasure(uint64_t p0, const char* p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5)
+static uint64_t icall_UiTextMeasure(uint64_t p0, const char* p1, uint32_t p2, uint32_t p3, uint32_t p4, uint32_t p5)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10631,7 +10631,7 @@ static uint64_t icall_JuiTextMeasure(uint64_t p0, const char* p1, uint32_t p2, u
         return (uint64_t)r.as.handle;
 }
 
-static int32_t icall_JuiTextCentered(uint64_t p0, float p1, float p2, float p3, float p4, const char* p5, uint32_t p6, uint32_t p7, uint32_t p8, uint32_t p9)
+static int32_t icall_UiTextCentered(uint64_t p0, float p1, float p2, float p3, float p4, const char* p5, uint32_t p6, uint32_t p7, uint32_t p8, uint32_t p9)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10654,7 +10654,7 @@ static int32_t icall_JuiTextCentered(uint64_t p0, float p1, float p2, float p3, 
         return (int32_t)r.as.i32;
 }
 
-static void icall_JuiPanelBegin(uint64_t p0, float p1, float p2, float p3, float p4, const char* p5)
+static void icall_UiPanelBegin(uint64_t p0, float p1, float p2, float p3, float p4, const char* p5)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[6];
@@ -10672,7 +10672,7 @@ static void icall_JuiPanelBegin(uint64_t p0, float p1, float p2, float p3, float
         return;
 }
 
-static void icall_JuiPanelEnd(uint64_t p0)
+static void icall_UiPanelEnd(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -10685,7 +10685,7 @@ static void icall_JuiPanelEnd(uint64_t p0)
         return;
 }
 
-static void icall_JuiPanelFrame(uint64_t p0, float p1, float p2, float p3, float p4)
+static void icall_UiPanelFrame(uint64_t p0, float p1, float p2, float p3, float p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[5];
@@ -10702,7 +10702,7 @@ static void icall_JuiPanelFrame(uint64_t p0, float p1, float p2, float p3, float
         return;
 }
 
-static float icall_JuiScrollBegin(uint64_t p0, int32_t p1, float p2, float p3, float p4, float p5, float p6)
+static float icall_UiScrollBegin(uint64_t p0, int32_t p1, float p2, float p3, float p4, float p5, float p6)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10722,7 +10722,7 @@ static float icall_JuiScrollBegin(uint64_t p0, int32_t p1, float p2, float p3, f
         return (float)r.as.f64;
 }
 
-static void icall_JuiScrollEnd(uint64_t p0)
+static void icall_UiScrollEnd(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -10735,7 +10735,7 @@ static void icall_JuiScrollEnd(uint64_t p0)
         return;
 }
 
-static void icall_JuiScrollbar(uint64_t p0, float p1, float p2, float p3, float p4, float p5, float p6)
+static void icall_UiScrollbar(uint64_t p0, float p1, float p2, float p3, float p4, float p5, float p6)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[7];
@@ -10754,7 +10754,7 @@ static void icall_JuiScrollbar(uint64_t p0, float p1, float p2, float p3, float 
         return;
 }
 
-static void icall_JuiScrollSetOffset(uint64_t p0, int32_t p1, float p2, float p3, float p4)
+static void icall_UiScrollSetOffset(uint64_t p0, int32_t p1, float p2, float p3, float p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[5];
@@ -10771,7 +10771,7 @@ static void icall_JuiScrollSetOffset(uint64_t p0, int32_t p1, float p2, float p3
         return;
 }
 
-static int32_t icall_JuiButton(uint64_t p0, int32_t p1, float p2, float p3, float p4, float p5, const char* p6)
+static int32_t icall_UiButton(uint64_t p0, int32_t p1, float p2, float p3, float p4, float p5, const char* p6)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10791,7 +10791,7 @@ static int32_t icall_JuiButton(uint64_t p0, int32_t p1, float p2, float p3, floa
         return (int32_t)r.as.b;
 }
 
-static uint64_t icall_JuiCheckbox(uint64_t p0, int32_t p1, float p2, float p3, float p4, float p5, int32_t p6, const char* p7)
+static uint64_t icall_UiCheckbox(uint64_t p0, int32_t p1, float p2, float p3, float p4, float p5, int32_t p6, const char* p7)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10812,7 +10812,7 @@ static uint64_t icall_JuiCheckbox(uint64_t p0, int32_t p1, float p2, float p3, f
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_JuiSlider(uint64_t p0, int32_t p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8)
+static uint64_t icall_UiSlider(uint64_t p0, int32_t p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10834,7 +10834,7 @@ static uint64_t icall_JuiSlider(uint64_t p0, int32_t p1, float p2, float p3, flo
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_JtilemapLoadFileJson(const char* p0)
+static uint64_t icall_TilemapLoadFileJson(const char* p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10848,7 +10848,7 @@ static uint64_t icall_JtilemapLoadFileJson(const char* p0)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_JtilemapDestroy(uint64_t p0)
+static void icall_TilemapDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -10861,7 +10861,7 @@ static void icall_JtilemapDestroy(uint64_t p0)
         return;
 }
 
-static int32_t icall_JtilemapGetWidth(uint64_t p0)
+static int32_t icall_TilemapGetWidth(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10875,7 +10875,7 @@ static int32_t icall_JtilemapGetWidth(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_JtilemapGetHeight(uint64_t p0)
+static int32_t icall_TilemapGetHeight(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10889,7 +10889,7 @@ static int32_t icall_JtilemapGetHeight(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_JtilemapGetTilewidth(uint64_t p0)
+static int32_t icall_TilemapGetTilewidth(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10903,7 +10903,7 @@ static int32_t icall_JtilemapGetTilewidth(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_JtilemapGetTileheight(uint64_t p0)
+static int32_t icall_TilemapGetTileheight(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10917,7 +10917,7 @@ static int32_t icall_JtilemapGetTileheight(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static uint64_t icall_JtilemapResolveGid(uint64_t p0, int32_t p1)
+static uint64_t icall_TilemapResolveGid(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10932,7 +10932,7 @@ static uint64_t icall_JtilemapResolveGid(uint64_t p0, int32_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static const char* icall_JtilemapGetTileImage(uint64_t p0, int32_t p1)
+static const char* icall_TilemapGetTileImage(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10947,7 +10947,7 @@ static const char* icall_JtilemapGetTileImage(uint64_t p0, int32_t p1)
         return (const char*)r.as.str;
 }
 
-static uint64_t icall_JtilemapGetTileDefSize(uint64_t p0, int32_t p1)
+static uint64_t icall_TilemapGetTileDefSize(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10962,7 +10962,7 @@ static uint64_t icall_JtilemapGetTileDefSize(uint64_t p0, int32_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_JtilemapGetTileUv(uint64_t p0, int32_t p1, uint32_t p2, int32_t p3)
+static uint64_t icall_TilemapGetTileUv(uint64_t p0, int32_t p1, uint32_t p2, int32_t p3)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10979,7 +10979,7 @@ static uint64_t icall_JtilemapGetTileUv(uint64_t p0, int32_t p1, uint32_t p2, in
         return (uint64_t)r.as.handle;
 }
 
-static int32_t icall_JtilemapGetAnimTileid(uint64_t p0, int32_t p1, uint32_t p2)
+static int32_t icall_TilemapGetAnimTileid(uint64_t p0, int32_t p1, uint32_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -10995,7 +10995,7 @@ static int32_t icall_JtilemapGetAnimTileid(uint64_t p0, int32_t p1, uint32_t p2)
         return (int32_t)r.as.i32;
 }
 
-static uint64_t icall_JtilemapFindTileLayer(uint64_t p0, const char* p1)
+static uint64_t icall_TilemapFindTileLayer(uint64_t p0, const char* p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -11010,7 +11010,7 @@ static uint64_t icall_JtilemapFindTileLayer(uint64_t p0, const char* p1)
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_JtilemapFindObjectLayer(uint64_t p0, const char* p1)
+static uint64_t icall_TilemapFindObjectLayer(uint64_t p0, const char* p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -11025,7 +11025,7 @@ static uint64_t icall_JtilemapFindObjectLayer(uint64_t p0, const char* p1)
         return (uint64_t)r.as.handle;
 }
 
-static int32_t icall_JtilemapGetTile(uint64_t p0, int32_t p1, int32_t p2)
+static int32_t icall_TilemapGetTile(uint64_t p0, int32_t p1, int32_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -11041,7 +11041,7 @@ static int32_t icall_JtilemapGetTile(uint64_t p0, int32_t p1, int32_t p2)
         return (int32_t)r.as.i32;
 }
 
-static uint64_t icall_JtilemapRenderCreate(uint64_t p0, const char* p1, const char* p2, const char* p3)
+static uint64_t icall_TilemapRenderCreate(uint64_t p0, const char* p1, const char* p2, const char* p3)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -11058,7 +11058,7 @@ static uint64_t icall_JtilemapRenderCreate(uint64_t p0, const char* p1, const ch
         return (uint64_t)r.as.handle;
 }
 
-static void icall_JtilemapRenderAll(uint64_t p0, uint64_t p1, float p2, float p3, uint32_t p4)
+static void icall_TilemapRenderAll(uint64_t p0, uint64_t p1, float p2, float p3, uint32_t p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[5];
@@ -11075,7 +11075,7 @@ static void icall_JtilemapRenderAll(uint64_t p0, uint64_t p1, float p2, float p3
         return;
 }
 
-static void icall_JtilemapRenderTiles(uint64_t p0, uint64_t p1, float p2, float p3, uint32_t p4)
+static void icall_TilemapRenderTiles(uint64_t p0, uint64_t p1, float p2, float p3, uint32_t p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[5];
@@ -11092,7 +11092,7 @@ static void icall_JtilemapRenderTiles(uint64_t p0, uint64_t p1, float p2, float 
         return;
 }
 
-static void icall_JtilemapRenderSetTilePx(uint64_t p0, float p1)
+static void icall_TilemapRenderSetTilePx(uint64_t p0, float p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -11106,7 +11106,7 @@ static void icall_JtilemapRenderSetTilePx(uint64_t p0, float p1)
         return;
 }
 
-static int32_t icall_JtilemapRenderLayer(uint64_t p0, uint64_t p1, const char* p2, float p3, float p4, uint32_t p5)
+static int32_t icall_TilemapRenderLayer(uint64_t p0, uint64_t p1, const char* p2, float p3, float p4, uint32_t p5)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -11125,7 +11125,7 @@ static int32_t icall_JtilemapRenderLayer(uint64_t p0, uint64_t p1, const char* p
         return (int32_t)r.as.b;
 }
 
-static void icall_JtilemapRenderDestroy(uint64_t p0)
+static void icall_TilemapRenderDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -11918,7 +11918,7 @@ static int32_t icall_NetserverGetType(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static void icall_NetmessageFreeData(uint64_t p0)
+static void icall_NetMessageFreeData(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -12703,7 +12703,7 @@ static int32_t icall_SceneManagerGetCount(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static uint64_t icall_JparticleCfgDefault(void)
+static uint64_t icall_ParticleCfgDefault(void)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -12715,7 +12715,7 @@ static uint64_t icall_JparticleCfgDefault(void)
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_JparticleCreate(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, float p10, float p11, float p12, float p13, float p14, float p15, int32_t p16, float p17, int32_t p18, float p19)
+static uint64_t icall_ParticleCreate(float p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, float p10, float p11, float p12, float p13, float p14, float p15, int32_t p16, float p17, int32_t p18, float p19)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -12748,7 +12748,7 @@ static uint64_t icall_JparticleCreate(float p0, float p1, float p2, float p3, fl
         return (uint64_t)r.as.handle;
 }
 
-static void icall_JparticleDestroy(uint64_t p0)
+static void icall_ParticleDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -12761,7 +12761,7 @@ static void icall_JparticleDestroy(uint64_t p0)
         return;
 }
 
-static void icall_JparticleSetPosition(uint64_t p0, float p1, float p2)
+static void icall_ParticleSetPosition(uint64_t p0, float p1, float p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -12776,7 +12776,7 @@ static void icall_JparticleSetPosition(uint64_t p0, float p1, float p2)
         return;
 }
 
-static void icall_JparticleEmit(uint64_t p0)
+static void icall_ParticleEmit(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -12789,7 +12789,7 @@ static void icall_JparticleEmit(uint64_t p0)
         return;
 }
 
-static void icall_JparticleClear(uint64_t p0)
+static void icall_ParticleClear(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -12802,7 +12802,7 @@ static void icall_JparticleClear(uint64_t p0)
         return;
 }
 
-static void icall_JparticleUpdate(uint64_t p0, float p1)
+static void icall_ParticleUpdate(uint64_t p0, float p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -12816,7 +12816,7 @@ static void icall_JparticleUpdate(uint64_t p0, float p1)
         return;
 }
 
-static void icall_JparticleRender(uint64_t p0, uint64_t p1)
+static void icall_ParticleRender(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -12830,7 +12830,7 @@ static void icall_JparticleRender(uint64_t p0, uint64_t p1)
         return;
 }
 
-static int32_t icall_JparticleCount(uint64_t p0)
+static int32_t icall_ParticleCount(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -12844,7 +12844,7 @@ static int32_t icall_JparticleCount(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_JparticleIsActive(uint64_t p0)
+static int32_t icall_ParticleIsActive(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -12858,7 +12858,7 @@ static int32_t icall_JparticleIsActive(uint64_t p0)
         return (int32_t)r.as.b;
 }
 
-static uint64_t icall_JlightSysCreate(int32_t p0, int32_t p1)
+static uint64_t icall_LightSysCreate(int32_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -12873,7 +12873,7 @@ static uint64_t icall_JlightSysCreate(int32_t p0, int32_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_JlightSysDestroy(uint64_t p0)
+static void icall_LightSysDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -12886,7 +12886,7 @@ static void icall_JlightSysDestroy(uint64_t p0)
         return;
 }
 
-static void icall_JlightSysResize(uint64_t p0, int32_t p1, int32_t p2)
+static void icall_LightSysResize(uint64_t p0, int32_t p1, int32_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -12901,7 +12901,7 @@ static void icall_JlightSysResize(uint64_t p0, int32_t p1, int32_t p2)
         return;
 }
 
-static int32_t icall_JlightAdd(uint64_t p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
+static int32_t icall_LightAdd(uint64_t p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -12922,7 +12922,7 @@ static int32_t icall_JlightAdd(uint64_t p0, float p1, float p2, float p3, float 
         return (int32_t)r.as.i32;
 }
 
-static void icall_JlightRemove(uint64_t p0, int32_t p1)
+static void icall_LightRemove(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -12936,7 +12936,7 @@ static void icall_JlightRemove(uint64_t p0, int32_t p1)
         return;
 }
 
-static void icall_JlightSet(uint64_t p0, int32_t p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8)
+static void icall_LightSet(uint64_t p0, int32_t p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[9];
@@ -12957,7 +12957,7 @@ static void icall_JlightSet(uint64_t p0, int32_t p1, float p2, float p3, float p
         return;
 }
 
-static void icall_JlightClear(uint64_t p0)
+static void icall_LightClear(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -12970,7 +12970,7 @@ static void icall_JlightClear(uint64_t p0)
         return;
 }
 
-static int32_t icall_JlightAddOccluder(uint64_t p0, float p1, float p2, float p3, float p4)
+static int32_t icall_LightAddOccluder(uint64_t p0, float p1, float p2, float p3, float p4)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -12988,7 +12988,7 @@ static int32_t icall_JlightAddOccluder(uint64_t p0, float p1, float p2, float p3
         return (int32_t)r.as.i32;
 }
 
-static void icall_JlightClearOccluders(uint64_t p0)
+static void icall_LightClearOccluders(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -13001,7 +13001,7 @@ static void icall_JlightClearOccluders(uint64_t p0)
         return;
 }
 
-static void icall_JlightSetAmbient(uint64_t p0, uint32_t p1, uint32_t p2, uint32_t p3)
+static void icall_LightSetAmbient(uint64_t p0, uint32_t p1, uint32_t p2, uint32_t p3)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[4];
@@ -13017,7 +13017,7 @@ static void icall_JlightSetAmbient(uint64_t p0, uint32_t p1, uint32_t p2, uint32
         return;
 }
 
-static void icall_JlightRender(uint64_t p0, uint64_t p1)
+static void icall_LightRender(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -13435,7 +13435,7 @@ static void icall_Box2dDestroyJoint(uint64_t p0, uint64_t p1)
         return;
 }
 
-static int32_t icall_SlothCodecMsgpackPackInt(uint64_t p0, int32_t p1)
+static int32_t icall_MsgpackPackInt(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13450,7 +13450,7 @@ static int32_t icall_SlothCodecMsgpackPackInt(uint64_t p0, int32_t p1)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothCodecMsgpackPackInt64(uint64_t p0, int64_t p1)
+static int32_t icall_MsgpackPackInt64(uint64_t p0, int64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13465,7 +13465,7 @@ static int32_t icall_SlothCodecMsgpackPackInt64(uint64_t p0, int64_t p1)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothCodecMsgpackPackUint64(uint64_t p0, uint64_t p1)
+static int32_t icall_MsgpackPackUint64(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13480,7 +13480,7 @@ static int32_t icall_SlothCodecMsgpackPackUint64(uint64_t p0, uint64_t p1)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothCodecMsgpackPackNil(uint64_t p0)
+static int32_t icall_MsgpackPackNil(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13494,7 +13494,7 @@ static int32_t icall_SlothCodecMsgpackPackNil(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothCodecMsgpackPackArray(uint64_t p0, uint64_t p1)
+static int32_t icall_MsgpackPackArray(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13509,7 +13509,7 @@ static int32_t icall_SlothCodecMsgpackPackArray(uint64_t p0, uint64_t p1)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothCodecMsgpackPackStr(uint64_t p0, uint64_t p1)
+static int32_t icall_MsgpackPackStr(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13524,7 +13524,7 @@ static int32_t icall_SlothCodecMsgpackPackStr(uint64_t p0, uint64_t p1)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothCodecMsgpackPackStrBody(uint64_t p0, const char* p1, uint64_t p2)
+static int32_t icall_MsgpackPackStrBody(uint64_t p0, const char* p1, uint64_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13540,7 +13540,7 @@ static int32_t icall_SlothCodecMsgpackPackStrBody(uint64_t p0, const char* p1, u
         return (int32_t)r.as.i32;
 }
 
-static void icall_SlothCodecMsgpackUnpackedDestroy(uint64_t p0)
+static void icall_MsgpackUnpackedDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -13553,7 +13553,7 @@ static void icall_SlothCodecMsgpackUnpackedDestroy(uint64_t p0)
         return;
 }
 
-static uint64_t icall_SlothCodecMsgpackUnpackedData(uint64_t p0)
+static uint64_t icall_MsgpackUnpackedData(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13567,7 +13567,7 @@ static uint64_t icall_SlothCodecMsgpackUnpackedData(uint64_t p0)
         return (uint64_t)r.as.handle;
 }
 
-static int32_t icall_SlothCodecMsgpackObjectType(uint64_t p0)
+static int32_t icall_MsgpackObjectType(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13581,7 +13581,7 @@ static int32_t icall_SlothCodecMsgpackObjectType(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static uint32_t icall_SlothCodecMsgpackObjectArraySize(uint64_t p0)
+static uint32_t icall_MsgpackObjectArraySize(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13595,7 +13595,7 @@ static uint32_t icall_SlothCodecMsgpackObjectArraySize(uint64_t p0)
         return (uint32_t)r.as.u32;
 }
 
-static uint64_t icall_SlothCodecMsgpackObjectArrayAt(uint64_t p0, uint32_t p1)
+static uint64_t icall_MsgpackObjectArrayAt(uint64_t p0, uint32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13610,7 +13610,7 @@ static uint64_t icall_SlothCodecMsgpackObjectArrayAt(uint64_t p0, uint32_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static uint32_t icall_SlothCodecMsgpackObjectStrSize(uint64_t p0)
+static uint32_t icall_MsgpackObjectStrSize(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13624,7 +13624,7 @@ static uint32_t icall_SlothCodecMsgpackObjectStrSize(uint64_t p0)
         return (uint32_t)r.as.u32;
 }
 
-static uint64_t icall_SlothCodecMsgpackObjectU64(uint64_t p0)
+static uint64_t icall_MsgpackObjectU64(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13638,7 +13638,7 @@ static uint64_t icall_SlothCodecMsgpackObjectU64(uint64_t p0)
         return (uint64_t)r.as.u64;
 }
 
-static int64_t icall_SlothCodecMsgpackObjectI64(uint64_t p0)
+static int64_t icall_MsgpackObjectI64(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13652,7 +13652,7 @@ static int64_t icall_SlothCodecMsgpackObjectI64(uint64_t p0)
         return (int64_t)r.as.i64;
 }
 
-static int32_t icall_SlothCodecMsgpackObjectBoolean(uint64_t p0)
+static int32_t icall_MsgpackObjectBoolean(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13666,7 +13666,7 @@ static int32_t icall_SlothCodecMsgpackObjectBoolean(uint64_t p0)
         return (int32_t)r.as.b;
 }
 
-static double icall_SlothCodecMsgpackObjectF64(uint64_t p0)
+static double icall_MsgpackObjectF64(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13698,7 +13698,7 @@ static void icall_ImageDrawRect(uint64_t p0, uint64_t p1, float p2, float p3, fl
         return;
 }
 
-static void icall_SlothR3dMeshDestroyOne(uint64_t p0)
+static void icall_R3dRendererMeshDestroyOne(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -13711,7 +13711,7 @@ static void icall_SlothR3dMeshDestroyOne(uint64_t p0)
         return;
 }
 
-static void icall_SlothInputFeedKey(int32_t p0, int32_t p1)
+static void icall_InputStateFeedKey(int32_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -13725,7 +13725,7 @@ static void icall_SlothInputFeedKey(int32_t p0, int32_t p1)
         return;
 }
 
-static void icall_SlothInputFeedMouseMove(float p0, float p1)
+static void icall_InputStateFeedMouseMove(float p0, float p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -13739,7 +13739,7 @@ static void icall_SlothInputFeedMouseMove(float p0, float p1)
         return;
 }
 
-static void icall_SlothInputFeedMouseButton(int32_t p0, int32_t p1)
+static void icall_InputStateFeedMouseButton(int32_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -13753,7 +13753,7 @@ static void icall_SlothInputFeedMouseButton(int32_t p0, int32_t p1)
         return;
 }
 
-static void icall_SlothInputFeedWheel(float p0)
+static void icall_InputStateFeedWheel(float p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -13766,7 +13766,7 @@ static void icall_SlothInputFeedWheel(float p0)
         return;
 }
 
-static void icall_SlothInputEndFrame(void)
+static void icall_InputStateEndFrame(void)
 {
         sloth_status_t st = SLOTH_OK;
         (void)sloth_api_call("sloth_core_input_end_frame", NULL, 0, &st);
@@ -13777,7 +13777,7 @@ static void icall_SlothInputEndFrame(void)
         return;
 }
 
-static void icall_SlothInputReset(void)
+static void icall_InputStateReset(void)
 {
         sloth_status_t st = SLOTH_OK;
         (void)sloth_api_call("sloth_core_input_reset", NULL, 0, &st);
@@ -13788,7 +13788,7 @@ static void icall_SlothInputReset(void)
         return;
 }
 
-static int32_t icall_SlothInputIsKeyDown(int32_t p0)
+static int32_t icall_InputStateIsKeyDown(int32_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13802,7 +13802,7 @@ static int32_t icall_SlothInputIsKeyDown(int32_t p0)
         return (int32_t)r.as.b;
 }
 
-static int32_t icall_SlothInputIsMouseButtonDown(int32_t p0)
+static int32_t icall_InputStateIsMouseButtonDown(int32_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13816,7 +13816,7 @@ static int32_t icall_SlothInputIsMouseButtonDown(int32_t p0)
         return (int32_t)r.as.b;
 }
 
-static float icall_SlothInputGetMouseX(void)
+static float icall_InputStateGetMouseX(void)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13828,7 +13828,7 @@ static float icall_SlothInputGetMouseX(void)
         return (float)r.as.f64;
 }
 
-static float icall_SlothInputGetMouseY(void)
+static float icall_InputStateGetMouseY(void)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13840,7 +13840,7 @@ static float icall_SlothInputGetMouseY(void)
         return (float)r.as.f64;
 }
 
-static float icall_SlothInputGetWheel(void)
+static float icall_InputStateGetWheel(void)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13852,7 +13852,7 @@ static float icall_SlothInputGetWheel(void)
         return (float)r.as.f64;
 }
 
-static int32_t icall_SlothInputWasKeyPressed(int32_t p0)
+static int32_t icall_InputStateWasKeyPressed(int32_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13866,7 +13866,7 @@ static int32_t icall_SlothInputWasKeyPressed(int32_t p0)
         return (int32_t)r.as.b;
 }
 
-static int32_t icall_SlothInputWasKeyReleased(int32_t p0)
+static int32_t icall_InputStateWasKeyReleased(int32_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13880,7 +13880,7 @@ static int32_t icall_SlothInputWasKeyReleased(int32_t p0)
         return (int32_t)r.as.b;
 }
 
-static void icall_SlothGamepadPoll(void)
+static void icall_GamepadPoll(void)
 {
         sloth_status_t st = SLOTH_OK;
         (void)sloth_api_call("sloth_core_gamepad_poll", NULL, 0, &st);
@@ -13891,7 +13891,7 @@ static void icall_SlothGamepadPoll(void)
         return;
 }
 
-static int32_t icall_SlothGamepadCount(void)
+static int32_t icall_GamepadCount(void)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13903,7 +13903,7 @@ static int32_t icall_SlothGamepadCount(void)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothGamepadIsConnected(int32_t p0)
+static int32_t icall_GamepadIsConnected(int32_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13917,7 +13917,7 @@ static int32_t icall_SlothGamepadIsConnected(int32_t p0)
         return (int32_t)r.as.b;
 }
 
-static float icall_SlothGamepadGetAxis(int32_t p0, int32_t p1)
+static float icall_GamepadGetAxis(int32_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13932,7 +13932,7 @@ static float icall_SlothGamepadGetAxis(int32_t p0, int32_t p1)
         return (float)r.as.f64;
 }
 
-static int32_t icall_SlothGamepadGetButton(int32_t p0, int32_t p1)
+static int32_t icall_GamepadGetButton(int32_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -13947,7 +13947,7 @@ static int32_t icall_SlothGamepadGetButton(int32_t p0, int32_t p1)
         return (int32_t)r.as.b;
 }
 
-static void icall_SlothGamepadCloseAll(void)
+static void icall_GamepadCloseAll(void)
 {
         sloth_status_t st = SLOTH_OK;
         (void)sloth_api_call("sloth_core_gamepad_close_all", NULL, 0, &st);
@@ -14998,67 +14998,67 @@ static float icall_MathFtRadians(float p0)
         return (float)sloth_math_ft_radians(p0);
 }
 
-static int64_t icall_SlothMathFpMul(int64_t p0, int64_t p1)
+static int64_t icall_FixedMul(int64_t p0, int64_t p1)
 {
         return (int64_t)sloth_math_fp_mul(p0, p1);
 }
 
-static int64_t icall_SlothMathFpDiv(int64_t p0, int64_t p1)
+static int64_t icall_FixedDiv(int64_t p0, int64_t p1)
 {
         return (int64_t)sloth_math_fp_div(p0, p1);
 }
 
-static int64_t icall_SlothMathFpAbs(int64_t p0)
+static int64_t icall_FixedAbs(int64_t p0)
 {
         return (int64_t)sloth_math_fp_abs(p0);
 }
 
-static int64_t icall_SlothMathFpSqrt(int64_t p0)
+static int64_t icall_FixedSqrt(int64_t p0)
 {
         return (int64_t)sloth_math_fp_sqrt(p0);
 }
 
-static int64_t icall_SlothMathFpSin(int64_t p0)
+static int64_t icall_FixedSin(int64_t p0)
 {
         return (int64_t)sloth_math_fp_sin(p0);
 }
 
-static int64_t icall_SlothMathFpCos(int64_t p0)
+static int64_t icall_FixedCos(int64_t p0)
 {
         return (int64_t)sloth_math_fp_cos(p0);
 }
 
-static int64_t icall_SlothMathFpRound(int64_t p0)
+static int64_t icall_FixedRound(int64_t p0)
 {
         return (int64_t)sloth_math_fp_round(p0);
 }
 
-static int64_t icall_SlothMathFpAtan(int64_t p0)
+static int64_t icall_FixedAtan(int64_t p0)
 {
         return (int64_t)sloth_math_fp_atan(p0);
 }
 
-static int64_t icall_SlothMathFpAtan2(int64_t p0, int64_t p1)
+static int64_t icall_FixedAtan2(int64_t p0, int64_t p1)
 {
         return (int64_t)sloth_math_fp_atan2(p0, p1);
 }
 
-static int64_t icall_SlothMathFpExp(int64_t p0)
+static int64_t icall_FixedExp(int64_t p0)
 {
         return (int64_t)sloth_math_fp_exp(p0);
 }
 
-static int64_t icall_SlothMathFpLn(int64_t p0)
+static int64_t icall_FixedLn(int64_t p0)
 {
         return (int64_t)sloth_math_fp_ln(p0);
 }
 
-static int64_t icall_SlothMathFpPow(int64_t p0, int64_t p1)
+static int64_t icall_FixedPow(int64_t p0, int64_t p1)
 {
         return (int64_t)sloth_math_fp_pow(p0, p1);
 }
 
-static uint64_t icall_SlothCoreLibLoad(const char* p0)
+static uint64_t icall_LibLoad(const char* p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15072,7 +15072,7 @@ static uint64_t icall_SlothCoreLibLoad(const char* p0)
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothCoreLibSymbol(uint64_t p0, const char* p1)
+static uint64_t icall_LibSymbol(uint64_t p0, const char* p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15087,7 +15087,7 @@ static uint64_t icall_SlothCoreLibSymbol(uint64_t p0, const char* p1)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_SlothCoreLibUnload(uint64_t p0)
+static void icall_LibUnload(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -15100,7 +15100,7 @@ static void icall_SlothCoreLibUnload(uint64_t p0)
         return;
 }
 
-static uint64_t icall_NetmessageCreate(void)
+static uint64_t icall_NetMessageCreate(void)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15112,7 +15112,7 @@ static uint64_t icall_NetmessageCreate(void)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_NetmessageDestroy(uint64_t p0)
+static void icall_NetMessageDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -15125,7 +15125,7 @@ static void icall_NetmessageDestroy(uint64_t p0)
         return;
 }
 
-static int32_t icall_NetmessageGetType(uint64_t p0)
+static int32_t icall_NetMessageGetType(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15139,7 +15139,7 @@ static int32_t icall_NetmessageGetType(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_NetmessageGetConv(uint64_t p0)
+static int32_t icall_NetMessageGetConv(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15153,7 +15153,7 @@ static int32_t icall_NetmessageGetConv(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_NetmessageGetLen(uint64_t p0)
+static int32_t icall_NetMessageGetLen(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15167,7 +15167,7 @@ static int32_t icall_NetmessageGetLen(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static uint64_t icall_NetmessageCopyData(uint64_t p0, uint64_t p1)
+static uint64_t icall_NetMessageCopyData(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15182,7 +15182,7 @@ static uint64_t icall_NetmessageCopyData(uint64_t p0, uint64_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static int32_t icall_SlothR2dGetSizeW(uint64_t p0)
+static int32_t icall_R2dRendererGetSizeW(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15196,7 +15196,7 @@ static int32_t icall_SlothR2dGetSizeW(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothR2dGetSizeH(uint64_t p0)
+static int32_t icall_R2dRendererGetSizeH(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15210,7 +15210,7 @@ static int32_t icall_SlothR2dGetSizeH(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothR2dGetLogicalW(uint64_t p0)
+static int32_t icall_R2dRendererGetLogicalW(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15224,7 +15224,7 @@ static int32_t icall_SlothR2dGetLogicalW(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothR2dGetLogicalH(uint64_t p0)
+static int32_t icall_R2dRendererGetLogicalH(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15238,7 +15238,7 @@ static int32_t icall_SlothR2dGetLogicalH(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static float icall_SlothR2dWindowToLogicalX(uint64_t p0, float p1, float p2)
+static float icall_R2dRendererWindowToLogicalX(uint64_t p0, float p1, float p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15254,7 +15254,7 @@ static float icall_SlothR2dWindowToLogicalX(uint64_t p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static float icall_SlothR2dWindowToLogicalY(uint64_t p0, float p1, float p2)
+static float icall_R2dRendererWindowToLogicalY(uint64_t p0, float p1, float p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15270,7 +15270,7 @@ static float icall_SlothR2dWindowToLogicalY(uint64_t p0, float p1, float p2)
         return (float)r.as.f64;
 }
 
-static int32_t icall_SlothR2dInputboxGetTextLen(uint64_t p0)
+static int32_t icall_R2dRendererInputboxGetTextLen(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15284,7 +15284,7 @@ static int32_t icall_SlothR2dInputboxGetTextLen(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothR2dInputboxGetTextAt(uint64_t p0, int32_t p1)
+static int32_t icall_R2dRendererInputboxGetTextAt(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15299,7 +15299,7 @@ static int32_t icall_SlothR2dInputboxGetTextAt(uint64_t p0, int32_t p1)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothR2dComboboxInputGetTextLen(uint64_t p0)
+static int32_t icall_R2dRendererComboboxInputGetTextLen(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15313,7 +15313,7 @@ static int32_t icall_SlothR2dComboboxInputGetTextLen(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothR2dComboboxInputGetTextAt(uint64_t p0, int32_t p1)
+static int32_t icall_R2dRendererComboboxInputGetTextAt(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15328,7 +15328,7 @@ static int32_t icall_SlothR2dComboboxInputGetTextAt(uint64_t p0, int32_t p1)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothR2dCheckboxGetStateInt(uint64_t p0)
+static int32_t icall_R2dRendererCheckboxGetStateInt(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15342,7 +15342,7 @@ static int32_t icall_SlothR2dCheckboxGetStateInt(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static void icall_SlothR2dCheckboxSetStateInt(uint64_t p0, int32_t p1)
+static void icall_R2dRendererCheckboxSetStateInt(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -15356,7 +15356,7 @@ static void icall_SlothR2dCheckboxSetStateInt(uint64_t p0, int32_t p1)
         return;
 }
 
-static void icall_SlothR2dCheckboxDrawFont(uint64_t p0, uint64_t p1, uint64_t p2)
+static void icall_R2dRendererCheckboxDrawFont(uint64_t p0, uint64_t p1, uint64_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -15371,7 +15371,7 @@ static void icall_SlothR2dCheckboxDrawFont(uint64_t p0, uint64_t p1, uint64_t p2
         return;
 }
 
-static int32_t icall_SlothR2dTextMeasureW(uint64_t p0, uint64_t p1, const char* p2)
+static int32_t icall_R2dRendererTextMeasureW(uint64_t p0, uint64_t p1, const char* p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15387,7 +15387,7 @@ static int32_t icall_SlothR2dTextMeasureW(uint64_t p0, uint64_t p1, const char* 
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothR2dTextMeasureH(uint64_t p0, uint64_t p1, const char* p2)
+static int32_t icall_R2dRendererTextMeasureH(uint64_t p0, uint64_t p1, const char* p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15403,7 +15403,7 @@ static int32_t icall_SlothR2dTextMeasureH(uint64_t p0, uint64_t p1, const char* 
         return (int32_t)r.as.i32;
 }
 
-static float icall_SlothR2dGetImageSizeW(uint64_t p0)
+static float icall_R2dRendererGetImageSizeW(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15417,7 +15417,7 @@ static float icall_SlothR2dGetImageSizeW(uint64_t p0)
         return (float)r.as.f64;
 }
 
-static float icall_SlothR2dGetImageSizeH(uint64_t p0)
+static float icall_R2dRendererGetImageSizeH(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15431,7 +15431,7 @@ static float icall_SlothR2dGetImageSizeH(uint64_t p0)
         return (float)r.as.f64;
 }
 
-static void icall_SlothR2dImageDrawExScalar(uint64_t p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, float p10, float p11)
+static void icall_R2dRendererImageDrawExScalar(uint64_t p0, float p1, float p2, float p3, float p4, float p5, float p6, float p7, float p8, float p9, float p10, float p11)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[12];
@@ -15455,7 +15455,7 @@ static void icall_SlothR2dImageDrawExScalar(uint64_t p0, float p1, float p2, flo
         return;
 }
 
-static uint64_t icall_SlothR2dSpineAssetData(uint64_t p0)
+static uint64_t icall_R2dRendererSpineAssetData(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15469,7 +15469,7 @@ static uint64_t icall_SlothR2dSpineAssetData(uint64_t p0)
         return (uint64_t)r.as.handle;
 }
 
-static const char* icall_SlothR2dSpineAssetAnimationName(uint64_t p0, int32_t p1)
+static const char* icall_R2dRendererSpineAssetAnimationName(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15484,7 +15484,7 @@ static const char* icall_SlothR2dSpineAssetAnimationName(uint64_t p0, int32_t p1
         return (const char*)r.as.str;
 }
 
-static const char* icall_SlothR2dSpineInstanceAnimation(uint64_t p0)
+static const char* icall_R2dRendererSpineInstanceAnimation(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15498,7 +15498,7 @@ static const char* icall_SlothR2dSpineInstanceAnimation(uint64_t p0)
         return (const char*)r.as.str;
 }
 
-static void icall_SlothR3dReleaseShader(uint64_t p0, uint64_t p1)
+static void icall_R3dRendererReleaseShader(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -15512,7 +15512,7 @@ static void icall_SlothR3dReleaseShader(uint64_t p0, uint64_t p1)
         return;
 }
 
-static void icall_SlothR3dReleasePipeline(uint64_t p0, uint64_t p1)
+static void icall_R3dRendererReleasePipeline(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -15526,7 +15526,7 @@ static void icall_SlothR3dReleasePipeline(uint64_t p0, uint64_t p1)
         return;
 }
 
-static void icall_SlothR3dReleaseTexture(uint64_t p0, uint64_t p1)
+static void icall_R3dRendererReleaseTexture(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -15540,7 +15540,7 @@ static void icall_SlothR3dReleaseTexture(uint64_t p0, uint64_t p1)
         return;
 }
 
-static void icall_SlothR3dReleaseSampler(uint64_t p0, uint64_t p1)
+static void icall_R3dRendererReleaseSampler(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -15554,7 +15554,7 @@ static void icall_SlothR3dReleaseSampler(uint64_t p0, uint64_t p1)
         return;
 }
 
-static void icall_SlothR3dReleaseBuffer(uint64_t p0, uint64_t p1)
+static void icall_R3dRendererReleaseBuffer(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -15568,7 +15568,7 @@ static void icall_SlothR3dReleaseBuffer(uint64_t p0, uint64_t p1)
         return;
 }
 
-static uint64_t icall_SlothCodecMsgpackPackerCreate(void)
+static uint64_t icall_MsgpackPackerCreate(void)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15580,7 +15580,7 @@ static uint64_t icall_SlothCodecMsgpackPackerCreate(void)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_SlothCodecMsgpackPackerDestroy(uint64_t p0)
+static void icall_MsgpackPackerDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -15593,7 +15593,7 @@ static void icall_SlothCodecMsgpackPackerDestroy(uint64_t p0)
         return;
 }
 
-static uint64_t icall_SlothCodecMsgpackPackerSize(uint64_t p0)
+static uint64_t icall_MsgpackPackerSize(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15607,7 +15607,7 @@ static uint64_t icall_SlothCodecMsgpackPackerSize(uint64_t p0)
         return (uint64_t)r.as.u64;
 }
 
-static uint32_t icall_SlothCodecMsgpackPackerByteAt(uint64_t p0, uint64_t p1)
+static uint32_t icall_MsgpackPackerByteAt(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15622,7 +15622,7 @@ static uint32_t icall_SlothCodecMsgpackPackerByteAt(uint64_t p0, uint64_t p1)
         return (uint32_t)r.as.u32;
 }
 
-static int32_t icall_SlothCodecMsgpackPackBool(uint64_t p0, int32_t p1)
+static int32_t icall_MsgpackPackBool(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15637,7 +15637,7 @@ static int32_t icall_SlothCodecMsgpackPackBool(uint64_t p0, int32_t p1)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothCodecMsgpackPackBin(uint64_t p0, uint64_t p1)
+static int32_t icall_MsgpackPackBin(uint64_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15652,7 +15652,7 @@ static int32_t icall_SlothCodecMsgpackPackBin(uint64_t p0, uint64_t p1)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothCodecMsgpackPackBinBody(uint64_t p0, const char* p1, uint64_t p2)
+static int32_t icall_MsgpackPackBinBody(uint64_t p0, const char* p1, uint64_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15668,7 +15668,7 @@ static int32_t icall_SlothCodecMsgpackPackBinBody(uint64_t p0, const char* p1, u
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothCodecMsgpackPackF64(uint64_t p0, double p1)
+static int32_t icall_MsgpackPackF64(uint64_t p0, double p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15683,7 +15683,7 @@ static int32_t icall_SlothCodecMsgpackPackF64(uint64_t p0, double p1)
         return (int32_t)r.as.i32;
 }
 
-static uint64_t icall_SlothCodecMsgpackUnpackedCreate(void)
+static uint64_t icall_MsgpackUnpackedCreate(void)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15695,7 +15695,7 @@ static uint64_t icall_SlothCodecMsgpackUnpackedCreate(void)
         return (uint64_t)r.as.handle;
 }
 
-static int32_t icall_SlothCodecMsgpackUnpackedParse(uint64_t p0, const char* p1, uint64_t p2)
+static int32_t icall_MsgpackUnpackedParse(uint64_t p0, const char* p1, uint64_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15711,7 +15711,7 @@ static int32_t icall_SlothCodecMsgpackUnpackedParse(uint64_t p0, const char* p1,
         return (int32_t)r.as.i32;
 }
 
-static uint32_t icall_SlothCodecMsgpackObjectMapSize(uint64_t p0)
+static uint32_t icall_MsgpackObjectMapSize(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15725,7 +15725,7 @@ static uint32_t icall_SlothCodecMsgpackObjectMapSize(uint64_t p0)
         return (uint32_t)r.as.u32;
 }
 
-static uint64_t icall_SlothCodecMsgpackObjectMapKeyAt(uint64_t p0, uint32_t p1)
+static uint64_t icall_MsgpackObjectMapKeyAt(uint64_t p0, uint32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15740,7 +15740,7 @@ static uint64_t icall_SlothCodecMsgpackObjectMapKeyAt(uint64_t p0, uint32_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothCodecMsgpackObjectMapValueAt(uint64_t p0, uint32_t p1)
+static uint64_t icall_MsgpackObjectMapValueAt(uint64_t p0, uint32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15755,7 +15755,7 @@ static uint64_t icall_SlothCodecMsgpackObjectMapValueAt(uint64_t p0, uint32_t p1
         return (uint64_t)r.as.handle;
 }
 
-static uint32_t icall_SlothCodecMsgpackObjectStrByteAt(uint64_t p0, uint32_t p1)
+static uint32_t icall_MsgpackObjectStrByteAt(uint64_t p0, uint32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15770,7 +15770,7 @@ static uint32_t icall_SlothCodecMsgpackObjectStrByteAt(uint64_t p0, uint32_t p1)
         return (uint32_t)r.as.u32;
 }
 
-static uint32_t icall_SlothCodecMsgpackObjectBinSize(uint64_t p0)
+static uint32_t icall_MsgpackObjectBinSize(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15784,7 +15784,7 @@ static uint32_t icall_SlothCodecMsgpackObjectBinSize(uint64_t p0)
         return (uint32_t)r.as.u32;
 }
 
-static uint32_t icall_SlothCodecMsgpackObjectBinByteAt(uint64_t p0, uint32_t p1)
+static uint32_t icall_MsgpackObjectBinByteAt(uint64_t p0, uint32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15799,7 +15799,7 @@ static uint32_t icall_SlothCodecMsgpackObjectBinByteAt(uint64_t p0, uint32_t p1)
         return (uint32_t)r.as.u32;
 }
 
-static int32_t icall_SlothCoreLogInfoText(const char* p0)
+static int32_t icall_LogInfoText(const char* p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15813,7 +15813,7 @@ static int32_t icall_SlothCoreLogInfoText(const char* p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothCoreLogDebugText(const char* p0)
+static int32_t icall_LogDebugText(const char* p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15827,7 +15827,7 @@ static int32_t icall_SlothCoreLogDebugText(const char* p0)
         return (int32_t)r.as.i32;
 }
 
-static int32_t icall_SlothCoreLogErrorText(const char* p0)
+static int32_t icall_LogErrorText(const char* p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15841,7 +15841,7 @@ static int32_t icall_SlothCoreLogErrorText(const char* p0)
         return (int32_t)r.as.i32;
 }
 
-static void icall_SlothCollisionGjk2dColliderDestroy(uint64_t p0)
+static void icall_Gjk2dColliderDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -15854,7 +15854,7 @@ static void icall_SlothCollisionGjk2dColliderDestroy(uint64_t p0)
         return;
 }
 
-static void icall_SlothCollisionGjk3dfColliderDestroy(uint64_t p0)
+static void icall_Gjk3dfColliderDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -15867,7 +15867,7 @@ static void icall_SlothCollisionGjk3dfColliderDestroy(uint64_t p0)
         return;
 }
 
-static void icall_SlothCollisionGjk3dColliderDestroy(uint64_t p0)
+static void icall_Gjk3dColliderDestroy(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[1];
@@ -15880,7 +15880,7 @@ static void icall_SlothCollisionGjk3dColliderDestroy(uint64_t p0)
         return;
 }
 
-static int32_t icall_SlothSysGetLocalIpCount(void)
+static int32_t icall_SocketGetLocalIpCount(void)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15892,7 +15892,7 @@ static int32_t icall_SlothSysGetLocalIpCount(void)
         return (int32_t)r.as.i32;
 }
 
-static uint64_t icall_SlothSysGetLocalIp(int32_t p0, uint64_t p1)
+static uint64_t icall_SocketGetLocalIp(int32_t p0, uint64_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15907,7 +15907,7 @@ static uint64_t icall_SlothSysGetLocalIp(int32_t p0, uint64_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_JuiSetThemeColor(uint64_t p0, int32_t p1, uint32_t p2)
+static void icall_UiSetThemeColor(uint64_t p0, int32_t p1, uint32_t p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -15922,7 +15922,7 @@ static void icall_JuiSetThemeColor(uint64_t p0, int32_t p1, uint32_t p2)
         return;
 }
 
-static uint32_t icall_JuiGetThemeColor(uint64_t p0, int32_t p1)
+static uint32_t icall_UiGetThemeColor(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15937,7 +15937,7 @@ static uint32_t icall_JuiGetThemeColor(uint64_t p0, int32_t p1)
         return (uint32_t)r.as.u32;
 }
 
-static uint64_t icall_JparticleCreateDefault(void)
+static uint64_t icall_ParticleCreateDefault(void)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -15949,7 +15949,7 @@ static uint64_t icall_JparticleCreateDefault(void)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_JparticleSetField(uint64_t p0, int32_t p1, float p2)
+static void icall_ParticleSetField(uint64_t p0, int32_t p1, float p2)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[3];
@@ -15964,7 +15964,7 @@ static void icall_JparticleSetField(uint64_t p0, int32_t p1, float p2)
         return;
 }
 
-static void icall_JparticleSetColor(uint64_t p0, uint32_t p1)
+static void icall_ParticleSetColor(uint64_t p0, uint32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -15978,7 +15978,7 @@ static void icall_JparticleSetColor(uint64_t p0, uint32_t p1)
         return;
 }
 
-static void icall_JparticleSetGravity(uint64_t p0, int32_t p1)
+static void icall_ParticleSetGravity(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[2];
@@ -16064,7 +16064,7 @@ static void icall_R3dSliderSetColorU32(uint64_t p0, int32_t p1, uint32_t p2)
         return;
 }
 
-static int32_t icall_SlothSceneTilemapObjectLayerGetCount(uint64_t p0)
+static int32_t icall_TilemapObjectLayerGetCount(uint64_t p0)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -16078,7 +16078,7 @@ static int32_t icall_SlothSceneTilemapObjectLayerGetCount(uint64_t p0)
         return (int32_t)r.as.i32;
 }
 
-static uint64_t icall_SlothSceneTilemapObjectLayerGet(uint64_t p0, int32_t p1)
+static uint64_t icall_TilemapObjectLayerGet(uint64_t p0, int32_t p1)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -16093,7 +16093,7 @@ static uint64_t icall_SlothSceneTilemapObjectLayerGet(uint64_t p0, int32_t p1)
         return (uint64_t)r.as.handle;
 }
 
-static void icall_JanimatorDrawEx(uint64_t p0, float p1, float p2, float p3, float p4, float p5, float p6)
+static void icall_AnimatorDrawEx(uint64_t p0, float p1, float p2, float p3, float p4, float p5, float p6)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t args[7];
@@ -16125,7 +16125,7 @@ static void icall_ButtonClearImages(uint64_t p0)
         return;
 }
 
-static uint64_t icall_SlothCollisionGjk3dfBoxBox(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7, int64_t p8, int64_t p9, int64_t p10, int64_t p11, int64_t p12, int64_t p13, int64_t p14)
+static uint64_t icall_Gjk3dfBoxBox(int64_t p0, int64_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7, int64_t p8, int64_t p9, int64_t p10, int64_t p11, int64_t p12, int64_t p13, int64_t p14)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -16153,7 +16153,7 @@ static uint64_t icall_SlothCollisionGjk3dfBoxBox(int64_t p0, int64_t p1, int64_t
         return (uint64_t)r.as.handle;
 }
 
-static uint64_t icall_SlothCollisionGjk3dfMeshBox(const void* p0, int32_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7, int64_t p8, int64_t p9, int64_t p10)
+static uint64_t icall_Gjk3dfMeshBox(const void* p0, int32_t p1, int64_t p2, int64_t p3, int64_t p4, int64_t p5, int64_t p6, int64_t p7, int64_t p8, int64_t p9, int64_t p10)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_value_t r;
@@ -16244,12 +16244,12 @@ static void icall_ComboboxInputBackspace(uint64_t p0)
         return;
 }
 
-static int32_t icall_SlothMathFpFloorToInt(int64_t p0)
+static int32_t icall_FixedFloorToInt(int64_t p0)
 {
         return (int32_t)sloth_math_fp_floor_to_int(p0);
 }
 
-static int32_t icall_out_SlothCoreUtilsRandomGetState_ret(uint64_t h)
+static int32_t icall_out_UtilsRandomGetState_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_random_get_state_t* b = (sloth_out_sloth_core_utils_random_get_state_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_random_get_state_t", &st);
@@ -16260,7 +16260,7 @@ static int32_t icall_out_SlothCoreUtilsRandomGetState_ret(uint64_t h)
         return (int32_t)(b->n1);
 }
 
-static uint32_t icall_out_SlothCoreUtilsRandomGetState_o1(uint64_t h, int32_t idx)
+static uint32_t icall_out_UtilsRandomGetState_o1(uint64_t h, int32_t idx)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_random_get_state_t* b = (sloth_out_sloth_core_utils_random_get_state_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_random_get_state_t", &st);
@@ -16272,7 +16272,7 @@ static uint32_t icall_out_SlothCoreUtilsRandomGetState_o1(uint64_t h, int32_t id
         return (uint32_t)(b->o1[idx]);
 }
 
-static int32_t icall_out_SlothCoreUtilsRandomGetState_n1(uint64_t h)
+static int32_t icall_out_UtilsRandomGetState_n1(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_random_get_state_t* b = (sloth_out_sloth_core_utils_random_get_state_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_random_get_state_t", &st);
@@ -16283,7 +16283,7 @@ static int32_t icall_out_SlothCoreUtilsRandomGetState_n1(uint64_t h)
         return (int32_t)(b->n1);
 }
 
-static int32_t icall_out_SlothCoreUtilsRandomGetState_o3(uint64_t h)
+static int32_t icall_out_UtilsRandomGetState_o3(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_random_get_state_t* b = (sloth_out_sloth_core_utils_random_get_state_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_random_get_state_t", &st);
@@ -16294,7 +16294,7 @@ static int32_t icall_out_SlothCoreUtilsRandomGetState_o3(uint64_t h)
         return (int32_t)(b->o3);
 }
 
-static int32_t icall_out_JpmRasterize_ret(uint64_t h)
+static int32_t icall_out_PmRasterize_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_procmap_rasterize_t* b = (sloth_out_sloth_scene_procmap_rasterize_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_procmap_rasterize_t", &st);
@@ -16305,7 +16305,7 @@ static int32_t icall_out_JpmRasterize_ret(uint64_t h)
         return (int32_t)(b->n1);
 }
 
-static int32_t icall_out_JpmRasterize_o1(uint64_t h, int32_t idx)
+static int32_t icall_out_PmRasterize_o1(uint64_t h, int32_t idx)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_procmap_rasterize_t* b = (sloth_out_sloth_scene_procmap_rasterize_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_procmap_rasterize_t", &st);
@@ -16317,7 +16317,7 @@ static int32_t icall_out_JpmRasterize_o1(uint64_t h, int32_t idx)
         return (int32_t)(b->o1[idx]);
 }
 
-static int32_t icall_out_JpmRasterize_n1(uint64_t h)
+static int32_t icall_out_PmRasterize_n1(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_procmap_rasterize_t* b = (sloth_out_sloth_scene_procmap_rasterize_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_procmap_rasterize_t", &st);
@@ -16328,7 +16328,7 @@ static int32_t icall_out_JpmRasterize_n1(uint64_t h)
         return (int32_t)(b->n1);
 }
 
-static int32_t icall_out_JpmSampleOpenTiles_ret(uint64_t h)
+static int32_t icall_out_PmSampleOpenTiles_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_procmap_sample_open_tiles_t* b = (sloth_out_sloth_scene_procmap_sample_open_tiles_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_procmap_sample_open_tiles_t", &st);
@@ -16339,7 +16339,7 @@ static int32_t icall_out_JpmSampleOpenTiles_ret(uint64_t h)
         return (int32_t)(b->n5);
 }
 
-static int32_t icall_out_JpmSampleOpenTiles_o5(uint64_t h, int32_t idx)
+static int32_t icall_out_PmSampleOpenTiles_o5(uint64_t h, int32_t idx)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_procmap_sample_open_tiles_t* b = (sloth_out_sloth_scene_procmap_sample_open_tiles_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_procmap_sample_open_tiles_t", &st);
@@ -16351,7 +16351,7 @@ static int32_t icall_out_JpmSampleOpenTiles_o5(uint64_t h, int32_t idx)
         return (int32_t)(b->o5[idx]);
 }
 
-static int32_t icall_out_JpmSampleOpenTiles_n5(uint64_t h)
+static int32_t icall_out_PmSampleOpenTiles_n5(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_procmap_sample_open_tiles_t* b = (sloth_out_sloth_scene_procmap_sample_open_tiles_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_procmap_sample_open_tiles_t", &st);
@@ -16362,7 +16362,7 @@ static int32_t icall_out_JpmSampleOpenTiles_n5(uint64_t h)
         return (int32_t)(b->n5);
 }
 
-static int32_t icall_out_SlothCoreUtilsStrdup_ret(uint64_t h, void* dst, int32_t cap)
+static int32_t icall_out_UtilsStrdup_ret(uint64_t h, void* dst, int32_t cap)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_strdup_t* b = (sloth_out_sloth_core_utils_strdup_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_strdup_t", &st);
@@ -16377,7 +16377,7 @@ static int32_t icall_out_SlothCoreUtilsStrdup_ret(uint64_t h, void* dst, int32_t
         return n;
 }
 
-static int32_t icall_out_SlothCoreUtilsStrdup_ret_len(uint64_t h)
+static int32_t icall_out_UtilsStrdup_ret_len(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_strdup_t* b = (sloth_out_sloth_core_utils_strdup_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_strdup_t", &st);
@@ -16388,7 +16388,7 @@ static int32_t icall_out_SlothCoreUtilsStrdup_ret_len(uint64_t h)
         return (int32_t)(b->ret_len);
 }
 
-static uint64_t icall_out_SlothCoreUtilsStrdup_o1(uint64_t h)
+static uint64_t icall_out_UtilsStrdup_o1(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_strdup_t* b = (sloth_out_sloth_core_utils_strdup_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_strdup_t", &st);
@@ -16399,7 +16399,7 @@ static uint64_t icall_out_SlothCoreUtilsStrdup_o1(uint64_t h)
         return (uint64_t)(b->o1);
 }
 
-static int32_t icall_out_SlothCoreUtilsGetCurrentTime_ret_ok(uint64_t h)
+static int32_t icall_out_UtilsGetCurrentTime_ret_ok(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_get_current_time_t* b = (sloth_out_sloth_core_utils_get_current_time_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_get_current_time_t", &st);
@@ -16410,7 +16410,7 @@ static int32_t icall_out_SlothCoreUtilsGetCurrentTime_ret_ok(uint64_t h)
         return (int32_t)(b->ret.ok);
 }
 
-static uint64_t icall_out_SlothCoreUtilsGetCurrentTime_ret_ms_ticks(uint64_t h)
+static uint64_t icall_out_UtilsGetCurrentTime_ret_ms_ticks(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_get_current_time_t* b = (sloth_out_sloth_core_utils_get_current_time_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_get_current_time_t", &st);
@@ -16421,7 +16421,7 @@ static uint64_t icall_out_SlothCoreUtilsGetCurrentTime_ret_ms_ticks(uint64_t h)
         return (uint64_t)(b->ret.ms_ticks);
 }
 
-static uint32_t icall_out_SlothCoreUtilsCurrentDatetime_o1(uint64_t h, int32_t idx)
+static uint32_t icall_out_UtilsCurrentDatetime_o1(uint64_t h, int32_t idx)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_current_datetime_t* b = (sloth_out_sloth_core_utils_current_datetime_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_current_datetime_t", &st);
@@ -16433,7 +16433,7 @@ static uint32_t icall_out_SlothCoreUtilsCurrentDatetime_o1(uint64_t h, int32_t i
         return (uint32_t)(b->o1[idx]);
 }
 
-static int32_t icall_out_SlothCoreUtilsCurrentDatetime_n1(uint64_t h)
+static int32_t icall_out_UtilsCurrentDatetime_n1(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_current_datetime_t* b = (sloth_out_sloth_core_utils_current_datetime_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_current_datetime_t", &st);
@@ -16444,7 +16444,7 @@ static int32_t icall_out_SlothCoreUtilsCurrentDatetime_n1(uint64_t h)
         return (int32_t)(b->n1);
 }
 
-static int32_t icall_out_SlothCoreUtilsReadFile_ret(uint64_t h, void* dst, int32_t cap)
+static int32_t icall_out_UtilsReadFile_ret(uint64_t h, void* dst, int32_t cap)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_read_file_t* b = (sloth_out_sloth_core_utils_read_file_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_read_file_t", &st);
@@ -16459,7 +16459,7 @@ static int32_t icall_out_SlothCoreUtilsReadFile_ret(uint64_t h, void* dst, int32
         return n;
 }
 
-static int32_t icall_out_SlothCoreUtilsReadFile_ret_len(uint64_t h)
+static int32_t icall_out_UtilsReadFile_ret_len(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_read_file_t* b = (sloth_out_sloth_core_utils_read_file_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_read_file_t", &st);
@@ -16470,7 +16470,7 @@ static int32_t icall_out_SlothCoreUtilsReadFile_ret_len(uint64_t h)
         return (int32_t)(b->ret_len);
 }
 
-static uint64_t icall_out_SlothCoreUtilsReadFile_o1(uint64_t h)
+static uint64_t icall_out_UtilsReadFile_o1(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_read_file_t* b = (sloth_out_sloth_core_utils_read_file_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_read_file_t", &st);
@@ -16481,7 +16481,7 @@ static uint64_t icall_out_SlothCoreUtilsReadFile_o1(uint64_t h)
         return (uint64_t)(b->o1);
 }
 
-static int32_t icall_out_SlothCoreUtilsReadScript_ret(uint64_t h, void* dst, int32_t cap)
+static int32_t icall_out_UtilsReadScript_ret(uint64_t h, void* dst, int32_t cap)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_read_script_t* b = (sloth_out_sloth_core_utils_read_script_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_read_script_t", &st);
@@ -16496,7 +16496,7 @@ static int32_t icall_out_SlothCoreUtilsReadScript_ret(uint64_t h, void* dst, int
         return n;
 }
 
-static int32_t icall_out_SlothCoreUtilsReadScript_ret_len(uint64_t h)
+static int32_t icall_out_UtilsReadScript_ret_len(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_read_script_t* b = (sloth_out_sloth_core_utils_read_script_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_read_script_t", &st);
@@ -16507,7 +16507,7 @@ static int32_t icall_out_SlothCoreUtilsReadScript_ret_len(uint64_t h)
         return (int32_t)(b->ret_len);
 }
 
-static uint64_t icall_out_SlothCoreUtilsReadScript_o1(uint64_t h)
+static uint64_t icall_out_UtilsReadScript_o1(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_read_script_t* b = (sloth_out_sloth_core_utils_read_script_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_read_script_t", &st);
@@ -16518,7 +16518,7 @@ static uint64_t icall_out_SlothCoreUtilsReadScript_o1(uint64_t h)
         return (uint64_t)(b->o1);
 }
 
-static int32_t icall_out_SlothCoreUtilsShort2bit_ret(uint64_t h)
+static int32_t icall_out_UtilsShort2bit_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_short2bit_t* b = (sloth_out_sloth_core_utils_short2bit_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_short2bit_t", &st);
@@ -16529,7 +16529,7 @@ static int32_t icall_out_SlothCoreUtilsShort2bit_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static int32_t icall_out_SlothCoreUtilsShort2bit_o0(uint64_t h, void* dst, int32_t cap)
+static int32_t icall_out_UtilsShort2bit_o0(uint64_t h, void* dst, int32_t cap)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_short2bit_t* b = (sloth_out_sloth_core_utils_short2bit_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_short2bit_t", &st);
@@ -16544,7 +16544,7 @@ static int32_t icall_out_SlothCoreUtilsShort2bit_o0(uint64_t h, void* dst, int32
         return n;
 }
 
-static int32_t icall_out_SlothCoreUtilsShort2bit_n0(uint64_t h)
+static int32_t icall_out_UtilsShort2bit_n0(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_short2bit_t* b = (sloth_out_sloth_core_utils_short2bit_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_short2bit_t", &st);
@@ -16555,7 +16555,7 @@ static int32_t icall_out_SlothCoreUtilsShort2bit_n0(uint64_t h)
         return (int32_t)(b->n0);
 }
 
-static int32_t icall_out_SlothCoreUtilsInt2bit_ret(uint64_t h)
+static int32_t icall_out_UtilsInt2bit_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_int2bit_t* b = (sloth_out_sloth_core_utils_int2bit_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_int2bit_t", &st);
@@ -16566,7 +16566,7 @@ static int32_t icall_out_SlothCoreUtilsInt2bit_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static int32_t icall_out_SlothCoreUtilsInt2bit_o0(uint64_t h, void* dst, int32_t cap)
+static int32_t icall_out_UtilsInt2bit_o0(uint64_t h, void* dst, int32_t cap)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_int2bit_t* b = (sloth_out_sloth_core_utils_int2bit_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_int2bit_t", &st);
@@ -16581,7 +16581,7 @@ static int32_t icall_out_SlothCoreUtilsInt2bit_o0(uint64_t h, void* dst, int32_t
         return n;
 }
 
-static int32_t icall_out_SlothCoreUtilsInt2bit_n0(uint64_t h)
+static int32_t icall_out_UtilsInt2bit_n0(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_int2bit_t* b = (sloth_out_sloth_core_utils_int2bit_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_int2bit_t", &st);
@@ -16592,7 +16592,7 @@ static int32_t icall_out_SlothCoreUtilsInt2bit_n0(uint64_t h)
         return (int32_t)(b->n0);
 }
 
-static int32_t icall_out_SlothCoreUtilsWaitDelay_ret_fired(uint64_t h)
+static int32_t icall_out_UtilsWaitDelay_ret_fired(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_wait_delay_t* b = (sloth_out_sloth_core_utils_wait_delay_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_wait_delay_t", &st);
@@ -16603,7 +16603,7 @@ static int32_t icall_out_SlothCoreUtilsWaitDelay_ret_fired(uint64_t h)
         return (int32_t)(b->ret.fired);
 }
 
-static uint64_t icall_out_SlothCoreUtilsWaitDelay_ret_time(uint64_t h)
+static uint64_t icall_out_UtilsWaitDelay_ret_time(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_wait_delay_t* b = (sloth_out_sloth_core_utils_wait_delay_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_wait_delay_t", &st);
@@ -16614,7 +16614,7 @@ static uint64_t icall_out_SlothCoreUtilsWaitDelay_ret_time(uint64_t h)
         return (uint64_t)(b->ret.time);
 }
 
-static int32_t icall_out_SlothCoreUtilsMd5x_ret(uint64_t h)
+static int32_t icall_out_UtilsMd5x_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_md5x_t* b = (sloth_out_sloth_core_utils_md5x_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_md5x_t", &st);
@@ -16625,7 +16625,7 @@ static int32_t icall_out_SlothCoreUtilsMd5x_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_SlothCoreUtilsMd5x_o2(uint64_t h, int32_t idx)
+static uint32_t icall_out_UtilsMd5x_o2(uint64_t h, int32_t idx)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_md5x_t* b = (sloth_out_sloth_core_utils_md5x_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_md5x_t", &st);
@@ -16637,7 +16637,7 @@ static uint32_t icall_out_SlothCoreUtilsMd5x_o2(uint64_t h, int32_t idx)
         return (uint32_t)(b->o2[idx]);
 }
 
-static int32_t icall_out_SlothCoreUtilsMd5x_n2(uint64_t h)
+static int32_t icall_out_UtilsMd5x_n2(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_md5x_t* b = (sloth_out_sloth_core_utils_md5x_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_md5x_t", &st);
@@ -16648,7 +16648,7 @@ static int32_t icall_out_SlothCoreUtilsMd5x_n2(uint64_t h)
         return (int32_t)(b->n2);
 }
 
-static int32_t icall_out_SlothCoreUtilsDesCrypt_ret(uint64_t h, void* dst, int32_t cap)
+static int32_t icall_out_UtilsDesCrypt_ret(uint64_t h, void* dst, int32_t cap)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_des_crypt_t* b = (sloth_out_sloth_core_utils_des_crypt_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_des_crypt_t", &st);
@@ -16663,7 +16663,7 @@ static int32_t icall_out_SlothCoreUtilsDesCrypt_ret(uint64_t h, void* dst, int32
         return n;
 }
 
-static int32_t icall_out_SlothCoreUtilsDesCrypt_ret_len(uint64_t h)
+static int32_t icall_out_UtilsDesCrypt_ret_len(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_des_crypt_t* b = (sloth_out_sloth_core_utils_des_crypt_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_des_crypt_t", &st);
@@ -16674,7 +16674,7 @@ static int32_t icall_out_SlothCoreUtilsDesCrypt_ret_len(uint64_t h)
         return (int32_t)(b->ret_len);
 }
 
-static uint64_t icall_out_SlothCoreUtilsDesCrypt_o3(uint64_t h)
+static uint64_t icall_out_UtilsDesCrypt_o3(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_des_crypt_t* b = (sloth_out_sloth_core_utils_des_crypt_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_des_crypt_t", &st);
@@ -16685,7 +16685,7 @@ static uint64_t icall_out_SlothCoreUtilsDesCrypt_o3(uint64_t h)
         return (uint64_t)(b->o3);
 }
 
-static int32_t icall_out_SlothCoreUtilsDesDecrypt_ret(uint64_t h, void* dst, int32_t cap)
+static int32_t icall_out_UtilsDesDecrypt_ret(uint64_t h, void* dst, int32_t cap)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_des_decrypt_t* b = (sloth_out_sloth_core_utils_des_decrypt_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_des_decrypt_t", &st);
@@ -16700,7 +16700,7 @@ static int32_t icall_out_SlothCoreUtilsDesDecrypt_ret(uint64_t h, void* dst, int
         return n;
 }
 
-static int32_t icall_out_SlothCoreUtilsDesDecrypt_ret_len(uint64_t h)
+static int32_t icall_out_UtilsDesDecrypt_ret_len(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_des_decrypt_t* b = (sloth_out_sloth_core_utils_des_decrypt_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_des_decrypt_t", &st);
@@ -16711,7 +16711,7 @@ static int32_t icall_out_SlothCoreUtilsDesDecrypt_ret_len(uint64_t h)
         return (int32_t)(b->ret_len);
 }
 
-static uint64_t icall_out_SlothCoreUtilsDesDecrypt_o3(uint64_t h)
+static uint64_t icall_out_UtilsDesDecrypt_o3(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_core_utils_des_decrypt_t* b = (sloth_out_sloth_core_utils_des_decrypt_t*)sloth_obj_deref(h, "sloth_out_sloth_core_utils_des_decrypt_t", &st);
@@ -17755,7 +17755,7 @@ static float icall_out_R2dFpx_ret_h(uint64_t h)
         return (float)(b->ret.h);
 }
 
-static int32_t icall_out_JtextMeasurex_ret_ok(uint64_t h)
+static int32_t icall_out_TextMeasurex_ret_ok(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_text_measurex_t* b = (sloth_out_sloth_r2d_text_measurex_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_text_measurex_t", &st);
@@ -17766,7 +17766,7 @@ static int32_t icall_out_JtextMeasurex_ret_ok(uint64_t h)
         return (int32_t)(b->ret.ok);
 }
 
-static int32_t icall_out_JtextMeasurex_ret_w(uint64_t h)
+static int32_t icall_out_TextMeasurex_ret_w(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_text_measurex_t* b = (sloth_out_sloth_r2d_text_measurex_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_text_measurex_t", &st);
@@ -17777,7 +17777,7 @@ static int32_t icall_out_JtextMeasurex_ret_w(uint64_t h)
         return (int32_t)(b->ret.w);
 }
 
-static int32_t icall_out_JtextMeasurex_ret_h(uint64_t h)
+static int32_t icall_out_TextMeasurex_ret_h(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_text_measurex_t* b = (sloth_out_sloth_r2d_text_measurex_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_text_measurex_t", &st);
@@ -17976,7 +17976,7 @@ static float icall_out_R3dLogicalToWindow_ret_wy(uint64_t h)
         return (float)(b->ret.wy);
 }
 
-static int32_t icall_out_SlothR3dFovComputeRadii_ret(uint64_t h)
+static int32_t icall_out_R3dRendererFovComputeRadii_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r3d_fov_compute_radii_t* b = (sloth_out_sloth_r3d_fov_compute_radii_t*)sloth_obj_deref(h, "sloth_out_sloth_r3d_fov_compute_radii_t", &st);
@@ -17987,7 +17987,7 @@ static int32_t icall_out_SlothR3dFovComputeRadii_ret(uint64_t h)
         return (int32_t)(b->n8);
 }
 
-static float icall_out_SlothR3dFovComputeRadii_o8(uint64_t h, int32_t idx)
+static float icall_out_R3dRendererFovComputeRadii_o8(uint64_t h, int32_t idx)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r3d_fov_compute_radii_t* b = (sloth_out_sloth_r3d_fov_compute_radii_t*)sloth_obj_deref(h, "sloth_out_sloth_r3d_fov_compute_radii_t", &st);
@@ -17999,7 +17999,7 @@ static float icall_out_SlothR3dFovComputeRadii_o8(uint64_t h, int32_t idx)
         return (float)(b->o8[idx]);
 }
 
-static int32_t icall_out_SlothR3dFovComputeRadii_n8(uint64_t h)
+static int32_t icall_out_R3dRendererFovComputeRadii_n8(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r3d_fov_compute_radii_t* b = (sloth_out_sloth_r3d_fov_compute_radii_t*)sloth_obj_deref(h, "sloth_out_sloth_r3d_fov_compute_radii_t", &st);
@@ -19573,7 +19573,7 @@ static int32_t icall_out_Collision2dfSweptObb_n6(uint64_t h)
         return (int32_t)(b->n6);
 }
 
-static int32_t icall_out_SlothMathTilemapSweepX_ret_hit(uint64_t h)
+static int32_t icall_out_TilemapSweepX_ret_hit(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_tilemap_sweep_x_t* b = (sloth_out_sloth_collision_tilemap_sweep_x_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_tilemap_sweep_x_t", &st);
@@ -19584,7 +19584,7 @@ static int32_t icall_out_SlothMathTilemapSweepX_ret_hit(uint64_t h)
         return (int32_t)(b->ret.hit);
 }
 
-static int64_t icall_out_SlothMathTilemapSweepX_ret_px(uint64_t h)
+static int64_t icall_out_TilemapSweepX_ret_px(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_tilemap_sweep_x_t* b = (sloth_out_sloth_collision_tilemap_sweep_x_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_tilemap_sweep_x_t", &st);
@@ -19595,7 +19595,7 @@ static int64_t icall_out_SlothMathTilemapSweepX_ret_px(uint64_t h)
         return (int64_t)(b->ret.px);
 }
 
-static int64_t icall_out_SlothMathTilemapSweepX_ret_py(uint64_t h)
+static int64_t icall_out_TilemapSweepX_ret_py(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_tilemap_sweep_x_t* b = (sloth_out_sloth_collision_tilemap_sweep_x_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_tilemap_sweep_x_t", &st);
@@ -19606,7 +19606,7 @@ static int64_t icall_out_SlothMathTilemapSweepX_ret_py(uint64_t h)
         return (int64_t)(b->ret.py);
 }
 
-static int32_t icall_out_SlothMathTilemapSweepY_ret_hit(uint64_t h)
+static int32_t icall_out_TilemapSweepY_ret_hit(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_tilemap_sweep_y_t* b = (sloth_out_sloth_collision_tilemap_sweep_y_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_tilemap_sweep_y_t", &st);
@@ -19617,7 +19617,7 @@ static int32_t icall_out_SlothMathTilemapSweepY_ret_hit(uint64_t h)
         return (int32_t)(b->ret.hit);
 }
 
-static int64_t icall_out_SlothMathTilemapSweepY_ret_px(uint64_t h)
+static int64_t icall_out_TilemapSweepY_ret_px(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_tilemap_sweep_y_t* b = (sloth_out_sloth_collision_tilemap_sweep_y_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_tilemap_sweep_y_t", &st);
@@ -19628,7 +19628,7 @@ static int64_t icall_out_SlothMathTilemapSweepY_ret_px(uint64_t h)
         return (int64_t)(b->ret.px);
 }
 
-static int64_t icall_out_SlothMathTilemapSweepY_ret_py(uint64_t h)
+static int64_t icall_out_TilemapSweepY_ret_py(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_tilemap_sweep_y_t* b = (sloth_out_sloth_collision_tilemap_sweep_y_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_tilemap_sweep_y_t", &st);
@@ -19639,7 +19639,7 @@ static int64_t icall_out_SlothMathTilemapSweepY_ret_py(uint64_t h)
         return (int64_t)(b->ret.py);
 }
 
-static int64_t icall_out_SlothMathTilemapSweepY_ret_vy(uint64_t h)
+static int64_t icall_out_TilemapSweepY_ret_vy(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_tilemap_sweep_y_t* b = (sloth_out_sloth_collision_tilemap_sweep_y_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_tilemap_sweep_y_t", &st);
@@ -20090,7 +20090,7 @@ static int64_t icall_out_Collision3dfGetRayObb_ret_normal_z(uint64_t h)
         return (int64_t)(b->ret.normal.z);
 }
 
-static int32_t icall_out_JspineInstanceBounds_ret_ok(uint64_t h)
+static int32_t icall_out_SpineInstanceBounds_ret_ok(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_spine_instance_bounds_t* b = (sloth_out_sloth_r2d_spine_instance_bounds_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_spine_instance_bounds_t", &st);
@@ -20101,7 +20101,7 @@ static int32_t icall_out_JspineInstanceBounds_ret_ok(uint64_t h)
         return (int32_t)(b->ret.ok);
 }
 
-static float icall_out_JspineInstanceBounds_ret_x(uint64_t h)
+static float icall_out_SpineInstanceBounds_ret_x(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_spine_instance_bounds_t* b = (sloth_out_sloth_r2d_spine_instance_bounds_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_spine_instance_bounds_t", &st);
@@ -20112,7 +20112,7 @@ static float icall_out_JspineInstanceBounds_ret_x(uint64_t h)
         return (float)(b->ret.x);
 }
 
-static float icall_out_JspineInstanceBounds_ret_y(uint64_t h)
+static float icall_out_SpineInstanceBounds_ret_y(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_spine_instance_bounds_t* b = (sloth_out_sloth_r2d_spine_instance_bounds_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_spine_instance_bounds_t", &st);
@@ -20123,7 +20123,7 @@ static float icall_out_JspineInstanceBounds_ret_y(uint64_t h)
         return (float)(b->ret.y);
 }
 
-static float icall_out_JspineInstanceBounds_ret_w(uint64_t h)
+static float icall_out_SpineInstanceBounds_ret_w(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_spine_instance_bounds_t* b = (sloth_out_sloth_r2d_spine_instance_bounds_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_spine_instance_bounds_t", &st);
@@ -20134,7 +20134,7 @@ static float icall_out_JspineInstanceBounds_ret_w(uint64_t h)
         return (float)(b->ret.w);
 }
 
-static float icall_out_JspineInstanceBounds_ret_h(uint64_t h)
+static float icall_out_SpineInstanceBounds_ret_h(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_spine_instance_bounds_t* b = (sloth_out_sloth_r2d_spine_instance_bounds_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_spine_instance_bounds_t", &st);
@@ -20167,7 +20167,7 @@ static float icall_out_ButtonGetPosition_ret_y(uint64_t h)
         return (float)(b->ret.y);
 }
 
-static float icall_out_JlayoutGridCell_ret_x(uint64_t h)
+static float icall_out_LayoutGridCell_ret_x(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_layout_grid_cell_t* b = (sloth_out_sloth_r2d_layout_grid_cell_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_layout_grid_cell_t", &st);
@@ -20178,7 +20178,7 @@ static float icall_out_JlayoutGridCell_ret_x(uint64_t h)
         return (float)(b->ret.x);
 }
 
-static float icall_out_JlayoutGridCell_ret_y(uint64_t h)
+static float icall_out_LayoutGridCell_ret_y(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_layout_grid_cell_t* b = (sloth_out_sloth_r2d_layout_grid_cell_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_layout_grid_cell_t", &st);
@@ -20189,7 +20189,7 @@ static float icall_out_JlayoutGridCell_ret_y(uint64_t h)
         return (float)(b->ret.y);
 }
 
-static float icall_out_JlayoutGridCell_ret_w(uint64_t h)
+static float icall_out_LayoutGridCell_ret_w(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_layout_grid_cell_t* b = (sloth_out_sloth_r2d_layout_grid_cell_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_layout_grid_cell_t", &st);
@@ -20200,7 +20200,7 @@ static float icall_out_JlayoutGridCell_ret_w(uint64_t h)
         return (float)(b->ret.w);
 }
 
-static float icall_out_JlayoutGridCell_ret_h(uint64_t h)
+static float icall_out_LayoutGridCell_ret_h(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_layout_grid_cell_t* b = (sloth_out_sloth_r2d_layout_grid_cell_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_layout_grid_cell_t", &st);
@@ -20211,7 +20211,7 @@ static float icall_out_JlayoutGridCell_ret_h(uint64_t h)
         return (float)(b->ret.h);
 }
 
-static float icall_out_JlayoutGridLabel_ret_cx(uint64_t h)
+static float icall_out_LayoutGridLabel_ret_cx(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_layout_grid_label_t* b = (sloth_out_sloth_r2d_layout_grid_label_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_layout_grid_label_t", &st);
@@ -20222,7 +20222,7 @@ static float icall_out_JlayoutGridLabel_ret_cx(uint64_t h)
         return (float)(b->ret.cx);
 }
 
-static float icall_out_JlayoutGridLabel_ret_cy(uint64_t h)
+static float icall_out_LayoutGridLabel_ret_cy(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_layout_grid_label_t* b = (sloth_out_sloth_r2d_layout_grid_label_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_layout_grid_label_t", &st);
@@ -20233,7 +20233,7 @@ static float icall_out_JlayoutGridLabel_ret_cy(uint64_t h)
         return (float)(b->ret.cy);
 }
 
-static float icall_out_JlayoutGridLabel_ret_cw(uint64_t h)
+static float icall_out_LayoutGridLabel_ret_cw(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_layout_grid_label_t* b = (sloth_out_sloth_r2d_layout_grid_label_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_layout_grid_label_t", &st);
@@ -20244,7 +20244,7 @@ static float icall_out_JlayoutGridLabel_ret_cw(uint64_t h)
         return (float)(b->ret.cw);
 }
 
-static float icall_out_JlayoutGridLabel_ret_ch(uint64_t h)
+static float icall_out_LayoutGridLabel_ret_ch(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_layout_grid_label_t* b = (sloth_out_sloth_r2d_layout_grid_label_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_layout_grid_label_t", &st);
@@ -20255,7 +20255,7 @@ static float icall_out_JlayoutGridLabel_ret_ch(uint64_t h)
         return (float)(b->ret.ch);
 }
 
-static int32_t icall_out_JlayoutGridButtonRow_ret(uint64_t h)
+static int32_t icall_out_LayoutGridButtonRow_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_layout_grid_button_row_t* b = (sloth_out_sloth_r2d_layout_grid_button_row_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_layout_grid_button_row_t", &st);
@@ -20266,7 +20266,7 @@ static int32_t icall_out_JlayoutGridButtonRow_ret(uint64_t h)
         return (int32_t)(b->n4);
 }
 
-static uint64_t icall_out_JlayoutGridButtonRow_o4(uint64_t h, int32_t idx)
+static uint64_t icall_out_LayoutGridButtonRow_o4(uint64_t h, int32_t idx)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_layout_grid_button_row_t* b = (sloth_out_sloth_r2d_layout_grid_button_row_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_layout_grid_button_row_t", &st);
@@ -20278,7 +20278,7 @@ static uint64_t icall_out_JlayoutGridButtonRow_o4(uint64_t h, int32_t idx)
         return (uint64_t)(b->o4[idx]);
 }
 
-static int32_t icall_out_JlayoutGridButtonRow_n4(uint64_t h)
+static int32_t icall_out_LayoutGridButtonRow_n4(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_layout_grid_button_row_t* b = (sloth_out_sloth_r2d_layout_grid_button_row_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_layout_grid_button_row_t", &st);
@@ -20311,7 +20311,7 @@ static float icall_out_JoystickGetDirection_ret_y(uint64_t h)
         return (float)(b->ret.y);
 }
 
-static float icall_out_JuiGetMouse_ret_x(uint64_t h)
+static float icall_out_UiGetMouse_ret_x(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_get_mouse_t* b = (sloth_out_sloth_r2d_get_mouse_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_get_mouse_t", &st);
@@ -20322,7 +20322,7 @@ static float icall_out_JuiGetMouse_ret_x(uint64_t h)
         return (float)(b->ret.x);
 }
 
-static float icall_out_JuiGetMouse_ret_y(uint64_t h)
+static float icall_out_UiGetMouse_ret_y(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_get_mouse_t* b = (sloth_out_sloth_r2d_get_mouse_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_get_mouse_t", &st);
@@ -20333,7 +20333,7 @@ static float icall_out_JuiGetMouse_ret_y(uint64_t h)
         return (float)(b->ret.y);
 }
 
-static int32_t icall_out_JuiTextMeasure_ret_ok(uint64_t h)
+static int32_t icall_out_UiTextMeasure_ret_ok(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_text_measure_t* b = (sloth_out_sloth_r2d_text_measure_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_text_measure_t", &st);
@@ -20344,7 +20344,7 @@ static int32_t icall_out_JuiTextMeasure_ret_ok(uint64_t h)
         return (int32_t)(b->ret.ok);
 }
 
-static int32_t icall_out_JuiTextMeasure_ret_w(uint64_t h)
+static int32_t icall_out_UiTextMeasure_ret_w(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_text_measure_t* b = (sloth_out_sloth_r2d_text_measure_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_text_measure_t", &st);
@@ -20355,7 +20355,7 @@ static int32_t icall_out_JuiTextMeasure_ret_w(uint64_t h)
         return (int32_t)(b->ret.w);
 }
 
-static int32_t icall_out_JuiTextMeasure_ret_h(uint64_t h)
+static int32_t icall_out_UiTextMeasure_ret_h(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_text_measure_t* b = (sloth_out_sloth_r2d_text_measure_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_text_measure_t", &st);
@@ -20366,7 +20366,7 @@ static int32_t icall_out_JuiTextMeasure_ret_h(uint64_t h)
         return (int32_t)(b->ret.h);
 }
 
-static int32_t icall_out_JuiCheckbox_ret_changed(uint64_t h)
+static int32_t icall_out_UiCheckbox_ret_changed(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_checkbox_t* b = (sloth_out_sloth_r2d_checkbox_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_checkbox_t", &st);
@@ -20377,7 +20377,7 @@ static int32_t icall_out_JuiCheckbox_ret_changed(uint64_t h)
         return (int32_t)(b->ret.changed);
 }
 
-static int32_t icall_out_JuiCheckbox_ret_value(uint64_t h)
+static int32_t icall_out_UiCheckbox_ret_value(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_checkbox_t* b = (sloth_out_sloth_r2d_checkbox_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_checkbox_t", &st);
@@ -20388,7 +20388,7 @@ static int32_t icall_out_JuiCheckbox_ret_value(uint64_t h)
         return (int32_t)(b->ret.value);
 }
 
-static int32_t icall_out_JuiSlider_ret_changed(uint64_t h)
+static int32_t icall_out_UiSlider_ret_changed(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_slider_t* b = (sloth_out_sloth_r2d_slider_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_slider_t", &st);
@@ -20399,7 +20399,7 @@ static int32_t icall_out_JuiSlider_ret_changed(uint64_t h)
         return (int32_t)(b->ret.changed);
 }
 
-static float icall_out_JuiSlider_ret_value(uint64_t h)
+static float icall_out_UiSlider_ret_value(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_slider_t* b = (sloth_out_sloth_r2d_slider_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_slider_t", &st);
@@ -20410,7 +20410,7 @@ static float icall_out_JuiSlider_ret_value(uint64_t h)
         return (float)(b->ret.value);
 }
 
-static uint64_t icall_out_JtilemapResolveGid_ret(uint64_t h)
+static uint64_t icall_out_TilemapResolveGid_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_resolve_gid_t* b = (sloth_out_sloth_scene_tilemap_resolve_gid_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_resolve_gid_t", &st);
@@ -20421,7 +20421,7 @@ static uint64_t icall_out_JtilemapResolveGid_ret(uint64_t h)
         return (uint64_t)(b->ret_handle);
 }
 
-static int32_t icall_out_JtilemapResolveGid_o2(uint64_t h)
+static int32_t icall_out_TilemapResolveGid_o2(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_resolve_gid_t* b = (sloth_out_sloth_scene_tilemap_resolve_gid_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_resolve_gid_t", &st);
@@ -20432,7 +20432,7 @@ static int32_t icall_out_JtilemapResolveGid_o2(uint64_t h)
         return (int32_t)(b->o2);
 }
 
-static int32_t icall_out_JtilemapResolveGid_o3(uint64_t h)
+static int32_t icall_out_TilemapResolveGid_o3(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_resolve_gid_t* b = (sloth_out_sloth_scene_tilemap_resolve_gid_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_resolve_gid_t", &st);
@@ -20443,7 +20443,7 @@ static int32_t icall_out_JtilemapResolveGid_o3(uint64_t h)
         return (int32_t)(b->o3);
 }
 
-static int32_t icall_out_JtilemapResolveGid_o4(uint64_t h)
+static int32_t icall_out_TilemapResolveGid_o4(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_resolve_gid_t* b = (sloth_out_sloth_scene_tilemap_resolve_gid_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_resolve_gid_t", &st);
@@ -20454,7 +20454,7 @@ static int32_t icall_out_JtilemapResolveGid_o4(uint64_t h)
         return (int32_t)(b->o4);
 }
 
-static int32_t icall_out_JtilemapGetTileDefSize_ret_found(uint64_t h)
+static int32_t icall_out_TilemapGetTileDefSize_ret_found(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_get_tile_def_size_t* b = (sloth_out_sloth_scene_tilemap_get_tile_def_size_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_get_tile_def_size_t", &st);
@@ -20465,7 +20465,7 @@ static int32_t icall_out_JtilemapGetTileDefSize_ret_found(uint64_t h)
         return (int32_t)(b->ret.found);
 }
 
-static int32_t icall_out_JtilemapGetTileDefSize_ret_w(uint64_t h)
+static int32_t icall_out_TilemapGetTileDefSize_ret_w(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_get_tile_def_size_t* b = (sloth_out_sloth_scene_tilemap_get_tile_def_size_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_get_tile_def_size_t", &st);
@@ -20476,7 +20476,7 @@ static int32_t icall_out_JtilemapGetTileDefSize_ret_w(uint64_t h)
         return (int32_t)(b->ret.w);
 }
 
-static int32_t icall_out_JtilemapGetTileDefSize_ret_h(uint64_t h)
+static int32_t icall_out_TilemapGetTileDefSize_ret_h(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_get_tile_def_size_t* b = (sloth_out_sloth_scene_tilemap_get_tile_def_size_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_get_tile_def_size_t", &st);
@@ -20487,7 +20487,7 @@ static int32_t icall_out_JtilemapGetTileDefSize_ret_h(uint64_t h)
         return (int32_t)(b->ret.h);
 }
 
-static int32_t icall_out_JtilemapGetTileUv_ret(uint64_t h)
+static int32_t icall_out_TilemapGetTileUv_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_get_tile_uv_t* b = (sloth_out_sloth_scene_tilemap_get_tile_uv_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_get_tile_uv_t", &st);
@@ -20498,7 +20498,7 @@ static int32_t icall_out_JtilemapGetTileUv_ret(uint64_t h)
         return (int32_t)(b->n3);
 }
 
-static float icall_out_JtilemapGetTileUv_o3(uint64_t h, int32_t idx)
+static float icall_out_TilemapGetTileUv_o3(uint64_t h, int32_t idx)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_get_tile_uv_t* b = (sloth_out_sloth_scene_tilemap_get_tile_uv_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_get_tile_uv_t", &st);
@@ -20510,7 +20510,7 @@ static float icall_out_JtilemapGetTileUv_o3(uint64_t h, int32_t idx)
         return (float)(b->o3[idx]);
 }
 
-static int32_t icall_out_JtilemapGetTileUv_n3(uint64_t h)
+static int32_t icall_out_TilemapGetTileUv_n3(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_get_tile_uv_t* b = (sloth_out_sloth_scene_tilemap_get_tile_uv_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_get_tile_uv_t", &st);
@@ -20655,7 +20655,7 @@ static int32_t icall_out_SceneFindNodesByTagDeep_n2(uint64_t h)
         return (int32_t)(b->n2);
 }
 
-static float icall_out_JparticleCfgDefault_ret_x(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_x(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20666,7 +20666,7 @@ static float icall_out_JparticleCfgDefault_ret_x(uint64_t h)
         return (float)(b->ret.x);
 }
 
-static float icall_out_JparticleCfgDefault_ret_y(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_y(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20677,7 +20677,7 @@ static float icall_out_JparticleCfgDefault_ret_y(uint64_t h)
         return (float)(b->ret.y);
 }
 
-static float icall_out_JparticleCfgDefault_ret_spawn_radius(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_spawn_radius(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20688,7 +20688,7 @@ static float icall_out_JparticleCfgDefault_ret_spawn_radius(uint64_t h)
         return (float)(b->ret.spawn_radius);
 }
 
-static float icall_out_JparticleCfgDefault_ret_direction(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_direction(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20699,7 +20699,7 @@ static float icall_out_JparticleCfgDefault_ret_direction(uint64_t h)
         return (float)(b->ret.direction);
 }
 
-static float icall_out_JparticleCfgDefault_ret_spread(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_spread(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20710,7 +20710,7 @@ static float icall_out_JparticleCfgDefault_ret_spread(uint64_t h)
         return (float)(b->ret.spread);
 }
 
-static float icall_out_JparticleCfgDefault_ret_speed_min(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_speed_min(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20721,7 +20721,7 @@ static float icall_out_JparticleCfgDefault_ret_speed_min(uint64_t h)
         return (float)(b->ret.speed_min);
 }
 
-static float icall_out_JparticleCfgDefault_ret_speed_max(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_speed_max(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20732,7 +20732,7 @@ static float icall_out_JparticleCfgDefault_ret_speed_max(uint64_t h)
         return (float)(b->ret.speed_max);
 }
 
-static float icall_out_JparticleCfgDefault_ret_lifetime_min(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_lifetime_min(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20743,7 +20743,7 @@ static float icall_out_JparticleCfgDefault_ret_lifetime_min(uint64_t h)
         return (float)(b->ret.lifetime_min);
 }
 
-static float icall_out_JparticleCfgDefault_ret_lifetime_max(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_lifetime_max(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20754,7 +20754,7 @@ static float icall_out_JparticleCfgDefault_ret_lifetime_max(uint64_t h)
         return (float)(b->ret.lifetime_max);
 }
 
-static float icall_out_JparticleCfgDefault_ret_size_start(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_size_start(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20765,7 +20765,7 @@ static float icall_out_JparticleCfgDefault_ret_size_start(uint64_t h)
         return (float)(b->ret.size_start);
 }
 
-static float icall_out_JparticleCfgDefault_ret_size_end(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_size_end(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20776,7 +20776,7 @@ static float icall_out_JparticleCfgDefault_ret_size_end(uint64_t h)
         return (float)(b->ret.size_end);
 }
 
-static float icall_out_JparticleCfgDefault_ret_r(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_r(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20787,7 +20787,7 @@ static float icall_out_JparticleCfgDefault_ret_r(uint64_t h)
         return (float)(b->ret.r);
 }
 
-static float icall_out_JparticleCfgDefault_ret_g(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_g(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20798,7 +20798,7 @@ static float icall_out_JparticleCfgDefault_ret_g(uint64_t h)
         return (float)(b->ret.g);
 }
 
-static float icall_out_JparticleCfgDefault_ret_b(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_b(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20809,7 +20809,7 @@ static float icall_out_JparticleCfgDefault_ret_b(uint64_t h)
         return (float)(b->ret.b);
 }
 
-static float icall_out_JparticleCfgDefault_ret_a(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_a(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20820,7 +20820,7 @@ static float icall_out_JparticleCfgDefault_ret_a(uint64_t h)
         return (float)(b->ret.a);
 }
 
-static float icall_out_JparticleCfgDefault_ret_fadeout(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_fadeout(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20831,7 +20831,7 @@ static float icall_out_JparticleCfgDefault_ret_fadeout(uint64_t h)
         return (float)(b->ret.fadeout);
 }
 
-static int32_t icall_out_JparticleCfgDefault_ret_burst(uint64_t h)
+static int32_t icall_out_ParticleCfgDefault_ret_burst(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20842,7 +20842,7 @@ static int32_t icall_out_JparticleCfgDefault_ret_burst(uint64_t h)
         return (int32_t)(b->ret.burst);
 }
 
-static float icall_out_JparticleCfgDefault_ret_rate(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_rate(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20853,7 +20853,7 @@ static float icall_out_JparticleCfgDefault_ret_rate(uint64_t h)
         return (float)(b->ret.rate);
 }
 
-static int32_t icall_out_JparticleCfgDefault_ret_gravity(uint64_t h)
+static int32_t icall_out_ParticleCfgDefault_ret_gravity(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20864,7 +20864,7 @@ static int32_t icall_out_JparticleCfgDefault_ret_gravity(uint64_t h)
         return (int32_t)(b->ret.gravity);
 }
 
-static float icall_out_JparticleCfgDefault_ret_gravity_y(uint64_t h)
+static float icall_out_ParticleCfgDefault_ret_gravity_y(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_r2d_particle_cfg_default_t* b = (sloth_out_sloth_r2d_particle_cfg_default_t*)sloth_obj_deref(h, "sloth_out_sloth_r2d_particle_cfg_default_t", &st);
@@ -20875,7 +20875,7 @@ static float icall_out_JparticleCfgDefault_ret_gravity_y(uint64_t h)
         return (float)(b->ret.gravity_y);
 }
 
-static int32_t icall_out_NetmessageCopyData_ret(uint64_t h)
+static int32_t icall_out_NetMessageCopyData_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_net_netmessage_copy_data_t* b = (sloth_out_sloth_net_netmessage_copy_data_t*)sloth_obj_deref(h, "sloth_out_sloth_net_netmessage_copy_data_t", &st);
@@ -20886,7 +20886,7 @@ static int32_t icall_out_NetmessageCopyData_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static int32_t icall_out_NetmessageCopyData_o1(uint64_t h, void* dst, int32_t cap)
+static int32_t icall_out_NetMessageCopyData_o1(uint64_t h, void* dst, int32_t cap)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_net_netmessage_copy_data_t* b = (sloth_out_sloth_net_netmessage_copy_data_t*)sloth_obj_deref(h, "sloth_out_sloth_net_netmessage_copy_data_t", &st);
@@ -20901,7 +20901,7 @@ static int32_t icall_out_NetmessageCopyData_o1(uint64_t h, void* dst, int32_t ca
         return n;
 }
 
-static int32_t icall_out_NetmessageCopyData_n1(uint64_t h)
+static int32_t icall_out_NetMessageCopyData_n1(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_net_netmessage_copy_data_t* b = (sloth_out_sloth_net_netmessage_copy_data_t*)sloth_obj_deref(h, "sloth_out_sloth_net_netmessage_copy_data_t", &st);
@@ -20912,7 +20912,7 @@ static int32_t icall_out_NetmessageCopyData_n1(uint64_t h)
         return (int32_t)(b->n1);
 }
 
-static int32_t icall_out_SlothSysGetLocalIp_ret(uint64_t h)
+static int32_t icall_out_SocketGetLocalIp_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_sys_get_local_ip_t* b = (sloth_out_sloth_sys_get_local_ip_t*)sloth_obj_deref(h, "sloth_out_sloth_sys_get_local_ip_t", &st);
@@ -20923,7 +20923,7 @@ static int32_t icall_out_SlothSysGetLocalIp_ret(uint64_t h)
         return (int32_t)(b->ret);
 }
 
-static uint32_t icall_out_SlothSysGetLocalIp_o1(uint64_t h, int32_t idx)
+static uint32_t icall_out_SocketGetLocalIp_o1(uint64_t h, int32_t idx)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_sys_get_local_ip_t* b = (sloth_out_sloth_sys_get_local_ip_t*)sloth_obj_deref(h, "sloth_out_sloth_sys_get_local_ip_t", &st);
@@ -20935,7 +20935,7 @@ static uint32_t icall_out_SlothSysGetLocalIp_o1(uint64_t h, int32_t idx)
         return (uint32_t)(b->o1[idx]);
 }
 
-static int32_t icall_out_SlothSysGetLocalIp_n1(uint64_t h)
+static int32_t icall_out_SocketGetLocalIp_n1(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_sys_get_local_ip_t* b = (sloth_out_sloth_sys_get_local_ip_t*)sloth_obj_deref(h, "sloth_out_sloth_sys_get_local_ip_t", &st);
@@ -21122,7 +21122,7 @@ static int64_t icall_out_Collision3dfGetRayQuadFromPoints_ret_normal_z(uint64_t 
         return (int64_t)(b->ret.normal.z);
 }
 
-static int32_t icall_out_SlothSceneTilemapObjectLayerGet_ret_found(uint64_t h)
+static int32_t icall_out_TilemapObjectLayerGet_ret_found(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_object_layer_get_t* b = (sloth_out_sloth_scene_tilemap_object_layer_get_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_object_layer_get_t", &st);
@@ -21133,7 +21133,7 @@ static int32_t icall_out_SlothSceneTilemapObjectLayerGet_ret_found(uint64_t h)
         return (int32_t)(b->ret.found);
 }
 
-static int32_t icall_out_SlothSceneTilemapObjectLayerGet_ret_id(uint64_t h)
+static int32_t icall_out_TilemapObjectLayerGet_ret_id(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_object_layer_get_t* b = (sloth_out_sloth_scene_tilemap_object_layer_get_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_object_layer_get_t", &st);
@@ -21144,7 +21144,7 @@ static int32_t icall_out_SlothSceneTilemapObjectLayerGet_ret_id(uint64_t h)
         return (int32_t)(b->ret.id);
 }
 
-static int32_t icall_out_SlothSceneTilemapObjectLayerGet_ret_shape(uint64_t h)
+static int32_t icall_out_TilemapObjectLayerGet_ret_shape(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_object_layer_get_t* b = (sloth_out_sloth_scene_tilemap_object_layer_get_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_object_layer_get_t", &st);
@@ -21155,7 +21155,7 @@ static int32_t icall_out_SlothSceneTilemapObjectLayerGet_ret_shape(uint64_t h)
         return (int32_t)(b->ret.shape);
 }
 
-static float icall_out_SlothSceneTilemapObjectLayerGet_ret_x(uint64_t h)
+static float icall_out_TilemapObjectLayerGet_ret_x(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_object_layer_get_t* b = (sloth_out_sloth_scene_tilemap_object_layer_get_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_object_layer_get_t", &st);
@@ -21166,7 +21166,7 @@ static float icall_out_SlothSceneTilemapObjectLayerGet_ret_x(uint64_t h)
         return (float)(b->ret.x);
 }
 
-static float icall_out_SlothSceneTilemapObjectLayerGet_ret_y(uint64_t h)
+static float icall_out_TilemapObjectLayerGet_ret_y(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_object_layer_get_t* b = (sloth_out_sloth_scene_tilemap_object_layer_get_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_object_layer_get_t", &st);
@@ -21177,7 +21177,7 @@ static float icall_out_SlothSceneTilemapObjectLayerGet_ret_y(uint64_t h)
         return (float)(b->ret.y);
 }
 
-static float icall_out_SlothSceneTilemapObjectLayerGet_ret_width(uint64_t h)
+static float icall_out_TilemapObjectLayerGet_ret_width(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_object_layer_get_t* b = (sloth_out_sloth_scene_tilemap_object_layer_get_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_object_layer_get_t", &st);
@@ -21188,7 +21188,7 @@ static float icall_out_SlothSceneTilemapObjectLayerGet_ret_width(uint64_t h)
         return (float)(b->ret.width);
 }
 
-static float icall_out_SlothSceneTilemapObjectLayerGet_ret_height(uint64_t h)
+static float icall_out_TilemapObjectLayerGet_ret_height(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_object_layer_get_t* b = (sloth_out_sloth_scene_tilemap_object_layer_get_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_object_layer_get_t", &st);
@@ -21199,7 +21199,7 @@ static float icall_out_SlothSceneTilemapObjectLayerGet_ret_height(uint64_t h)
         return (float)(b->ret.height);
 }
 
-static float icall_out_SlothSceneTilemapObjectLayerGet_ret_rotation(uint64_t h)
+static float icall_out_TilemapObjectLayerGet_ret_rotation(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_scene_tilemap_object_layer_get_t* b = (sloth_out_sloth_scene_tilemap_object_layer_get_t*)sloth_obj_deref(h, "sloth_out_sloth_scene_tilemap_object_layer_get_t", &st);
@@ -21210,7 +21210,7 @@ static float icall_out_SlothSceneTilemapObjectLayerGet_ret_rotation(uint64_t h)
         return (float)(b->ret.rotation);
 }
 
-static int32_t icall_out_SlothCollisionGjk3dfBoxBox_ret_hit(uint64_t h)
+static int32_t icall_out_Gjk3dfBoxBox_ret_hit(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_gjk3df_box_box_t* b = (sloth_out_sloth_collision_gjk3df_box_box_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_gjk3df_box_box_t", &st);
@@ -21221,7 +21221,7 @@ static int32_t icall_out_SlothCollisionGjk3dfBoxBox_ret_hit(uint64_t h)
         return (int32_t)(b->ret.hit);
 }
 
-static int64_t icall_out_SlothCollisionGjk3dfBoxBox_ret_normal_x(uint64_t h)
+static int64_t icall_out_Gjk3dfBoxBox_ret_normal_x(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_gjk3df_box_box_t* b = (sloth_out_sloth_collision_gjk3df_box_box_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_gjk3df_box_box_t", &st);
@@ -21232,7 +21232,7 @@ static int64_t icall_out_SlothCollisionGjk3dfBoxBox_ret_normal_x(uint64_t h)
         return (int64_t)(b->ret.normal.x);
 }
 
-static int64_t icall_out_SlothCollisionGjk3dfBoxBox_ret_normal_y(uint64_t h)
+static int64_t icall_out_Gjk3dfBoxBox_ret_normal_y(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_gjk3df_box_box_t* b = (sloth_out_sloth_collision_gjk3df_box_box_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_gjk3df_box_box_t", &st);
@@ -21243,7 +21243,7 @@ static int64_t icall_out_SlothCollisionGjk3dfBoxBox_ret_normal_y(uint64_t h)
         return (int64_t)(b->ret.normal.y);
 }
 
-static int64_t icall_out_SlothCollisionGjk3dfBoxBox_ret_normal_z(uint64_t h)
+static int64_t icall_out_Gjk3dfBoxBox_ret_normal_z(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_gjk3df_box_box_t* b = (sloth_out_sloth_collision_gjk3df_box_box_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_gjk3df_box_box_t", &st);
@@ -21254,7 +21254,7 @@ static int64_t icall_out_SlothCollisionGjk3dfBoxBox_ret_normal_z(uint64_t h)
         return (int64_t)(b->ret.normal.z);
 }
 
-static int64_t icall_out_SlothCollisionGjk3dfBoxBox_ret_depth(uint64_t h)
+static int64_t icall_out_Gjk3dfBoxBox_ret_depth(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_gjk3df_box_box_t* b = (sloth_out_sloth_collision_gjk3df_box_box_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_gjk3df_box_box_t", &st);
@@ -21265,7 +21265,7 @@ static int64_t icall_out_SlothCollisionGjk3dfBoxBox_ret_depth(uint64_t h)
         return (int64_t)(b->ret.depth);
 }
 
-static int32_t icall_out_SlothCollisionGjk3dfMeshBox_ret_hit(uint64_t h)
+static int32_t icall_out_Gjk3dfMeshBox_ret_hit(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_gjk3df_mesh_box_t* b = (sloth_out_sloth_collision_gjk3df_mesh_box_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_gjk3df_mesh_box_t", &st);
@@ -21276,7 +21276,7 @@ static int32_t icall_out_SlothCollisionGjk3dfMeshBox_ret_hit(uint64_t h)
         return (int32_t)(b->ret.hit);
 }
 
-static int64_t icall_out_SlothCollisionGjk3dfMeshBox_ret_normal_x(uint64_t h)
+static int64_t icall_out_Gjk3dfMeshBox_ret_normal_x(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_gjk3df_mesh_box_t* b = (sloth_out_sloth_collision_gjk3df_mesh_box_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_gjk3df_mesh_box_t", &st);
@@ -21287,7 +21287,7 @@ static int64_t icall_out_SlothCollisionGjk3dfMeshBox_ret_normal_x(uint64_t h)
         return (int64_t)(b->ret.normal.x);
 }
 
-static int64_t icall_out_SlothCollisionGjk3dfMeshBox_ret_normal_y(uint64_t h)
+static int64_t icall_out_Gjk3dfMeshBox_ret_normal_y(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_gjk3df_mesh_box_t* b = (sloth_out_sloth_collision_gjk3df_mesh_box_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_gjk3df_mesh_box_t", &st);
@@ -21298,7 +21298,7 @@ static int64_t icall_out_SlothCollisionGjk3dfMeshBox_ret_normal_y(uint64_t h)
         return (int64_t)(b->ret.normal.y);
 }
 
-static int64_t icall_out_SlothCollisionGjk3dfMeshBox_ret_normal_z(uint64_t h)
+static int64_t icall_out_Gjk3dfMeshBox_ret_normal_z(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_gjk3df_mesh_box_t* b = (sloth_out_sloth_collision_gjk3df_mesh_box_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_gjk3df_mesh_box_t", &st);
@@ -21309,7 +21309,7 @@ static int64_t icall_out_SlothCollisionGjk3dfMeshBox_ret_normal_z(uint64_t h)
         return (int64_t)(b->ret.normal.z);
 }
 
-static int64_t icall_out_SlothCollisionGjk3dfMeshBox_ret_depth(uint64_t h)
+static int64_t icall_out_Gjk3dfMeshBox_ret_depth(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
         sloth_out_sloth_collision_gjk3df_mesh_box_t* b = (sloth_out_sloth_collision_gjk3df_mesh_box_t*)sloth_obj_deref(h, "sloth_out_sloth_collision_gjk3df_mesh_box_t", &st);
@@ -21327,39 +21327,39 @@ static uint32_t icall_destroy_count(void) { return sloth_obj_destroy_count(); }
 
 void csopen_api(void)
 {
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsRandomCreate", (const void*)icall_SlothCoreUtilsRandomCreate);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsRandomDestroy", (const void*)icall_SlothCoreUtilsRandomDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsRandomNext", (const void*)icall_SlothCoreUtilsRandomNext);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsRandomGetState", (const void*)icall_SlothCoreUtilsRandomGetState);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsRandomSetState", (const void*)icall_SlothCoreUtilsRandomSetState);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsRandomCreate", (const void*)icall_UtilsRandomCreate);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsRandomDestroy", (const void*)icall_UtilsRandomDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsRandomNext", (const void*)icall_UtilsRandomNext);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsRandomGetState", (const void*)icall_UtilsRandomGetState);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsRandomSetState", (const void*)icall_UtilsRandomSetState);
         csx_register_internal_call("Sloth.Internal.Native::LcgRandomCreate", (const void*)icall_LcgRandomCreate);
         csx_register_internal_call("Sloth.Internal.Native::LcgRandomDestroy", (const void*)icall_LcgRandomDestroy);
         csx_register_internal_call("Sloth.Internal.Native::LcgRandomNext", (const void*)icall_LcgRandomNext);
         csx_register_internal_call("Sloth.Internal.Native::LcgRandomGetState", (const void*)icall_LcgRandomGetState);
         csx_register_internal_call("Sloth.Internal.Native::LcgRandomSetState", (const void*)icall_LcgRandomSetState);
-        csx_register_internal_call("Sloth.Internal.Native::JpmConfigDefault", (const void*)icall_JpmConfigDefault);
-        csx_register_internal_call("Sloth.Internal.Native::JpmConfigAddSpawn", (const void*)icall_JpmConfigAddSpawn);
-        csx_register_internal_call("Sloth.Internal.Native::JpmWaveSeed", (const void*)icall_JpmWaveSeed);
-        csx_register_internal_call("Sloth.Internal.Native::JpmGenerateSeed", (const void*)icall_JpmGenerateSeed);
-        csx_register_internal_call("Sloth.Internal.Native::JpmGenerate", (const void*)icall_JpmGenerate);
-        csx_register_internal_call("Sloth.Internal.Native::JpmRasterize", (const void*)icall_JpmRasterize);
-        csx_register_internal_call("Sloth.Internal.Native::JpmBfs", (const void*)icall_JpmBfs);
-        csx_register_internal_call("Sloth.Internal.Native::JpmSampleOpenTiles", (const void*)icall_JpmSampleOpenTiles);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsStrdup", (const void*)icall_SlothCoreUtilsStrdup);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsGetCurrentTime", (const void*)icall_SlothCoreUtilsGetCurrentTime);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsCurrentDatetime", (const void*)icall_SlothCoreUtilsCurrentDatetime);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsReadFile", (const void*)icall_SlothCoreUtilsReadFile);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsCheckFile", (const void*)icall_SlothCoreUtilsCheckFile);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsAppendFile", (const void*)icall_SlothCoreUtilsAppendFile);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsReadScript", (const void*)icall_SlothCoreUtilsReadScript);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsBit2short", (const void*)icall_SlothCoreUtilsBit2short);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsShort2bit", (const void*)icall_SlothCoreUtilsShort2bit);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsBit2int", (const void*)icall_SlothCoreUtilsBit2int);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsInt2bit", (const void*)icall_SlothCoreUtilsInt2bit);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsWaitDelay", (const void*)icall_SlothCoreUtilsWaitDelay);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsMd5x", (const void*)icall_SlothCoreUtilsMd5x);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsDesCrypt", (const void*)icall_SlothCoreUtilsDesCrypt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreUtilsDesDecrypt", (const void*)icall_SlothCoreUtilsDesDecrypt);
+        csx_register_internal_call("Sloth.Internal.Native::PmConfigDefault", (const void*)icall_PmConfigDefault);
+        csx_register_internal_call("Sloth.Internal.Native::PmConfigAddSpawn", (const void*)icall_PmConfigAddSpawn);
+        csx_register_internal_call("Sloth.Internal.Native::PmWaveSeed", (const void*)icall_PmWaveSeed);
+        csx_register_internal_call("Sloth.Internal.Native::PmGenerateSeed", (const void*)icall_PmGenerateSeed);
+        csx_register_internal_call("Sloth.Internal.Native::PmGenerate", (const void*)icall_PmGenerate);
+        csx_register_internal_call("Sloth.Internal.Native::PmRasterize", (const void*)icall_PmRasterize);
+        csx_register_internal_call("Sloth.Internal.Native::PmBfs", (const void*)icall_PmBfs);
+        csx_register_internal_call("Sloth.Internal.Native::PmSampleOpenTiles", (const void*)icall_PmSampleOpenTiles);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsStrdup", (const void*)icall_UtilsStrdup);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsGetCurrentTime", (const void*)icall_UtilsGetCurrentTime);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsCurrentDatetime", (const void*)icall_UtilsCurrentDatetime);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsReadFile", (const void*)icall_UtilsReadFile);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsCheckFile", (const void*)icall_UtilsCheckFile);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsAppendFile", (const void*)icall_UtilsAppendFile);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsReadScript", (const void*)icall_UtilsReadScript);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsBit2short", (const void*)icall_UtilsBit2short);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsShort2bit", (const void*)icall_UtilsShort2bit);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsBit2int", (const void*)icall_UtilsBit2int);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsInt2bit", (const void*)icall_UtilsInt2bit);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsWaitDelay", (const void*)icall_UtilsWaitDelay);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsMd5x", (const void*)icall_UtilsMd5x);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsDesCrypt", (const void*)icall_UtilsDesCrypt);
+        csx_register_internal_call("Sloth.Internal.Native::UtilsDesDecrypt", (const void*)icall_UtilsDesDecrypt);
         csx_register_internal_call("Sloth.Internal.Native::SdbmHash", (const void*)icall_SdbmHash);
         csx_register_internal_call("Sloth.Internal.Native::Fnv1aHash", (const void*)icall_Fnv1aHash);
         csx_register_internal_call("Sloth.Internal.Native::JenkinsHash", (const void*)icall_JenkinsHash);
@@ -21380,12 +21380,12 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::UnpackInt64", (const void*)icall_UnpackInt64);
         csx_register_internal_call("Sloth.Internal.Native::PackString", (const void*)icall_PackString);
         csx_register_internal_call("Sloth.Internal.Native::UnpackString", (const void*)icall_UnpackString);
-        csx_register_internal_call("Sloth.Internal.Native::JtimerDestroy", (const void*)icall_JtimerDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::JtimerTrigger", (const void*)icall_JtimerTrigger);
-        csx_register_internal_call("Sloth.Internal.Native::JtimerSetInterval", (const void*)icall_JtimerSetInterval);
-        csx_register_internal_call("Sloth.Internal.Native::JtimerSetActive", (const void*)icall_JtimerSetActive);
-        csx_register_internal_call("Sloth.Internal.Native::JtimerReset", (const void*)icall_JtimerReset);
-        csx_register_internal_call("Sloth.Internal.Native::JtimerGetElapsed", (const void*)icall_JtimerGetElapsed);
+        csx_register_internal_call("Sloth.Internal.Native::TimerDestroy", (const void*)icall_TimerDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::TimerTrigger", (const void*)icall_TimerTrigger);
+        csx_register_internal_call("Sloth.Internal.Native::TimerSetInterval", (const void*)icall_TimerSetInterval);
+        csx_register_internal_call("Sloth.Internal.Native::TimerSetActive", (const void*)icall_TimerSetActive);
+        csx_register_internal_call("Sloth.Internal.Native::TimerReset", (const void*)icall_TimerReset);
+        csx_register_internal_call("Sloth.Internal.Native::TimerGetElapsed", (const void*)icall_TimerGetElapsed);
         csx_register_internal_call("Sloth.Internal.Native::InitEnv", (const void*)icall_InitEnv);
         csx_register_internal_call("Sloth.Internal.Native::QuitEnv", (const void*)icall_QuitEnv);
         csx_register_internal_call("Sloth.Internal.Native::GetError", (const void*)icall_GetError);
@@ -21504,23 +21504,23 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::TextUpdatex", (const void*)icall_TextUpdatex);
         csx_register_internal_call("Sloth.Internal.Native::TextUpdate", (const void*)icall_TextUpdate);
         csx_register_internal_call("Sloth.Internal.Native::TextDestroy", (const void*)icall_TextDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::JtextPrint", (const void*)icall_JtextPrint);
-        csx_register_internal_call("Sloth.Internal.Native::JtextPrintx", (const void*)icall_JtextPrintx);
+        csx_register_internal_call("Sloth.Internal.Native::TextPrint", (const void*)icall_TextPrint);
+        csx_register_internal_call("Sloth.Internal.Native::TextPrintx", (const void*)icall_TextPrintx);
         csx_register_internal_call("Sloth.Internal.Native::R2dFrect", (const void*)icall_R2dFrect);
         csx_register_internal_call("Sloth.Internal.Native::R2dFpx", (const void*)icall_R2dFpx);
         csx_register_internal_call("Sloth.Internal.Native::R2dDrawPointF", (const void*)icall_R2dDrawPointF);
         csx_register_internal_call("Sloth.Internal.Native::ShapeDrawRectangleF", (const void*)icall_ShapeDrawRectangleF);
         csx_register_internal_call("Sloth.Internal.Native::ShapeDrawLineF", (const void*)icall_ShapeDrawLineF);
         csx_register_internal_call("Sloth.Internal.Native::ImageDraw1F", (const void*)icall_ImageDraw1F);
-        csx_register_internal_call("Sloth.Internal.Native::JtextPrintf", (const void*)icall_JtextPrintf);
-        csx_register_internal_call("Sloth.Internal.Native::JtextPrintfScaled", (const void*)icall_JtextPrintfScaled);
+        csx_register_internal_call("Sloth.Internal.Native::TextPrintf", (const void*)icall_TextPrintf);
+        csx_register_internal_call("Sloth.Internal.Native::TextPrintfScaled", (const void*)icall_TextPrintfScaled);
         csx_register_internal_call("Sloth.Internal.Native::TextGetWidth", (const void*)icall_TextGetWidth);
         csx_register_internal_call("Sloth.Internal.Native::TextGetHeight", (const void*)icall_TextGetHeight);
-        csx_register_internal_call("Sloth.Internal.Native::JtextCacheClear", (const void*)icall_JtextCacheClear);
-        csx_register_internal_call("Sloth.Internal.Native::JtextCacheSetLimit", (const void*)icall_JtextCacheSetLimit);
-        csx_register_internal_call("Sloth.Internal.Native::JtextCacheGetCount", (const void*)icall_JtextCacheGetCount);
-        csx_register_internal_call("Sloth.Internal.Native::JtextCacheSweep", (const void*)icall_JtextCacheSweep);
-        csx_register_internal_call("Sloth.Internal.Native::JtextMeasurex", (const void*)icall_JtextMeasurex);
+        csx_register_internal_call("Sloth.Internal.Native::TextCacheClear", (const void*)icall_TextCacheClear);
+        csx_register_internal_call("Sloth.Internal.Native::TextCacheSetLimit", (const void*)icall_TextCacheSetLimit);
+        csx_register_internal_call("Sloth.Internal.Native::TextCacheGetCount", (const void*)icall_TextCacheGetCount);
+        csx_register_internal_call("Sloth.Internal.Native::TextCacheSweep", (const void*)icall_TextCacheSweep);
+        csx_register_internal_call("Sloth.Internal.Native::TextMeasurex", (const void*)icall_TextMeasurex);
         csx_register_internal_call("Sloth.Internal.Native::AnimationCreate", (const void*)icall_AnimationCreate);
         csx_register_internal_call("Sloth.Internal.Native::AnimationDestroy", (const void*)icall_AnimationDestroy);
         csx_register_internal_call("Sloth.Internal.Native::AnimationReset", (const void*)icall_AnimationReset);
@@ -21590,7 +21590,7 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::R3dDrawRect2d", (const void*)icall_R3dDrawRect2d);
         csx_register_internal_call("Sloth.Internal.Native::R3dDrawMesh2d", (const void*)icall_R3dDrawMesh2d);
         csx_register_internal_call("Sloth.Internal.Native::R3dDrawTex2d", (const void*)icall_R3dDrawTex2d);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR3dDrawUiTexture", (const void*)icall_SlothR3dDrawUiTexture);
+        csx_register_internal_call("Sloth.Internal.Native::R3dRendererDrawUiTexture", (const void*)icall_R3dRendererDrawUiTexture);
         csx_register_internal_call("Sloth.Internal.Native::R3dLabelCreate", (const void*)icall_R3dLabelCreate);
         csx_register_internal_call("Sloth.Internal.Native::R3dLabelSetText", (const void*)icall_R3dLabelSetText);
         csx_register_internal_call("Sloth.Internal.Native::R3dLabelDraw", (const void*)icall_R3dLabelDraw);
@@ -21665,10 +21665,10 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::R3dSetLightBlock", (const void*)icall_R3dSetLightBlock);
         csx_register_internal_call("Sloth.Internal.Native::R3dDrawMeshLit", (const void*)icall_R3dDrawMeshLit);
         csx_register_internal_call("Sloth.Internal.Native::R3dDrawMeshLitColor", (const void*)icall_R3dDrawMeshLitColor);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR3dFovRayDist", (const void*)icall_SlothR3dFovRayDist);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR3dFovComputeRadii", (const void*)icall_SlothR3dFovComputeRadii);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR3dFovDraw", (const void*)icall_SlothR3dFovDraw);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dFovDraw2d", (const void*)icall_SlothR2dFovDraw2d);
+        csx_register_internal_call("Sloth.Internal.Native::R3dRendererFovRayDist", (const void*)icall_R3dRendererFovRayDist);
+        csx_register_internal_call("Sloth.Internal.Native::R3dRendererFovComputeRadii", (const void*)icall_R3dRendererFovComputeRadii);
+        csx_register_internal_call("Sloth.Internal.Native::R3dRendererFovDraw", (const void*)icall_R3dRendererFovDraw);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererFovDraw2d", (const void*)icall_R2dRendererFovDraw2d);
         csx_register_internal_call("Sloth.Internal.Native::Collision2dGetRayCircle", (const void*)icall_Collision2dGetRayCircle);
         csx_register_internal_call("Sloth.Internal.Native::Collision2dGetRayRectangle", (const void*)icall_Collision2dGetRayRectangle);
         csx_register_internal_call("Sloth.Internal.Native::Collision2dGetRayRectanglex", (const void*)icall_Collision2dGetRayRectanglex);
@@ -21714,8 +21714,8 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::FindMinSeparation", (const void*)icall_FindMinSeparation);
         csx_register_internal_call("Sloth.Internal.Native::Collision2dfGetPolygons", (const void*)icall_Collision2dfGetPolygons);
         csx_register_internal_call("Sloth.Internal.Native::Collision2dfSweptObb", (const void*)icall_Collision2dfSweptObb);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathTilemapSweepX", (const void*)icall_SlothMathTilemapSweepX);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathTilemapSweepY", (const void*)icall_SlothMathTilemapSweepY);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapSweepX", (const void*)icall_TilemapSweepX);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapSweepY", (const void*)icall_TilemapSweepY);
         csx_register_internal_call("Sloth.Internal.Native::Collision3dfGetRayTriangle", (const void*)icall_Collision3dfGetRayTriangle);
         csx_register_internal_call("Sloth.Internal.Native::Collision3dfGetRayQuad", (const void*)icall_Collision3dfGetRayQuad);
         csx_register_internal_call("Sloth.Internal.Native::Collision3dfGetRaySphere", (const void*)icall_Collision3dfGetRaySphere);
@@ -21744,50 +21744,50 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::Gjk3dInitCylinder", (const void*)icall_Gjk3dInitCylinder);
         csx_register_internal_call("Sloth.Internal.Native::Gjk3dInitCone", (const void*)icall_Gjk3dInitCone);
         csx_register_internal_call("Sloth.Internal.Native::Gjk3dInitMesh", (const void*)icall_Gjk3dInitMesh);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorCreate", (const void*)icall_JanimatorCreate);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorDestroy", (const void*)icall_JanimatorDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorSetFloat", (const void*)icall_JanimatorSetFloat);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorSetInt", (const void*)icall_JanimatorSetInt);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorSetBool", (const void*)icall_JanimatorSetBool);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorSetTrigger", (const void*)icall_JanimatorSetTrigger);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorGetFloat", (const void*)icall_JanimatorGetFloat);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorGetInt", (const void*)icall_JanimatorGetInt);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorGetBool", (const void*)icall_JanimatorGetBool);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorAddState", (const void*)icall_JanimatorAddState);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorSetDefaultState", (const void*)icall_JanimatorSetDefaultState);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorStateAddClip", (const void*)icall_JanimatorStateAddClip);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorStateAddColor", (const void*)icall_JanimatorStateAddColor);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorStateSetLoop", (const void*)icall_JanimatorStateSetLoop);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorStateSetSpeed", (const void*)icall_JanimatorStateSetSpeed);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorStateSetBlend", (const void*)icall_JanimatorStateSetBlend);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorStateAddMotion", (const void*)icall_JanimatorStateAddMotion);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorAddTransition", (const void*)icall_JanimatorAddTransition);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorAddAnyTransition", (const void*)icall_JanimatorAddAnyTransition);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorTransitionAddCond", (const void*)icall_JanimatorTransitionAddCond);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorTransitionSetExitTime", (const void*)icall_JanimatorTransitionSetExitTime);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorUpdate", (const void*)icall_JanimatorUpdate);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorDraw", (const void*)icall_JanimatorDraw);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorSetFlipH", (const void*)icall_JanimatorSetFlipH);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorCurrentState", (const void*)icall_JanimatorCurrentState);
-        csx_register_internal_call("Sloth.Internal.Native::JspineAssetLoad", (const void*)icall_JspineAssetLoad);
-        csx_register_internal_call("Sloth.Internal.Native::JspineAssetFree", (const void*)icall_JspineAssetFree);
-        csx_register_internal_call("Sloth.Internal.Native::JspineAssetAnimationCount", (const void*)icall_JspineAssetAnimationCount);
-        csx_register_internal_call("Sloth.Internal.Native::JspineAssetAnimationDuration", (const void*)icall_JspineAssetAnimationDuration);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceInit", (const void*)icall_JspineInstanceInit);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceFree", (const void*)icall_JspineInstanceFree);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceReset", (const void*)icall_JspineInstanceReset);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceSetAnimation", (const void*)icall_JspineInstanceSetAnimation);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceAddAnimation", (const void*)icall_JspineInstanceAddAnimation);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceUpdate", (const void*)icall_JspineInstanceUpdate);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceSync", (const void*)icall_JspineInstanceSync);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceDraw", (const void*)icall_JspineInstanceDraw);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceSetPosition", (const void*)icall_JspineInstanceSetPosition);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceSetScale", (const void*)icall_JspineInstanceSetScale);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceSetRotation", (const void*)icall_JspineInstanceSetRotation);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceSetFlipX", (const void*)icall_JspineInstanceSetFlipX);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceSetAlpha", (const void*)icall_JspineInstanceSetAlpha);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceSetTint", (const void*)icall_JspineInstanceSetTint);
-        csx_register_internal_call("Sloth.Internal.Native::JspineInstanceBounds", (const void*)icall_JspineInstanceBounds);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorCreate", (const void*)icall_AnimatorCreate);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorDestroy", (const void*)icall_AnimatorDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorSetFloat", (const void*)icall_AnimatorSetFloat);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorSetInt", (const void*)icall_AnimatorSetInt);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorSetBool", (const void*)icall_AnimatorSetBool);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorSetTrigger", (const void*)icall_AnimatorSetTrigger);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorGetFloat", (const void*)icall_AnimatorGetFloat);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorGetInt", (const void*)icall_AnimatorGetInt);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorGetBool", (const void*)icall_AnimatorGetBool);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorAddState", (const void*)icall_AnimatorAddState);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorSetDefaultState", (const void*)icall_AnimatorSetDefaultState);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorStateAddClip", (const void*)icall_AnimatorStateAddClip);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorStateAddColor", (const void*)icall_AnimatorStateAddColor);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorStateSetLoop", (const void*)icall_AnimatorStateSetLoop);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorStateSetSpeed", (const void*)icall_AnimatorStateSetSpeed);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorStateSetBlend", (const void*)icall_AnimatorStateSetBlend);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorStateAddMotion", (const void*)icall_AnimatorStateAddMotion);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorAddTransition", (const void*)icall_AnimatorAddTransition);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorAddAnyTransition", (const void*)icall_AnimatorAddAnyTransition);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorTransitionAddCond", (const void*)icall_AnimatorTransitionAddCond);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorTransitionSetExitTime", (const void*)icall_AnimatorTransitionSetExitTime);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorUpdate", (const void*)icall_AnimatorUpdate);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorDraw", (const void*)icall_AnimatorDraw);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorSetFlipH", (const void*)icall_AnimatorSetFlipH);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorCurrentState", (const void*)icall_AnimatorCurrentState);
+        csx_register_internal_call("Sloth.Internal.Native::SpineAssetLoad", (const void*)icall_SpineAssetLoad);
+        csx_register_internal_call("Sloth.Internal.Native::SpineAssetFree", (const void*)icall_SpineAssetFree);
+        csx_register_internal_call("Sloth.Internal.Native::SpineAssetAnimationCount", (const void*)icall_SpineAssetAnimationCount);
+        csx_register_internal_call("Sloth.Internal.Native::SpineAssetAnimationDuration", (const void*)icall_SpineAssetAnimationDuration);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceInit", (const void*)icall_SpineInstanceInit);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceFree", (const void*)icall_SpineInstanceFree);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceReset", (const void*)icall_SpineInstanceReset);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceSetAnimation", (const void*)icall_SpineInstanceSetAnimation);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceAddAnimation", (const void*)icall_SpineInstanceAddAnimation);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceUpdate", (const void*)icall_SpineInstanceUpdate);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceSync", (const void*)icall_SpineInstanceSync);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceDraw", (const void*)icall_SpineInstanceDraw);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceSetPosition", (const void*)icall_SpineInstanceSetPosition);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceSetScale", (const void*)icall_SpineInstanceSetScale);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceSetRotation", (const void*)icall_SpineInstanceSetRotation);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceSetFlipX", (const void*)icall_SpineInstanceSetFlipX);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceSetAlpha", (const void*)icall_SpineInstanceSetAlpha);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceSetTint", (const void*)icall_SpineInstanceSetTint);
+        csx_register_internal_call("Sloth.Internal.Native::SpineInstanceBounds", (const void*)icall_SpineInstanceBounds);
         csx_register_internal_call("Sloth.Internal.Native::LabelCreate", (const void*)icall_LabelCreate);
         csx_register_internal_call("Sloth.Internal.Native::LabelDestroy", (const void*)icall_LabelDestroy);
         csx_register_internal_call("Sloth.Internal.Native::LabelSetText", (const void*)icall_LabelSetText);
@@ -21840,13 +21840,13 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::ComboboxGetSelected", (const void*)icall_ComboboxGetSelected);
         csx_register_internal_call("Sloth.Internal.Native::ComboboxDraw", (const void*)icall_ComboboxDraw);
         csx_register_internal_call("Sloth.Internal.Native::ComboboxProcessEvent", (const void*)icall_ComboboxProcessEvent);
-        csx_register_internal_call("Sloth.Internal.Native::JlayoutGridCreate", (const void*)icall_JlayoutGridCreate);
-        csx_register_internal_call("Sloth.Internal.Native::JlayoutGridDestroy", (const void*)icall_JlayoutGridDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::JlayoutGridNextRow", (const void*)icall_JlayoutGridNextRow);
-        csx_register_internal_call("Sloth.Internal.Native::JlayoutGridSetRow", (const void*)icall_JlayoutGridSetRow);
-        csx_register_internal_call("Sloth.Internal.Native::JlayoutGridCell", (const void*)icall_JlayoutGridCell);
-        csx_register_internal_call("Sloth.Internal.Native::JlayoutGridLabel", (const void*)icall_JlayoutGridLabel);
-        csx_register_internal_call("Sloth.Internal.Native::JlayoutGridButtonRow", (const void*)icall_JlayoutGridButtonRow);
+        csx_register_internal_call("Sloth.Internal.Native::LayoutGridCreate", (const void*)icall_LayoutGridCreate);
+        csx_register_internal_call("Sloth.Internal.Native::LayoutGridDestroy", (const void*)icall_LayoutGridDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::LayoutGridNextRow", (const void*)icall_LayoutGridNextRow);
+        csx_register_internal_call("Sloth.Internal.Native::LayoutGridSetRow", (const void*)icall_LayoutGridSetRow);
+        csx_register_internal_call("Sloth.Internal.Native::LayoutGridCell", (const void*)icall_LayoutGridCell);
+        csx_register_internal_call("Sloth.Internal.Native::LayoutGridLabel", (const void*)icall_LayoutGridLabel);
+        csx_register_internal_call("Sloth.Internal.Native::LayoutGridButtonRow", (const void*)icall_LayoutGridButtonRow);
         csx_register_internal_call("Sloth.Internal.Native::ComboboxInputCreate", (const void*)icall_ComboboxInputCreate);
         csx_register_internal_call("Sloth.Internal.Native::ComboboxInputDestroy", (const void*)icall_ComboboxInputDestroy);
         csx_register_internal_call("Sloth.Internal.Native::ComboboxInputAddItem", (const void*)icall_ComboboxInputAddItem);
@@ -21967,63 +21967,63 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::TooltipSetVisible", (const void*)icall_TooltipSetVisible);
         csx_register_internal_call("Sloth.Internal.Native::TooltipDraw", (const void*)icall_TooltipDraw);
         csx_register_internal_call("Sloth.Internal.Native::TooltipProcessEvent", (const void*)icall_TooltipProcessEvent);
-        csx_register_internal_call("Sloth.Internal.Native::JuiProcessEvent", (const void*)icall_JuiProcessEvent);
-        csx_register_internal_call("Sloth.Internal.Native::JuiCtxCreate", (const void*)icall_JuiCtxCreate);
-        csx_register_internal_call("Sloth.Internal.Native::JuiCtxDestroy", (const void*)icall_JuiCtxDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::JuiBegin", (const void*)icall_JuiBegin);
-        csx_register_internal_call("Sloth.Internal.Native::JuiEnd", (const void*)icall_JuiEnd);
-        csx_register_internal_call("Sloth.Internal.Native::JuiInputMotion", (const void*)icall_JuiInputMotion);
-        csx_register_internal_call("Sloth.Internal.Native::JuiInputDown", (const void*)icall_JuiInputDown);
-        csx_register_internal_call("Sloth.Internal.Native::JuiInputUp", (const void*)icall_JuiInputUp);
-        csx_register_internal_call("Sloth.Internal.Native::JuiInputWheel", (const void*)icall_JuiInputWheel);
-        csx_register_internal_call("Sloth.Internal.Native::JuiInputKey", (const void*)icall_JuiInputKey);
-        csx_register_internal_call("Sloth.Internal.Native::JuiGetMouse", (const void*)icall_JuiGetMouse);
-        csx_register_internal_call("Sloth.Internal.Native::JuiIsDown", (const void*)icall_JuiIsDown);
-        csx_register_internal_call("Sloth.Internal.Native::JuiIsPressed", (const void*)icall_JuiIsPressed);
-        csx_register_internal_call("Sloth.Internal.Native::JuiIsReleased", (const void*)icall_JuiIsReleased);
-        csx_register_internal_call("Sloth.Internal.Native::JuiTakeWheel", (const void*)icall_JuiTakeWheel);
-        csx_register_internal_call("Sloth.Internal.Native::JuiIsShift", (const void*)icall_JuiIsShift);
-        csx_register_internal_call("Sloth.Internal.Native::JuiIsCtrl", (const void*)icall_JuiIsCtrl);
-        csx_register_internal_call("Sloth.Internal.Native::JuiPushClip", (const void*)icall_JuiPushClip);
-        csx_register_internal_call("Sloth.Internal.Native::JuiPopClip", (const void*)icall_JuiPopClip);
-        csx_register_internal_call("Sloth.Internal.Native::JuiResetClip", (const void*)icall_JuiResetClip);
-        csx_register_internal_call("Sloth.Internal.Native::JuiHit", (const void*)icall_JuiHit);
-        csx_register_internal_call("Sloth.Internal.Native::JuiFillRect", (const void*)icall_JuiFillRect);
-        csx_register_internal_call("Sloth.Internal.Native::JuiStrokeRect", (const void*)icall_JuiStrokeRect);
-        csx_register_internal_call("Sloth.Internal.Native::JuiLine", (const void*)icall_JuiLine);
-        csx_register_internal_call("Sloth.Internal.Native::JuiText", (const void*)icall_JuiText);
-        csx_register_internal_call("Sloth.Internal.Native::JuiTextMeasure", (const void*)icall_JuiTextMeasure);
-        csx_register_internal_call("Sloth.Internal.Native::JuiTextCentered", (const void*)icall_JuiTextCentered);
-        csx_register_internal_call("Sloth.Internal.Native::JuiPanelBegin", (const void*)icall_JuiPanelBegin);
-        csx_register_internal_call("Sloth.Internal.Native::JuiPanelEnd", (const void*)icall_JuiPanelEnd);
-        csx_register_internal_call("Sloth.Internal.Native::JuiPanelFrame", (const void*)icall_JuiPanelFrame);
-        csx_register_internal_call("Sloth.Internal.Native::JuiScrollBegin", (const void*)icall_JuiScrollBegin);
-        csx_register_internal_call("Sloth.Internal.Native::JuiScrollEnd", (const void*)icall_JuiScrollEnd);
-        csx_register_internal_call("Sloth.Internal.Native::JuiScrollbar", (const void*)icall_JuiScrollbar);
-        csx_register_internal_call("Sloth.Internal.Native::JuiScrollSetOffset", (const void*)icall_JuiScrollSetOffset);
-        csx_register_internal_call("Sloth.Internal.Native::JuiButton", (const void*)icall_JuiButton);
-        csx_register_internal_call("Sloth.Internal.Native::JuiCheckbox", (const void*)icall_JuiCheckbox);
-        csx_register_internal_call("Sloth.Internal.Native::JuiSlider", (const void*)icall_JuiSlider);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapLoadFileJson", (const void*)icall_JtilemapLoadFileJson);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapDestroy", (const void*)icall_JtilemapDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapGetWidth", (const void*)icall_JtilemapGetWidth);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapGetHeight", (const void*)icall_JtilemapGetHeight);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapGetTilewidth", (const void*)icall_JtilemapGetTilewidth);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapGetTileheight", (const void*)icall_JtilemapGetTileheight);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapResolveGid", (const void*)icall_JtilemapResolveGid);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapGetTileImage", (const void*)icall_JtilemapGetTileImage);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapGetTileDefSize", (const void*)icall_JtilemapGetTileDefSize);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapGetTileUv", (const void*)icall_JtilemapGetTileUv);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapGetAnimTileid", (const void*)icall_JtilemapGetAnimTileid);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapFindTileLayer", (const void*)icall_JtilemapFindTileLayer);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapFindObjectLayer", (const void*)icall_JtilemapFindObjectLayer);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapGetTile", (const void*)icall_JtilemapGetTile);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapRenderCreate", (const void*)icall_JtilemapRenderCreate);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapRenderAll", (const void*)icall_JtilemapRenderAll);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapRenderTiles", (const void*)icall_JtilemapRenderTiles);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapRenderSetTilePx", (const void*)icall_JtilemapRenderSetTilePx);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapRenderLayer", (const void*)icall_JtilemapRenderLayer);
-        csx_register_internal_call("Sloth.Internal.Native::JtilemapRenderDestroy", (const void*)icall_JtilemapRenderDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::UiProcessEvent", (const void*)icall_UiProcessEvent);
+        csx_register_internal_call("Sloth.Internal.Native::UiCtxCreate", (const void*)icall_UiCtxCreate);
+        csx_register_internal_call("Sloth.Internal.Native::UiCtxDestroy", (const void*)icall_UiCtxDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::UiBegin", (const void*)icall_UiBegin);
+        csx_register_internal_call("Sloth.Internal.Native::UiEnd", (const void*)icall_UiEnd);
+        csx_register_internal_call("Sloth.Internal.Native::UiInputMotion", (const void*)icall_UiInputMotion);
+        csx_register_internal_call("Sloth.Internal.Native::UiInputDown", (const void*)icall_UiInputDown);
+        csx_register_internal_call("Sloth.Internal.Native::UiInputUp", (const void*)icall_UiInputUp);
+        csx_register_internal_call("Sloth.Internal.Native::UiInputWheel", (const void*)icall_UiInputWheel);
+        csx_register_internal_call("Sloth.Internal.Native::UiInputKey", (const void*)icall_UiInputKey);
+        csx_register_internal_call("Sloth.Internal.Native::UiGetMouse", (const void*)icall_UiGetMouse);
+        csx_register_internal_call("Sloth.Internal.Native::UiIsDown", (const void*)icall_UiIsDown);
+        csx_register_internal_call("Sloth.Internal.Native::UiIsPressed", (const void*)icall_UiIsPressed);
+        csx_register_internal_call("Sloth.Internal.Native::UiIsReleased", (const void*)icall_UiIsReleased);
+        csx_register_internal_call("Sloth.Internal.Native::UiTakeWheel", (const void*)icall_UiTakeWheel);
+        csx_register_internal_call("Sloth.Internal.Native::UiIsShift", (const void*)icall_UiIsShift);
+        csx_register_internal_call("Sloth.Internal.Native::UiIsCtrl", (const void*)icall_UiIsCtrl);
+        csx_register_internal_call("Sloth.Internal.Native::UiPushClip", (const void*)icall_UiPushClip);
+        csx_register_internal_call("Sloth.Internal.Native::UiPopClip", (const void*)icall_UiPopClip);
+        csx_register_internal_call("Sloth.Internal.Native::UiResetClip", (const void*)icall_UiResetClip);
+        csx_register_internal_call("Sloth.Internal.Native::UiHit", (const void*)icall_UiHit);
+        csx_register_internal_call("Sloth.Internal.Native::UiFillRect", (const void*)icall_UiFillRect);
+        csx_register_internal_call("Sloth.Internal.Native::UiStrokeRect", (const void*)icall_UiStrokeRect);
+        csx_register_internal_call("Sloth.Internal.Native::UiLine", (const void*)icall_UiLine);
+        csx_register_internal_call("Sloth.Internal.Native::UiText", (const void*)icall_UiText);
+        csx_register_internal_call("Sloth.Internal.Native::UiTextMeasure", (const void*)icall_UiTextMeasure);
+        csx_register_internal_call("Sloth.Internal.Native::UiTextCentered", (const void*)icall_UiTextCentered);
+        csx_register_internal_call("Sloth.Internal.Native::UiPanelBegin", (const void*)icall_UiPanelBegin);
+        csx_register_internal_call("Sloth.Internal.Native::UiPanelEnd", (const void*)icall_UiPanelEnd);
+        csx_register_internal_call("Sloth.Internal.Native::UiPanelFrame", (const void*)icall_UiPanelFrame);
+        csx_register_internal_call("Sloth.Internal.Native::UiScrollBegin", (const void*)icall_UiScrollBegin);
+        csx_register_internal_call("Sloth.Internal.Native::UiScrollEnd", (const void*)icall_UiScrollEnd);
+        csx_register_internal_call("Sloth.Internal.Native::UiScrollbar", (const void*)icall_UiScrollbar);
+        csx_register_internal_call("Sloth.Internal.Native::UiScrollSetOffset", (const void*)icall_UiScrollSetOffset);
+        csx_register_internal_call("Sloth.Internal.Native::UiButton", (const void*)icall_UiButton);
+        csx_register_internal_call("Sloth.Internal.Native::UiCheckbox", (const void*)icall_UiCheckbox);
+        csx_register_internal_call("Sloth.Internal.Native::UiSlider", (const void*)icall_UiSlider);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapLoadFileJson", (const void*)icall_TilemapLoadFileJson);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapDestroy", (const void*)icall_TilemapDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapGetWidth", (const void*)icall_TilemapGetWidth);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapGetHeight", (const void*)icall_TilemapGetHeight);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapGetTilewidth", (const void*)icall_TilemapGetTilewidth);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapGetTileheight", (const void*)icall_TilemapGetTileheight);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapResolveGid", (const void*)icall_TilemapResolveGid);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapGetTileImage", (const void*)icall_TilemapGetTileImage);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapGetTileDefSize", (const void*)icall_TilemapGetTileDefSize);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapGetTileUv", (const void*)icall_TilemapGetTileUv);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapGetAnimTileid", (const void*)icall_TilemapGetAnimTileid);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapFindTileLayer", (const void*)icall_TilemapFindTileLayer);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapFindObjectLayer", (const void*)icall_TilemapFindObjectLayer);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapGetTile", (const void*)icall_TilemapGetTile);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapRenderCreate", (const void*)icall_TilemapRenderCreate);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapRenderAll", (const void*)icall_TilemapRenderAll);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapRenderTiles", (const void*)icall_TilemapRenderTiles);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapRenderSetTilePx", (const void*)icall_TilemapRenderSetTilePx);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapRenderLayer", (const void*)icall_TilemapRenderLayer);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapRenderDestroy", (const void*)icall_TilemapRenderDestroy);
         csx_register_internal_call("Sloth.Internal.Native::KcpserverCreate", (const void*)icall_KcpserverCreate);
         csx_register_internal_call("Sloth.Internal.Native::KcpserverDestroy", (const void*)icall_KcpserverDestroy);
         csx_register_internal_call("Sloth.Internal.Native::KcpserverSend", (const void*)icall_KcpserverSend);
@@ -22078,7 +22078,7 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::NetserverConnectionCount", (const void*)icall_NetserverConnectionCount);
         csx_register_internal_call("Sloth.Internal.Native::NetserverPollMessage", (const void*)icall_NetserverPollMessage);
         csx_register_internal_call("Sloth.Internal.Native::NetserverGetType", (const void*)icall_NetserverGetType);
-        csx_register_internal_call("Sloth.Internal.Native::NetmessageFreeData", (const void*)icall_NetmessageFreeData);
+        csx_register_internal_call("Sloth.Internal.Native::NetMessageFreeData", (const void*)icall_NetMessageFreeData);
         csx_register_internal_call("Sloth.Internal.Native::SceneNodeCreate", (const void*)icall_SceneNodeCreate);
         csx_register_internal_call("Sloth.Internal.Native::SceneNodeDestroy", (const void*)icall_SceneNodeDestroy);
         csx_register_internal_call("Sloth.Internal.Native::SceneNodeAddChild", (const void*)icall_SceneNodeAddChild);
@@ -22134,27 +22134,27 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::SceneManagerHandleEvent", (const void*)icall_SceneManagerHandleEvent);
         csx_register_internal_call("Sloth.Internal.Native::SceneManagerGetCurrent", (const void*)icall_SceneManagerGetCurrent);
         csx_register_internal_call("Sloth.Internal.Native::SceneManagerGetCount", (const void*)icall_SceneManagerGetCount);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleCfgDefault", (const void*)icall_JparticleCfgDefault);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleCreate", (const void*)icall_JparticleCreate);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleDestroy", (const void*)icall_JparticleDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleSetPosition", (const void*)icall_JparticleSetPosition);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleEmit", (const void*)icall_JparticleEmit);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleClear", (const void*)icall_JparticleClear);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleUpdate", (const void*)icall_JparticleUpdate);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleRender", (const void*)icall_JparticleRender);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleCount", (const void*)icall_JparticleCount);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleIsActive", (const void*)icall_JparticleIsActive);
-        csx_register_internal_call("Sloth.Internal.Native::JlightSysCreate", (const void*)icall_JlightSysCreate);
-        csx_register_internal_call("Sloth.Internal.Native::JlightSysDestroy", (const void*)icall_JlightSysDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::JlightSysResize", (const void*)icall_JlightSysResize);
-        csx_register_internal_call("Sloth.Internal.Native::JlightAdd", (const void*)icall_JlightAdd);
-        csx_register_internal_call("Sloth.Internal.Native::JlightRemove", (const void*)icall_JlightRemove);
-        csx_register_internal_call("Sloth.Internal.Native::JlightSet", (const void*)icall_JlightSet);
-        csx_register_internal_call("Sloth.Internal.Native::JlightClear", (const void*)icall_JlightClear);
-        csx_register_internal_call("Sloth.Internal.Native::JlightAddOccluder", (const void*)icall_JlightAddOccluder);
-        csx_register_internal_call("Sloth.Internal.Native::JlightClearOccluders", (const void*)icall_JlightClearOccluders);
-        csx_register_internal_call("Sloth.Internal.Native::JlightSetAmbient", (const void*)icall_JlightSetAmbient);
-        csx_register_internal_call("Sloth.Internal.Native::JlightRender", (const void*)icall_JlightRender);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleCfgDefault", (const void*)icall_ParticleCfgDefault);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleCreate", (const void*)icall_ParticleCreate);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleDestroy", (const void*)icall_ParticleDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleSetPosition", (const void*)icall_ParticleSetPosition);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleEmit", (const void*)icall_ParticleEmit);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleClear", (const void*)icall_ParticleClear);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleUpdate", (const void*)icall_ParticleUpdate);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleRender", (const void*)icall_ParticleRender);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleCount", (const void*)icall_ParticleCount);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleIsActive", (const void*)icall_ParticleIsActive);
+        csx_register_internal_call("Sloth.Internal.Native::LightSysCreate", (const void*)icall_LightSysCreate);
+        csx_register_internal_call("Sloth.Internal.Native::LightSysDestroy", (const void*)icall_LightSysDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::LightSysResize", (const void*)icall_LightSysResize);
+        csx_register_internal_call("Sloth.Internal.Native::LightAdd", (const void*)icall_LightAdd);
+        csx_register_internal_call("Sloth.Internal.Native::LightRemove", (const void*)icall_LightRemove);
+        csx_register_internal_call("Sloth.Internal.Native::LightSet", (const void*)icall_LightSet);
+        csx_register_internal_call("Sloth.Internal.Native::LightClear", (const void*)icall_LightClear);
+        csx_register_internal_call("Sloth.Internal.Native::LightAddOccluder", (const void*)icall_LightAddOccluder);
+        csx_register_internal_call("Sloth.Internal.Native::LightClearOccluders", (const void*)icall_LightClearOccluders);
+        csx_register_internal_call("Sloth.Internal.Native::LightSetAmbient", (const void*)icall_LightSetAmbient);
+        csx_register_internal_call("Sloth.Internal.Native::LightRender", (const void*)icall_LightRender);
         csx_register_internal_call("Sloth.Internal.Native::AudioOpenDevice", (const void*)icall_AudioOpenDevice);
         csx_register_internal_call("Sloth.Internal.Native::AudioCloseDevice", (const void*)icall_AudioCloseDevice);
         csx_register_internal_call("Sloth.Internal.Native::AudioCreateWav", (const void*)icall_AudioCreateWav);
@@ -22183,44 +22183,44 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::Box2dDestroyBody", (const void*)icall_Box2dDestroyBody);
         csx_register_internal_call("Sloth.Internal.Native::Box2dCreateJoint", (const void*)icall_Box2dCreateJoint);
         csx_register_internal_call("Sloth.Internal.Native::Box2dDestroyJoint", (const void*)icall_Box2dDestroyJoint);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackInt", (const void*)icall_SlothCodecMsgpackPackInt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackInt64", (const void*)icall_SlothCodecMsgpackPackInt64);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackUint64", (const void*)icall_SlothCodecMsgpackPackUint64);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackNil", (const void*)icall_SlothCodecMsgpackPackNil);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackArray", (const void*)icall_SlothCodecMsgpackPackArray);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackStr", (const void*)icall_SlothCodecMsgpackPackStr);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackStrBody", (const void*)icall_SlothCodecMsgpackPackStrBody);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackUnpackedDestroy", (const void*)icall_SlothCodecMsgpackUnpackedDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackUnpackedData", (const void*)icall_SlothCodecMsgpackUnpackedData);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectType", (const void*)icall_SlothCodecMsgpackObjectType);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectArraySize", (const void*)icall_SlothCodecMsgpackObjectArraySize);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectArrayAt", (const void*)icall_SlothCodecMsgpackObjectArrayAt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectStrSize", (const void*)icall_SlothCodecMsgpackObjectStrSize);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectU64", (const void*)icall_SlothCodecMsgpackObjectU64);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectI64", (const void*)icall_SlothCodecMsgpackObjectI64);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectBoolean", (const void*)icall_SlothCodecMsgpackObjectBoolean);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectF64", (const void*)icall_SlothCodecMsgpackObjectF64);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackInt", (const void*)icall_MsgpackPackInt);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackInt64", (const void*)icall_MsgpackPackInt64);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackUint64", (const void*)icall_MsgpackPackUint64);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackNil", (const void*)icall_MsgpackPackNil);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackArray", (const void*)icall_MsgpackPackArray);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackStr", (const void*)icall_MsgpackPackStr);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackStrBody", (const void*)icall_MsgpackPackStrBody);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackUnpackedDestroy", (const void*)icall_MsgpackUnpackedDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackUnpackedData", (const void*)icall_MsgpackUnpackedData);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectType", (const void*)icall_MsgpackObjectType);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectArraySize", (const void*)icall_MsgpackObjectArraySize);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectArrayAt", (const void*)icall_MsgpackObjectArrayAt);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectStrSize", (const void*)icall_MsgpackObjectStrSize);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectU64", (const void*)icall_MsgpackObjectU64);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectI64", (const void*)icall_MsgpackObjectI64);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectBoolean", (const void*)icall_MsgpackObjectBoolean);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectF64", (const void*)icall_MsgpackObjectF64);
         csx_register_internal_call("Sloth.Internal.Native::ImageDrawRect", (const void*)icall_ImageDrawRect);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR3dMeshDestroyOne", (const void*)icall_SlothR3dMeshDestroyOne);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputFeedKey", (const void*)icall_SlothInputFeedKey);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputFeedMouseMove", (const void*)icall_SlothInputFeedMouseMove);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputFeedMouseButton", (const void*)icall_SlothInputFeedMouseButton);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputFeedWheel", (const void*)icall_SlothInputFeedWheel);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputEndFrame", (const void*)icall_SlothInputEndFrame);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputReset", (const void*)icall_SlothInputReset);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputIsKeyDown", (const void*)icall_SlothInputIsKeyDown);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputIsMouseButtonDown", (const void*)icall_SlothInputIsMouseButtonDown);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputGetMouseX", (const void*)icall_SlothInputGetMouseX);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputGetMouseY", (const void*)icall_SlothInputGetMouseY);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputGetWheel", (const void*)icall_SlothInputGetWheel);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputWasKeyPressed", (const void*)icall_SlothInputWasKeyPressed);
-        csx_register_internal_call("Sloth.Internal.Native::SlothInputWasKeyReleased", (const void*)icall_SlothInputWasKeyReleased);
-        csx_register_internal_call("Sloth.Internal.Native::SlothGamepadPoll", (const void*)icall_SlothGamepadPoll);
-        csx_register_internal_call("Sloth.Internal.Native::SlothGamepadCount", (const void*)icall_SlothGamepadCount);
-        csx_register_internal_call("Sloth.Internal.Native::SlothGamepadIsConnected", (const void*)icall_SlothGamepadIsConnected);
-        csx_register_internal_call("Sloth.Internal.Native::SlothGamepadGetAxis", (const void*)icall_SlothGamepadGetAxis);
-        csx_register_internal_call("Sloth.Internal.Native::SlothGamepadGetButton", (const void*)icall_SlothGamepadGetButton);
-        csx_register_internal_call("Sloth.Internal.Native::SlothGamepadCloseAll", (const void*)icall_SlothGamepadCloseAll);
+        csx_register_internal_call("Sloth.Internal.Native::R3dRendererMeshDestroyOne", (const void*)icall_R3dRendererMeshDestroyOne);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateFeedKey", (const void*)icall_InputStateFeedKey);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateFeedMouseMove", (const void*)icall_InputStateFeedMouseMove);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateFeedMouseButton", (const void*)icall_InputStateFeedMouseButton);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateFeedWheel", (const void*)icall_InputStateFeedWheel);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateEndFrame", (const void*)icall_InputStateEndFrame);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateReset", (const void*)icall_InputStateReset);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateIsKeyDown", (const void*)icall_InputStateIsKeyDown);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateIsMouseButtonDown", (const void*)icall_InputStateIsMouseButtonDown);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateGetMouseX", (const void*)icall_InputStateGetMouseX);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateGetMouseY", (const void*)icall_InputStateGetMouseY);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateGetWheel", (const void*)icall_InputStateGetWheel);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateWasKeyPressed", (const void*)icall_InputStateWasKeyPressed);
+        csx_register_internal_call("Sloth.Internal.Native::InputStateWasKeyReleased", (const void*)icall_InputStateWasKeyReleased);
+        csx_register_internal_call("Sloth.Internal.Native::GamepadPoll", (const void*)icall_GamepadPoll);
+        csx_register_internal_call("Sloth.Internal.Native::GamepadCount", (const void*)icall_GamepadCount);
+        csx_register_internal_call("Sloth.Internal.Native::GamepadIsConnected", (const void*)icall_GamepadIsConnected);
+        csx_register_internal_call("Sloth.Internal.Native::GamepadGetAxis", (const void*)icall_GamepadGetAxis);
+        csx_register_internal_call("Sloth.Internal.Native::GamepadGetButton", (const void*)icall_GamepadGetButton);
+        csx_register_internal_call("Sloth.Internal.Native::GamepadCloseAll", (const void*)icall_GamepadCloseAll);
         csx_register_internal_call("Sloth.Internal.Native::MathFpFromFloat", (const void*)icall_MathFpFromFloat);
         csx_register_internal_call("Sloth.Internal.Native::MathFpToFloat", (const void*)icall_MathFpToFloat);
         csx_register_internal_call("Sloth.Internal.Native::MathFpFromUint", (const void*)icall_MathFpFromUint);
@@ -22429,139 +22429,139 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::MathVec3DivY", (const void*)icall_MathVec3DivY);
         csx_register_internal_call("Sloth.Internal.Native::MathVec3DivZ", (const void*)icall_MathVec3DivZ);
         csx_register_internal_call("Sloth.Internal.Native::MathFtRadians", (const void*)icall_MathFtRadians);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpMul", (const void*)icall_SlothMathFpMul);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpDiv", (const void*)icall_SlothMathFpDiv);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpAbs", (const void*)icall_SlothMathFpAbs);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpSqrt", (const void*)icall_SlothMathFpSqrt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpSin", (const void*)icall_SlothMathFpSin);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpCos", (const void*)icall_SlothMathFpCos);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpRound", (const void*)icall_SlothMathFpRound);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpAtan", (const void*)icall_SlothMathFpAtan);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpAtan2", (const void*)icall_SlothMathFpAtan2);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpExp", (const void*)icall_SlothMathFpExp);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpLn", (const void*)icall_SlothMathFpLn);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpPow", (const void*)icall_SlothMathFpPow);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreLibLoad", (const void*)icall_SlothCoreLibLoad);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreLibSymbol", (const void*)icall_SlothCoreLibSymbol);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreLibUnload", (const void*)icall_SlothCoreLibUnload);
-        csx_register_internal_call("Sloth.Internal.Native::NetmessageCreate", (const void*)icall_NetmessageCreate);
-        csx_register_internal_call("Sloth.Internal.Native::NetmessageDestroy", (const void*)icall_NetmessageDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::NetmessageGetType", (const void*)icall_NetmessageGetType);
-        csx_register_internal_call("Sloth.Internal.Native::NetmessageGetConv", (const void*)icall_NetmessageGetConv);
-        csx_register_internal_call("Sloth.Internal.Native::NetmessageGetLen", (const void*)icall_NetmessageGetLen);
-        csx_register_internal_call("Sloth.Internal.Native::NetmessageCopyData", (const void*)icall_NetmessageCopyData);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dGetSizeW", (const void*)icall_SlothR2dGetSizeW);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dGetSizeH", (const void*)icall_SlothR2dGetSizeH);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dGetLogicalW", (const void*)icall_SlothR2dGetLogicalW);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dGetLogicalH", (const void*)icall_SlothR2dGetLogicalH);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dWindowToLogicalX", (const void*)icall_SlothR2dWindowToLogicalX);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dWindowToLogicalY", (const void*)icall_SlothR2dWindowToLogicalY);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dInputboxGetTextLen", (const void*)icall_SlothR2dInputboxGetTextLen);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dInputboxGetTextAt", (const void*)icall_SlothR2dInputboxGetTextAt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dComboboxInputGetTextLen", (const void*)icall_SlothR2dComboboxInputGetTextLen);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dComboboxInputGetTextAt", (const void*)icall_SlothR2dComboboxInputGetTextAt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dCheckboxGetStateInt", (const void*)icall_SlothR2dCheckboxGetStateInt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dCheckboxSetStateInt", (const void*)icall_SlothR2dCheckboxSetStateInt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dCheckboxDrawFont", (const void*)icall_SlothR2dCheckboxDrawFont);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dTextMeasureW", (const void*)icall_SlothR2dTextMeasureW);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dTextMeasureH", (const void*)icall_SlothR2dTextMeasureH);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dGetImageSizeW", (const void*)icall_SlothR2dGetImageSizeW);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dGetImageSizeH", (const void*)icall_SlothR2dGetImageSizeH);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dImageDrawExScalar", (const void*)icall_SlothR2dImageDrawExScalar);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dSpineAssetData", (const void*)icall_SlothR2dSpineAssetData);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dSpineAssetAnimationName", (const void*)icall_SlothR2dSpineAssetAnimationName);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR2dSpineInstanceAnimation", (const void*)icall_SlothR2dSpineInstanceAnimation);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR3dReleaseShader", (const void*)icall_SlothR3dReleaseShader);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR3dReleasePipeline", (const void*)icall_SlothR3dReleasePipeline);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR3dReleaseTexture", (const void*)icall_SlothR3dReleaseTexture);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR3dReleaseSampler", (const void*)icall_SlothR3dReleaseSampler);
-        csx_register_internal_call("Sloth.Internal.Native::SlothR3dReleaseBuffer", (const void*)icall_SlothR3dReleaseBuffer);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackerCreate", (const void*)icall_SlothCodecMsgpackPackerCreate);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackerDestroy", (const void*)icall_SlothCodecMsgpackPackerDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackerSize", (const void*)icall_SlothCodecMsgpackPackerSize);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackerByteAt", (const void*)icall_SlothCodecMsgpackPackerByteAt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackBool", (const void*)icall_SlothCodecMsgpackPackBool);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackBin", (const void*)icall_SlothCodecMsgpackPackBin);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackBinBody", (const void*)icall_SlothCodecMsgpackPackBinBody);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackPackF64", (const void*)icall_SlothCodecMsgpackPackF64);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackUnpackedCreate", (const void*)icall_SlothCodecMsgpackUnpackedCreate);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackUnpackedParse", (const void*)icall_SlothCodecMsgpackUnpackedParse);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectMapSize", (const void*)icall_SlothCodecMsgpackObjectMapSize);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectMapKeyAt", (const void*)icall_SlothCodecMsgpackObjectMapKeyAt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectMapValueAt", (const void*)icall_SlothCodecMsgpackObjectMapValueAt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectStrByteAt", (const void*)icall_SlothCodecMsgpackObjectStrByteAt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectBinSize", (const void*)icall_SlothCodecMsgpackObjectBinSize);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCodecMsgpackObjectBinByteAt", (const void*)icall_SlothCodecMsgpackObjectBinByteAt);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreLogInfoText", (const void*)icall_SlothCoreLogInfoText);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreLogDebugText", (const void*)icall_SlothCoreLogDebugText);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCoreLogErrorText", (const void*)icall_SlothCoreLogErrorText);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCollisionGjk2dColliderDestroy", (const void*)icall_SlothCollisionGjk2dColliderDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCollisionGjk3dfColliderDestroy", (const void*)icall_SlothCollisionGjk3dfColliderDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCollisionGjk3dColliderDestroy", (const void*)icall_SlothCollisionGjk3dColliderDestroy);
-        csx_register_internal_call("Sloth.Internal.Native::SlothSysGetLocalIpCount", (const void*)icall_SlothSysGetLocalIpCount);
-        csx_register_internal_call("Sloth.Internal.Native::SlothSysGetLocalIp", (const void*)icall_SlothSysGetLocalIp);
-        csx_register_internal_call("Sloth.Internal.Native::JuiSetThemeColor", (const void*)icall_JuiSetThemeColor);
-        csx_register_internal_call("Sloth.Internal.Native::JuiGetThemeColor", (const void*)icall_JuiGetThemeColor);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleCreateDefault", (const void*)icall_JparticleCreateDefault);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleSetField", (const void*)icall_JparticleSetField);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleSetColor", (const void*)icall_JparticleSetColor);
-        csx_register_internal_call("Sloth.Internal.Native::JparticleSetGravity", (const void*)icall_JparticleSetGravity);
+        csx_register_internal_call("Sloth.Internal.Native::FixedMul", (const void*)icall_FixedMul);
+        csx_register_internal_call("Sloth.Internal.Native::FixedDiv", (const void*)icall_FixedDiv);
+        csx_register_internal_call("Sloth.Internal.Native::FixedAbs", (const void*)icall_FixedAbs);
+        csx_register_internal_call("Sloth.Internal.Native::FixedSqrt", (const void*)icall_FixedSqrt);
+        csx_register_internal_call("Sloth.Internal.Native::FixedSin", (const void*)icall_FixedSin);
+        csx_register_internal_call("Sloth.Internal.Native::FixedCos", (const void*)icall_FixedCos);
+        csx_register_internal_call("Sloth.Internal.Native::FixedRound", (const void*)icall_FixedRound);
+        csx_register_internal_call("Sloth.Internal.Native::FixedAtan", (const void*)icall_FixedAtan);
+        csx_register_internal_call("Sloth.Internal.Native::FixedAtan2", (const void*)icall_FixedAtan2);
+        csx_register_internal_call("Sloth.Internal.Native::FixedExp", (const void*)icall_FixedExp);
+        csx_register_internal_call("Sloth.Internal.Native::FixedLn", (const void*)icall_FixedLn);
+        csx_register_internal_call("Sloth.Internal.Native::FixedPow", (const void*)icall_FixedPow);
+        csx_register_internal_call("Sloth.Internal.Native::LibLoad", (const void*)icall_LibLoad);
+        csx_register_internal_call("Sloth.Internal.Native::LibSymbol", (const void*)icall_LibSymbol);
+        csx_register_internal_call("Sloth.Internal.Native::LibUnload", (const void*)icall_LibUnload);
+        csx_register_internal_call("Sloth.Internal.Native::NetMessageCreate", (const void*)icall_NetMessageCreate);
+        csx_register_internal_call("Sloth.Internal.Native::NetMessageDestroy", (const void*)icall_NetMessageDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::NetMessageGetType", (const void*)icall_NetMessageGetType);
+        csx_register_internal_call("Sloth.Internal.Native::NetMessageGetConv", (const void*)icall_NetMessageGetConv);
+        csx_register_internal_call("Sloth.Internal.Native::NetMessageGetLen", (const void*)icall_NetMessageGetLen);
+        csx_register_internal_call("Sloth.Internal.Native::NetMessageCopyData", (const void*)icall_NetMessageCopyData);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererGetSizeW", (const void*)icall_R2dRendererGetSizeW);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererGetSizeH", (const void*)icall_R2dRendererGetSizeH);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererGetLogicalW", (const void*)icall_R2dRendererGetLogicalW);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererGetLogicalH", (const void*)icall_R2dRendererGetLogicalH);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererWindowToLogicalX", (const void*)icall_R2dRendererWindowToLogicalX);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererWindowToLogicalY", (const void*)icall_R2dRendererWindowToLogicalY);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererInputboxGetTextLen", (const void*)icall_R2dRendererInputboxGetTextLen);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererInputboxGetTextAt", (const void*)icall_R2dRendererInputboxGetTextAt);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererComboboxInputGetTextLen", (const void*)icall_R2dRendererComboboxInputGetTextLen);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererComboboxInputGetTextAt", (const void*)icall_R2dRendererComboboxInputGetTextAt);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererCheckboxGetStateInt", (const void*)icall_R2dRendererCheckboxGetStateInt);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererCheckboxSetStateInt", (const void*)icall_R2dRendererCheckboxSetStateInt);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererCheckboxDrawFont", (const void*)icall_R2dRendererCheckboxDrawFont);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererTextMeasureW", (const void*)icall_R2dRendererTextMeasureW);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererTextMeasureH", (const void*)icall_R2dRendererTextMeasureH);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererGetImageSizeW", (const void*)icall_R2dRendererGetImageSizeW);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererGetImageSizeH", (const void*)icall_R2dRendererGetImageSizeH);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererImageDrawExScalar", (const void*)icall_R2dRendererImageDrawExScalar);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererSpineAssetData", (const void*)icall_R2dRendererSpineAssetData);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererSpineAssetAnimationName", (const void*)icall_R2dRendererSpineAssetAnimationName);
+        csx_register_internal_call("Sloth.Internal.Native::R2dRendererSpineInstanceAnimation", (const void*)icall_R2dRendererSpineInstanceAnimation);
+        csx_register_internal_call("Sloth.Internal.Native::R3dRendererReleaseShader", (const void*)icall_R3dRendererReleaseShader);
+        csx_register_internal_call("Sloth.Internal.Native::R3dRendererReleasePipeline", (const void*)icall_R3dRendererReleasePipeline);
+        csx_register_internal_call("Sloth.Internal.Native::R3dRendererReleaseTexture", (const void*)icall_R3dRendererReleaseTexture);
+        csx_register_internal_call("Sloth.Internal.Native::R3dRendererReleaseSampler", (const void*)icall_R3dRendererReleaseSampler);
+        csx_register_internal_call("Sloth.Internal.Native::R3dRendererReleaseBuffer", (const void*)icall_R3dRendererReleaseBuffer);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackerCreate", (const void*)icall_MsgpackPackerCreate);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackerDestroy", (const void*)icall_MsgpackPackerDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackerSize", (const void*)icall_MsgpackPackerSize);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackerByteAt", (const void*)icall_MsgpackPackerByteAt);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackBool", (const void*)icall_MsgpackPackBool);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackBin", (const void*)icall_MsgpackPackBin);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackBinBody", (const void*)icall_MsgpackPackBinBody);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackPackF64", (const void*)icall_MsgpackPackF64);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackUnpackedCreate", (const void*)icall_MsgpackUnpackedCreate);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackUnpackedParse", (const void*)icall_MsgpackUnpackedParse);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectMapSize", (const void*)icall_MsgpackObjectMapSize);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectMapKeyAt", (const void*)icall_MsgpackObjectMapKeyAt);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectMapValueAt", (const void*)icall_MsgpackObjectMapValueAt);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectStrByteAt", (const void*)icall_MsgpackObjectStrByteAt);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectBinSize", (const void*)icall_MsgpackObjectBinSize);
+        csx_register_internal_call("Sloth.Internal.Native::MsgpackObjectBinByteAt", (const void*)icall_MsgpackObjectBinByteAt);
+        csx_register_internal_call("Sloth.Internal.Native::LogInfoText", (const void*)icall_LogInfoText);
+        csx_register_internal_call("Sloth.Internal.Native::LogDebugText", (const void*)icall_LogDebugText);
+        csx_register_internal_call("Sloth.Internal.Native::LogErrorText", (const void*)icall_LogErrorText);
+        csx_register_internal_call("Sloth.Internal.Native::Gjk2dColliderDestroy", (const void*)icall_Gjk2dColliderDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::Gjk3dfColliderDestroy", (const void*)icall_Gjk3dfColliderDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::Gjk3dColliderDestroy", (const void*)icall_Gjk3dColliderDestroy);
+        csx_register_internal_call("Sloth.Internal.Native::SocketGetLocalIpCount", (const void*)icall_SocketGetLocalIpCount);
+        csx_register_internal_call("Sloth.Internal.Native::SocketGetLocalIp", (const void*)icall_SocketGetLocalIp);
+        csx_register_internal_call("Sloth.Internal.Native::UiSetThemeColor", (const void*)icall_UiSetThemeColor);
+        csx_register_internal_call("Sloth.Internal.Native::UiGetThemeColor", (const void*)icall_UiGetThemeColor);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleCreateDefault", (const void*)icall_ParticleCreateDefault);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleSetField", (const void*)icall_ParticleSetField);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleSetColor", (const void*)icall_ParticleSetColor);
+        csx_register_internal_call("Sloth.Internal.Native::ParticleSetGravity", (const void*)icall_ParticleSetGravity);
         csx_register_internal_call("Sloth.Internal.Native::Collision3dGetRayQuadFromPoints", (const void*)icall_Collision3dGetRayQuadFromPoints);
         csx_register_internal_call("Sloth.Internal.Native::Collision3dfGetRayQuadFromPoints", (const void*)icall_Collision3dfGetRayQuadFromPoints);
         csx_register_internal_call("Sloth.Internal.Native::SliderSetColorU32", (const void*)icall_SliderSetColorU32);
         csx_register_internal_call("Sloth.Internal.Native::R3dSliderSetColorU32", (const void*)icall_R3dSliderSetColorU32);
-        csx_register_internal_call("Sloth.Internal.Native::SlothSceneTilemapObjectLayerGetCount", (const void*)icall_SlothSceneTilemapObjectLayerGetCount);
-        csx_register_internal_call("Sloth.Internal.Native::SlothSceneTilemapObjectLayerGet", (const void*)icall_SlothSceneTilemapObjectLayerGet);
-        csx_register_internal_call("Sloth.Internal.Native::JanimatorDrawEx", (const void*)icall_JanimatorDrawEx);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapObjectLayerGetCount", (const void*)icall_TilemapObjectLayerGetCount);
+        csx_register_internal_call("Sloth.Internal.Native::TilemapObjectLayerGet", (const void*)icall_TilemapObjectLayerGet);
+        csx_register_internal_call("Sloth.Internal.Native::AnimatorDrawEx", (const void*)icall_AnimatorDrawEx);
         csx_register_internal_call("Sloth.Internal.Native::ButtonClearImages", (const void*)icall_ButtonClearImages);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCollisionGjk3dfBoxBox", (const void*)icall_SlothCollisionGjk3dfBoxBox);
-        csx_register_internal_call("Sloth.Internal.Native::SlothCollisionGjk3dfMeshBox", (const void*)icall_SlothCollisionGjk3dfMeshBox);
+        csx_register_internal_call("Sloth.Internal.Native::Gjk3dfBoxBox", (const void*)icall_Gjk3dfBoxBox);
+        csx_register_internal_call("Sloth.Internal.Native::Gjk3dfMeshBox", (const void*)icall_Gjk3dfMeshBox);
         csx_register_internal_call("Sloth.Internal.Native::ComboboxInputFocus", (const void*)icall_ComboboxInputFocus);
         csx_register_internal_call("Sloth.Internal.Native::ComboboxInputBlur", (const void*)icall_ComboboxInputBlur);
         csx_register_internal_call("Sloth.Internal.Native::ComboboxInputIsFocused", (const void*)icall_ComboboxInputIsFocused);
         csx_register_internal_call("Sloth.Internal.Native::ComboboxInputInsert", (const void*)icall_ComboboxInputInsert);
         csx_register_internal_call("Sloth.Internal.Native::ComboboxInputBackspace", (const void*)icall_ComboboxInputBackspace);
-        csx_register_internal_call("Sloth.Internal.Native::SlothMathFpFloorToInt", (const void*)icall_SlothMathFpFloorToInt);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsRandomGetState_ret", (const void*)icall_out_SlothCoreUtilsRandomGetState_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsRandomGetState_o1", (const void*)icall_out_SlothCoreUtilsRandomGetState_o1);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsRandomGetState_n1", (const void*)icall_out_SlothCoreUtilsRandomGetState_n1);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsRandomGetState_o3", (const void*)icall_out_SlothCoreUtilsRandomGetState_o3);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JpmRasterize_ret", (const void*)icall_out_JpmRasterize_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JpmRasterize_o1", (const void*)icall_out_JpmRasterize_o1);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JpmRasterize_n1", (const void*)icall_out_JpmRasterize_n1);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JpmSampleOpenTiles_ret", (const void*)icall_out_JpmSampleOpenTiles_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JpmSampleOpenTiles_o5", (const void*)icall_out_JpmSampleOpenTiles_o5);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JpmSampleOpenTiles_n5", (const void*)icall_out_JpmSampleOpenTiles_n5);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsStrdup_ret", (const void*)icall_out_SlothCoreUtilsStrdup_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsStrdup_ret_len", (const void*)icall_out_SlothCoreUtilsStrdup_ret_len);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsStrdup_o1", (const void*)icall_out_SlothCoreUtilsStrdup_o1);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsGetCurrentTime_ret_ok", (const void*)icall_out_SlothCoreUtilsGetCurrentTime_ret_ok);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsGetCurrentTime_ret_ms_ticks", (const void*)icall_out_SlothCoreUtilsGetCurrentTime_ret_ms_ticks);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsCurrentDatetime_o1", (const void*)icall_out_SlothCoreUtilsCurrentDatetime_o1);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsCurrentDatetime_n1", (const void*)icall_out_SlothCoreUtilsCurrentDatetime_n1);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsReadFile_ret", (const void*)icall_out_SlothCoreUtilsReadFile_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsReadFile_ret_len", (const void*)icall_out_SlothCoreUtilsReadFile_ret_len);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsReadFile_o1", (const void*)icall_out_SlothCoreUtilsReadFile_o1);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsReadScript_ret", (const void*)icall_out_SlothCoreUtilsReadScript_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsReadScript_ret_len", (const void*)icall_out_SlothCoreUtilsReadScript_ret_len);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsReadScript_o1", (const void*)icall_out_SlothCoreUtilsReadScript_o1);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsShort2bit_ret", (const void*)icall_out_SlothCoreUtilsShort2bit_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsShort2bit_o0", (const void*)icall_out_SlothCoreUtilsShort2bit_o0);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsShort2bit_n0", (const void*)icall_out_SlothCoreUtilsShort2bit_n0);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsInt2bit_ret", (const void*)icall_out_SlothCoreUtilsInt2bit_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsInt2bit_o0", (const void*)icall_out_SlothCoreUtilsInt2bit_o0);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsInt2bit_n0", (const void*)icall_out_SlothCoreUtilsInt2bit_n0);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsWaitDelay_ret_fired", (const void*)icall_out_SlothCoreUtilsWaitDelay_ret_fired);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsWaitDelay_ret_time", (const void*)icall_out_SlothCoreUtilsWaitDelay_ret_time);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsMd5x_ret", (const void*)icall_out_SlothCoreUtilsMd5x_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsMd5x_o2", (const void*)icall_out_SlothCoreUtilsMd5x_o2);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsMd5x_n2", (const void*)icall_out_SlothCoreUtilsMd5x_n2);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsDesCrypt_ret", (const void*)icall_out_SlothCoreUtilsDesCrypt_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsDesCrypt_ret_len", (const void*)icall_out_SlothCoreUtilsDesCrypt_ret_len);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsDesCrypt_o3", (const void*)icall_out_SlothCoreUtilsDesCrypt_o3);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsDesDecrypt_ret", (const void*)icall_out_SlothCoreUtilsDesDecrypt_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsDesDecrypt_ret_len", (const void*)icall_out_SlothCoreUtilsDesDecrypt_ret_len);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCoreUtilsDesDecrypt_o3", (const void*)icall_out_SlothCoreUtilsDesDecrypt_o3);
+        csx_register_internal_call("Sloth.Internal.Native::FixedFloorToInt", (const void*)icall_FixedFloorToInt);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsRandomGetState_ret", (const void*)icall_out_UtilsRandomGetState_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsRandomGetState_o1", (const void*)icall_out_UtilsRandomGetState_o1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsRandomGetState_n1", (const void*)icall_out_UtilsRandomGetState_n1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsRandomGetState_o3", (const void*)icall_out_UtilsRandomGetState_o3);
+        csx_register_internal_call("Sloth.Internal.Native::Out_PmRasterize_ret", (const void*)icall_out_PmRasterize_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_PmRasterize_o1", (const void*)icall_out_PmRasterize_o1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_PmRasterize_n1", (const void*)icall_out_PmRasterize_n1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_PmSampleOpenTiles_ret", (const void*)icall_out_PmSampleOpenTiles_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_PmSampleOpenTiles_o5", (const void*)icall_out_PmSampleOpenTiles_o5);
+        csx_register_internal_call("Sloth.Internal.Native::Out_PmSampleOpenTiles_n5", (const void*)icall_out_PmSampleOpenTiles_n5);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsStrdup_ret", (const void*)icall_out_UtilsStrdup_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsStrdup_ret_len", (const void*)icall_out_UtilsStrdup_ret_len);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsStrdup_o1", (const void*)icall_out_UtilsStrdup_o1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsGetCurrentTime_ret_ok", (const void*)icall_out_UtilsGetCurrentTime_ret_ok);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsGetCurrentTime_ret_ms_ticks", (const void*)icall_out_UtilsGetCurrentTime_ret_ms_ticks);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsCurrentDatetime_o1", (const void*)icall_out_UtilsCurrentDatetime_o1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsCurrentDatetime_n1", (const void*)icall_out_UtilsCurrentDatetime_n1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsReadFile_ret", (const void*)icall_out_UtilsReadFile_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsReadFile_ret_len", (const void*)icall_out_UtilsReadFile_ret_len);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsReadFile_o1", (const void*)icall_out_UtilsReadFile_o1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsReadScript_ret", (const void*)icall_out_UtilsReadScript_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsReadScript_ret_len", (const void*)icall_out_UtilsReadScript_ret_len);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsReadScript_o1", (const void*)icall_out_UtilsReadScript_o1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsShort2bit_ret", (const void*)icall_out_UtilsShort2bit_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsShort2bit_o0", (const void*)icall_out_UtilsShort2bit_o0);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsShort2bit_n0", (const void*)icall_out_UtilsShort2bit_n0);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsInt2bit_ret", (const void*)icall_out_UtilsInt2bit_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsInt2bit_o0", (const void*)icall_out_UtilsInt2bit_o0);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsInt2bit_n0", (const void*)icall_out_UtilsInt2bit_n0);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsWaitDelay_ret_fired", (const void*)icall_out_UtilsWaitDelay_ret_fired);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsWaitDelay_ret_time", (const void*)icall_out_UtilsWaitDelay_ret_time);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsMd5x_ret", (const void*)icall_out_UtilsMd5x_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsMd5x_o2", (const void*)icall_out_UtilsMd5x_o2);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsMd5x_n2", (const void*)icall_out_UtilsMd5x_n2);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsDesCrypt_ret", (const void*)icall_out_UtilsDesCrypt_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsDesCrypt_ret_len", (const void*)icall_out_UtilsDesCrypt_ret_len);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsDesCrypt_o3", (const void*)icall_out_UtilsDesCrypt_o3);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsDesDecrypt_ret", (const void*)icall_out_UtilsDesDecrypt_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsDesDecrypt_ret_len", (const void*)icall_out_UtilsDesDecrypt_ret_len);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UtilsDesDecrypt_o3", (const void*)icall_out_UtilsDesDecrypt_o3);
         csx_register_internal_call("Sloth.Internal.Native::Out_Utf8Decode_ret_consumed", (const void*)icall_out_Utf8Decode_ret_consumed);
         csx_register_internal_call("Sloth.Internal.Native::Out_Utf8Decode_ret_code", (const void*)icall_out_Utf8Decode_ret_code);
         csx_register_internal_call("Sloth.Internal.Native::Out_Utf8Next_ret_result", (const void*)icall_out_Utf8Next_ret_result);
@@ -22652,9 +22652,9 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::Out_R2dFpx_ret_y", (const void*)icall_out_R2dFpx_ret_y);
         csx_register_internal_call("Sloth.Internal.Native::Out_R2dFpx_ret_w", (const void*)icall_out_R2dFpx_ret_w);
         csx_register_internal_call("Sloth.Internal.Native::Out_R2dFpx_ret_h", (const void*)icall_out_R2dFpx_ret_h);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtextMeasurex_ret_ok", (const void*)icall_out_JtextMeasurex_ret_ok);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtextMeasurex_ret_w", (const void*)icall_out_JtextMeasurex_ret_w);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtextMeasurex_ret_h", (const void*)icall_out_JtextMeasurex_ret_h);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TextMeasurex_ret_ok", (const void*)icall_out_TextMeasurex_ret_ok);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TextMeasurex_ret_w", (const void*)icall_out_TextMeasurex_ret_w);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TextMeasurex_ret_h", (const void*)icall_out_TextMeasurex_ret_h);
         csx_register_internal_call("Sloth.Internal.Native::Out_R3dMat44ToFloat16_ret", (const void*)icall_out_R3dMat44ToFloat16_ret);
         csx_register_internal_call("Sloth.Internal.Native::Out_R3dMat44ToFloat16_o1", (const void*)icall_out_R3dMat44ToFloat16_o1);
         csx_register_internal_call("Sloth.Internal.Native::Out_R3dMat44ToFloat16_n1", (const void*)icall_out_R3dMat44ToFloat16_n1);
@@ -22672,9 +22672,9 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::Out_R3dWindowToLogical_ret_ly", (const void*)icall_out_R3dWindowToLogical_ret_ly);
         csx_register_internal_call("Sloth.Internal.Native::Out_R3dLogicalToWindow_ret_wx", (const void*)icall_out_R3dLogicalToWindow_ret_wx);
         csx_register_internal_call("Sloth.Internal.Native::Out_R3dLogicalToWindow_ret_wy", (const void*)icall_out_R3dLogicalToWindow_ret_wy);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothR3dFovComputeRadii_ret", (const void*)icall_out_SlothR3dFovComputeRadii_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothR3dFovComputeRadii_o8", (const void*)icall_out_SlothR3dFovComputeRadii_o8);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothR3dFovComputeRadii_n8", (const void*)icall_out_SlothR3dFovComputeRadii_n8);
+        csx_register_internal_call("Sloth.Internal.Native::Out_R3dRendererFovComputeRadii_ret", (const void*)icall_out_R3dRendererFovComputeRadii_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_R3dRendererFovComputeRadii_o8", (const void*)icall_out_R3dRendererFovComputeRadii_o8);
+        csx_register_internal_call("Sloth.Internal.Native::Out_R3dRendererFovComputeRadii_n8", (const void*)icall_out_R3dRendererFovComputeRadii_n8);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision2dGetRayCircle_ret_hit", (const void*)icall_out_Collision2dGetRayCircle_ret_hit);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision2dGetRayCircle_ret_distance", (const void*)icall_out_Collision2dGetRayCircle_ret_distance);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision2dGetRayCircle_ret_point_x", (const void*)icall_out_Collision2dGetRayCircle_ret_point_x);
@@ -22817,13 +22817,13 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision2dfSweptObb_ret", (const void*)icall_out_Collision2dfSweptObb_ret);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision2dfSweptObb_o6", (const void*)icall_out_Collision2dfSweptObb_o6);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision2dfSweptObb_n6", (const void*)icall_out_Collision2dfSweptObb_n6);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothMathTilemapSweepX_ret_hit", (const void*)icall_out_SlothMathTilemapSweepX_ret_hit);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothMathTilemapSweepX_ret_px", (const void*)icall_out_SlothMathTilemapSweepX_ret_px);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothMathTilemapSweepX_ret_py", (const void*)icall_out_SlothMathTilemapSweepX_ret_py);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothMathTilemapSweepY_ret_hit", (const void*)icall_out_SlothMathTilemapSweepY_ret_hit);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothMathTilemapSweepY_ret_px", (const void*)icall_out_SlothMathTilemapSweepY_ret_px);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothMathTilemapSweepY_ret_py", (const void*)icall_out_SlothMathTilemapSweepY_ret_py);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothMathTilemapSweepY_ret_vy", (const void*)icall_out_SlothMathTilemapSweepY_ret_vy);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapSweepX_ret_hit", (const void*)icall_out_TilemapSweepX_ret_hit);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapSweepX_ret_px", (const void*)icall_out_TilemapSweepX_ret_px);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapSweepX_ret_py", (const void*)icall_out_TilemapSweepX_ret_py);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapSweepY_ret_hit", (const void*)icall_out_TilemapSweepY_ret_hit);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapSweepY_ret_px", (const void*)icall_out_TilemapSweepY_ret_px);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapSweepY_ret_py", (const void*)icall_out_TilemapSweepY_ret_py);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapSweepY_ret_vy", (const void*)icall_out_TilemapSweepY_ret_vy);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision3dfGetRayTriangle_ret_hit", (const void*)icall_out_Collision3dfGetRayTriangle_ret_hit);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision3dfGetRayTriangle_ret_distance", (const void*)icall_out_Collision3dfGetRayTriangle_ret_distance);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision3dfGetRayTriangle_ret_point_x", (const void*)icall_out_Collision3dfGetRayTriangle_ret_point_x);
@@ -22864,45 +22864,45 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision3dfGetRayObb_ret_normal_x", (const void*)icall_out_Collision3dfGetRayObb_ret_normal_x);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision3dfGetRayObb_ret_normal_y", (const void*)icall_out_Collision3dfGetRayObb_ret_normal_y);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision3dfGetRayObb_ret_normal_z", (const void*)icall_out_Collision3dfGetRayObb_ret_normal_z);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JspineInstanceBounds_ret_ok", (const void*)icall_out_JspineInstanceBounds_ret_ok);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JspineInstanceBounds_ret_x", (const void*)icall_out_JspineInstanceBounds_ret_x);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JspineInstanceBounds_ret_y", (const void*)icall_out_JspineInstanceBounds_ret_y);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JspineInstanceBounds_ret_w", (const void*)icall_out_JspineInstanceBounds_ret_w);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JspineInstanceBounds_ret_h", (const void*)icall_out_JspineInstanceBounds_ret_h);
+        csx_register_internal_call("Sloth.Internal.Native::Out_SpineInstanceBounds_ret_ok", (const void*)icall_out_SpineInstanceBounds_ret_ok);
+        csx_register_internal_call("Sloth.Internal.Native::Out_SpineInstanceBounds_ret_x", (const void*)icall_out_SpineInstanceBounds_ret_x);
+        csx_register_internal_call("Sloth.Internal.Native::Out_SpineInstanceBounds_ret_y", (const void*)icall_out_SpineInstanceBounds_ret_y);
+        csx_register_internal_call("Sloth.Internal.Native::Out_SpineInstanceBounds_ret_w", (const void*)icall_out_SpineInstanceBounds_ret_w);
+        csx_register_internal_call("Sloth.Internal.Native::Out_SpineInstanceBounds_ret_h", (const void*)icall_out_SpineInstanceBounds_ret_h);
         csx_register_internal_call("Sloth.Internal.Native::Out_ButtonGetPosition_ret_x", (const void*)icall_out_ButtonGetPosition_ret_x);
         csx_register_internal_call("Sloth.Internal.Native::Out_ButtonGetPosition_ret_y", (const void*)icall_out_ButtonGetPosition_ret_y);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JlayoutGridCell_ret_x", (const void*)icall_out_JlayoutGridCell_ret_x);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JlayoutGridCell_ret_y", (const void*)icall_out_JlayoutGridCell_ret_y);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JlayoutGridCell_ret_w", (const void*)icall_out_JlayoutGridCell_ret_w);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JlayoutGridCell_ret_h", (const void*)icall_out_JlayoutGridCell_ret_h);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JlayoutGridLabel_ret_cx", (const void*)icall_out_JlayoutGridLabel_ret_cx);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JlayoutGridLabel_ret_cy", (const void*)icall_out_JlayoutGridLabel_ret_cy);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JlayoutGridLabel_ret_cw", (const void*)icall_out_JlayoutGridLabel_ret_cw);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JlayoutGridLabel_ret_ch", (const void*)icall_out_JlayoutGridLabel_ret_ch);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JlayoutGridButtonRow_ret", (const void*)icall_out_JlayoutGridButtonRow_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JlayoutGridButtonRow_o4", (const void*)icall_out_JlayoutGridButtonRow_o4);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JlayoutGridButtonRow_n4", (const void*)icall_out_JlayoutGridButtonRow_n4);
+        csx_register_internal_call("Sloth.Internal.Native::Out_LayoutGridCell_ret_x", (const void*)icall_out_LayoutGridCell_ret_x);
+        csx_register_internal_call("Sloth.Internal.Native::Out_LayoutGridCell_ret_y", (const void*)icall_out_LayoutGridCell_ret_y);
+        csx_register_internal_call("Sloth.Internal.Native::Out_LayoutGridCell_ret_w", (const void*)icall_out_LayoutGridCell_ret_w);
+        csx_register_internal_call("Sloth.Internal.Native::Out_LayoutGridCell_ret_h", (const void*)icall_out_LayoutGridCell_ret_h);
+        csx_register_internal_call("Sloth.Internal.Native::Out_LayoutGridLabel_ret_cx", (const void*)icall_out_LayoutGridLabel_ret_cx);
+        csx_register_internal_call("Sloth.Internal.Native::Out_LayoutGridLabel_ret_cy", (const void*)icall_out_LayoutGridLabel_ret_cy);
+        csx_register_internal_call("Sloth.Internal.Native::Out_LayoutGridLabel_ret_cw", (const void*)icall_out_LayoutGridLabel_ret_cw);
+        csx_register_internal_call("Sloth.Internal.Native::Out_LayoutGridLabel_ret_ch", (const void*)icall_out_LayoutGridLabel_ret_ch);
+        csx_register_internal_call("Sloth.Internal.Native::Out_LayoutGridButtonRow_ret", (const void*)icall_out_LayoutGridButtonRow_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_LayoutGridButtonRow_o4", (const void*)icall_out_LayoutGridButtonRow_o4);
+        csx_register_internal_call("Sloth.Internal.Native::Out_LayoutGridButtonRow_n4", (const void*)icall_out_LayoutGridButtonRow_n4);
         csx_register_internal_call("Sloth.Internal.Native::Out_JoystickGetDirection_ret_x", (const void*)icall_out_JoystickGetDirection_ret_x);
         csx_register_internal_call("Sloth.Internal.Native::Out_JoystickGetDirection_ret_y", (const void*)icall_out_JoystickGetDirection_ret_y);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JuiGetMouse_ret_x", (const void*)icall_out_JuiGetMouse_ret_x);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JuiGetMouse_ret_y", (const void*)icall_out_JuiGetMouse_ret_y);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JuiTextMeasure_ret_ok", (const void*)icall_out_JuiTextMeasure_ret_ok);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JuiTextMeasure_ret_w", (const void*)icall_out_JuiTextMeasure_ret_w);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JuiTextMeasure_ret_h", (const void*)icall_out_JuiTextMeasure_ret_h);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JuiCheckbox_ret_changed", (const void*)icall_out_JuiCheckbox_ret_changed);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JuiCheckbox_ret_value", (const void*)icall_out_JuiCheckbox_ret_value);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JuiSlider_ret_changed", (const void*)icall_out_JuiSlider_ret_changed);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JuiSlider_ret_value", (const void*)icall_out_JuiSlider_ret_value);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtilemapResolveGid_ret", (const void*)icall_out_JtilemapResolveGid_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtilemapResolveGid_o2", (const void*)icall_out_JtilemapResolveGid_o2);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtilemapResolveGid_o3", (const void*)icall_out_JtilemapResolveGid_o3);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtilemapResolveGid_o4", (const void*)icall_out_JtilemapResolveGid_o4);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtilemapGetTileDefSize_ret_found", (const void*)icall_out_JtilemapGetTileDefSize_ret_found);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtilemapGetTileDefSize_ret_w", (const void*)icall_out_JtilemapGetTileDefSize_ret_w);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtilemapGetTileDefSize_ret_h", (const void*)icall_out_JtilemapGetTileDefSize_ret_h);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtilemapGetTileUv_ret", (const void*)icall_out_JtilemapGetTileUv_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtilemapGetTileUv_o3", (const void*)icall_out_JtilemapGetTileUv_o3);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JtilemapGetTileUv_n3", (const void*)icall_out_JtilemapGetTileUv_n3);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UiGetMouse_ret_x", (const void*)icall_out_UiGetMouse_ret_x);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UiGetMouse_ret_y", (const void*)icall_out_UiGetMouse_ret_y);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UiTextMeasure_ret_ok", (const void*)icall_out_UiTextMeasure_ret_ok);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UiTextMeasure_ret_w", (const void*)icall_out_UiTextMeasure_ret_w);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UiTextMeasure_ret_h", (const void*)icall_out_UiTextMeasure_ret_h);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UiCheckbox_ret_changed", (const void*)icall_out_UiCheckbox_ret_changed);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UiCheckbox_ret_value", (const void*)icall_out_UiCheckbox_ret_value);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UiSlider_ret_changed", (const void*)icall_out_UiSlider_ret_changed);
+        csx_register_internal_call("Sloth.Internal.Native::Out_UiSlider_ret_value", (const void*)icall_out_UiSlider_ret_value);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapResolveGid_ret", (const void*)icall_out_TilemapResolveGid_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapResolveGid_o2", (const void*)icall_out_TilemapResolveGid_o2);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapResolveGid_o3", (const void*)icall_out_TilemapResolveGid_o3);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapResolveGid_o4", (const void*)icall_out_TilemapResolveGid_o4);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapGetTileDefSize_ret_found", (const void*)icall_out_TilemapGetTileDefSize_ret_found);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapGetTileDefSize_ret_w", (const void*)icall_out_TilemapGetTileDefSize_ret_w);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapGetTileDefSize_ret_h", (const void*)icall_out_TilemapGetTileDefSize_ret_h);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapGetTileUv_ret", (const void*)icall_out_TilemapGetTileUv_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapGetTileUv_o3", (const void*)icall_out_TilemapGetTileUv_o3);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapGetTileUv_n3", (const void*)icall_out_TilemapGetTileUv_n3);
         csx_register_internal_call("Sloth.Internal.Native::Out_SceneNodeGetPosition_ret_x", (const void*)icall_out_SceneNodeGetPosition_ret_x);
         csx_register_internal_call("Sloth.Internal.Native::Out_SceneNodeGetPosition_ret_y", (const void*)icall_out_SceneNodeGetPosition_ret_y);
         csx_register_internal_call("Sloth.Internal.Native::Out_SceneNodeGetWorldPosition_ret_x", (const void*)icall_out_SceneNodeGetWorldPosition_ret_x);
@@ -22915,32 +22915,32 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::Out_SceneFindNodesByTagDeep_ret", (const void*)icall_out_SceneFindNodesByTagDeep_ret);
         csx_register_internal_call("Sloth.Internal.Native::Out_SceneFindNodesByTagDeep_o2", (const void*)icall_out_SceneFindNodesByTagDeep_o2);
         csx_register_internal_call("Sloth.Internal.Native::Out_SceneFindNodesByTagDeep_n2", (const void*)icall_out_SceneFindNodesByTagDeep_n2);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_x", (const void*)icall_out_JparticleCfgDefault_ret_x);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_y", (const void*)icall_out_JparticleCfgDefault_ret_y);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_spawn_radius", (const void*)icall_out_JparticleCfgDefault_ret_spawn_radius);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_direction", (const void*)icall_out_JparticleCfgDefault_ret_direction);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_spread", (const void*)icall_out_JparticleCfgDefault_ret_spread);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_speed_min", (const void*)icall_out_JparticleCfgDefault_ret_speed_min);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_speed_max", (const void*)icall_out_JparticleCfgDefault_ret_speed_max);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_lifetime_min", (const void*)icall_out_JparticleCfgDefault_ret_lifetime_min);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_lifetime_max", (const void*)icall_out_JparticleCfgDefault_ret_lifetime_max);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_size_start", (const void*)icall_out_JparticleCfgDefault_ret_size_start);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_size_end", (const void*)icall_out_JparticleCfgDefault_ret_size_end);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_r", (const void*)icall_out_JparticleCfgDefault_ret_r);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_g", (const void*)icall_out_JparticleCfgDefault_ret_g);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_b", (const void*)icall_out_JparticleCfgDefault_ret_b);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_a", (const void*)icall_out_JparticleCfgDefault_ret_a);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_fadeout", (const void*)icall_out_JparticleCfgDefault_ret_fadeout);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_burst", (const void*)icall_out_JparticleCfgDefault_ret_burst);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_rate", (const void*)icall_out_JparticleCfgDefault_ret_rate);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_gravity", (const void*)icall_out_JparticleCfgDefault_ret_gravity);
-        csx_register_internal_call("Sloth.Internal.Native::Out_JparticleCfgDefault_ret_gravity_y", (const void*)icall_out_JparticleCfgDefault_ret_gravity_y);
-        csx_register_internal_call("Sloth.Internal.Native::Out_NetmessageCopyData_ret", (const void*)icall_out_NetmessageCopyData_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_NetmessageCopyData_o1", (const void*)icall_out_NetmessageCopyData_o1);
-        csx_register_internal_call("Sloth.Internal.Native::Out_NetmessageCopyData_n1", (const void*)icall_out_NetmessageCopyData_n1);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothSysGetLocalIp_ret", (const void*)icall_out_SlothSysGetLocalIp_ret);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothSysGetLocalIp_o1", (const void*)icall_out_SlothSysGetLocalIp_o1);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothSysGetLocalIp_n1", (const void*)icall_out_SlothSysGetLocalIp_n1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_x", (const void*)icall_out_ParticleCfgDefault_ret_x);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_y", (const void*)icall_out_ParticleCfgDefault_ret_y);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_spawn_radius", (const void*)icall_out_ParticleCfgDefault_ret_spawn_radius);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_direction", (const void*)icall_out_ParticleCfgDefault_ret_direction);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_spread", (const void*)icall_out_ParticleCfgDefault_ret_spread);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_speed_min", (const void*)icall_out_ParticleCfgDefault_ret_speed_min);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_speed_max", (const void*)icall_out_ParticleCfgDefault_ret_speed_max);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_lifetime_min", (const void*)icall_out_ParticleCfgDefault_ret_lifetime_min);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_lifetime_max", (const void*)icall_out_ParticleCfgDefault_ret_lifetime_max);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_size_start", (const void*)icall_out_ParticleCfgDefault_ret_size_start);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_size_end", (const void*)icall_out_ParticleCfgDefault_ret_size_end);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_r", (const void*)icall_out_ParticleCfgDefault_ret_r);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_g", (const void*)icall_out_ParticleCfgDefault_ret_g);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_b", (const void*)icall_out_ParticleCfgDefault_ret_b);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_a", (const void*)icall_out_ParticleCfgDefault_ret_a);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_fadeout", (const void*)icall_out_ParticleCfgDefault_ret_fadeout);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_burst", (const void*)icall_out_ParticleCfgDefault_ret_burst);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_rate", (const void*)icall_out_ParticleCfgDefault_ret_rate);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_gravity", (const void*)icall_out_ParticleCfgDefault_ret_gravity);
+        csx_register_internal_call("Sloth.Internal.Native::Out_ParticleCfgDefault_ret_gravity_y", (const void*)icall_out_ParticleCfgDefault_ret_gravity_y);
+        csx_register_internal_call("Sloth.Internal.Native::Out_NetMessageCopyData_ret", (const void*)icall_out_NetMessageCopyData_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_NetMessageCopyData_o1", (const void*)icall_out_NetMessageCopyData_o1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_NetMessageCopyData_n1", (const void*)icall_out_NetMessageCopyData_n1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_SocketGetLocalIp_ret", (const void*)icall_out_SocketGetLocalIp_ret);
+        csx_register_internal_call("Sloth.Internal.Native::Out_SocketGetLocalIp_o1", (const void*)icall_out_SocketGetLocalIp_o1);
+        csx_register_internal_call("Sloth.Internal.Native::Out_SocketGetLocalIp_n1", (const void*)icall_out_SocketGetLocalIp_n1);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision3dGetRayQuadFromPoints_ret_hit", (const void*)icall_out_Collision3dGetRayQuadFromPoints_ret_hit);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision3dGetRayQuadFromPoints_ret_distance", (const void*)icall_out_Collision3dGetRayQuadFromPoints_ret_distance);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision3dGetRayQuadFromPoints_ret_point_x", (const void*)icall_out_Collision3dGetRayQuadFromPoints_ret_point_x);
@@ -22957,24 +22957,24 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision3dfGetRayQuadFromPoints_ret_normal_x", (const void*)icall_out_Collision3dfGetRayQuadFromPoints_ret_normal_x);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision3dfGetRayQuadFromPoints_ret_normal_y", (const void*)icall_out_Collision3dfGetRayQuadFromPoints_ret_normal_y);
         csx_register_internal_call("Sloth.Internal.Native::Out_Collision3dfGetRayQuadFromPoints_ret_normal_z", (const void*)icall_out_Collision3dfGetRayQuadFromPoints_ret_normal_z);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothSceneTilemapObjectLayerGet_ret_found", (const void*)icall_out_SlothSceneTilemapObjectLayerGet_ret_found);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothSceneTilemapObjectLayerGet_ret_id", (const void*)icall_out_SlothSceneTilemapObjectLayerGet_ret_id);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothSceneTilemapObjectLayerGet_ret_shape", (const void*)icall_out_SlothSceneTilemapObjectLayerGet_ret_shape);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothSceneTilemapObjectLayerGet_ret_x", (const void*)icall_out_SlothSceneTilemapObjectLayerGet_ret_x);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothSceneTilemapObjectLayerGet_ret_y", (const void*)icall_out_SlothSceneTilemapObjectLayerGet_ret_y);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothSceneTilemapObjectLayerGet_ret_width", (const void*)icall_out_SlothSceneTilemapObjectLayerGet_ret_width);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothSceneTilemapObjectLayerGet_ret_height", (const void*)icall_out_SlothSceneTilemapObjectLayerGet_ret_height);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothSceneTilemapObjectLayerGet_ret_rotation", (const void*)icall_out_SlothSceneTilemapObjectLayerGet_ret_rotation);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCollisionGjk3dfBoxBox_ret_hit", (const void*)icall_out_SlothCollisionGjk3dfBoxBox_ret_hit);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCollisionGjk3dfBoxBox_ret_normal_x", (const void*)icall_out_SlothCollisionGjk3dfBoxBox_ret_normal_x);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCollisionGjk3dfBoxBox_ret_normal_y", (const void*)icall_out_SlothCollisionGjk3dfBoxBox_ret_normal_y);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCollisionGjk3dfBoxBox_ret_normal_z", (const void*)icall_out_SlothCollisionGjk3dfBoxBox_ret_normal_z);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCollisionGjk3dfBoxBox_ret_depth", (const void*)icall_out_SlothCollisionGjk3dfBoxBox_ret_depth);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCollisionGjk3dfMeshBox_ret_hit", (const void*)icall_out_SlothCollisionGjk3dfMeshBox_ret_hit);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCollisionGjk3dfMeshBox_ret_normal_x", (const void*)icall_out_SlothCollisionGjk3dfMeshBox_ret_normal_x);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCollisionGjk3dfMeshBox_ret_normal_y", (const void*)icall_out_SlothCollisionGjk3dfMeshBox_ret_normal_y);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCollisionGjk3dfMeshBox_ret_normal_z", (const void*)icall_out_SlothCollisionGjk3dfMeshBox_ret_normal_z);
-        csx_register_internal_call("Sloth.Internal.Native::Out_SlothCollisionGjk3dfMeshBox_ret_depth", (const void*)icall_out_SlothCollisionGjk3dfMeshBox_ret_depth);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapObjectLayerGet_ret_found", (const void*)icall_out_TilemapObjectLayerGet_ret_found);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapObjectLayerGet_ret_id", (const void*)icall_out_TilemapObjectLayerGet_ret_id);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapObjectLayerGet_ret_shape", (const void*)icall_out_TilemapObjectLayerGet_ret_shape);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapObjectLayerGet_ret_x", (const void*)icall_out_TilemapObjectLayerGet_ret_x);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapObjectLayerGet_ret_y", (const void*)icall_out_TilemapObjectLayerGet_ret_y);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapObjectLayerGet_ret_width", (const void*)icall_out_TilemapObjectLayerGet_ret_width);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapObjectLayerGet_ret_height", (const void*)icall_out_TilemapObjectLayerGet_ret_height);
+        csx_register_internal_call("Sloth.Internal.Native::Out_TilemapObjectLayerGet_ret_rotation", (const void*)icall_out_TilemapObjectLayerGet_ret_rotation);
+        csx_register_internal_call("Sloth.Internal.Native::Out_Gjk3dfBoxBox_ret_hit", (const void*)icall_out_Gjk3dfBoxBox_ret_hit);
+        csx_register_internal_call("Sloth.Internal.Native::Out_Gjk3dfBoxBox_ret_normal_x", (const void*)icall_out_Gjk3dfBoxBox_ret_normal_x);
+        csx_register_internal_call("Sloth.Internal.Native::Out_Gjk3dfBoxBox_ret_normal_y", (const void*)icall_out_Gjk3dfBoxBox_ret_normal_y);
+        csx_register_internal_call("Sloth.Internal.Native::Out_Gjk3dfBoxBox_ret_normal_z", (const void*)icall_out_Gjk3dfBoxBox_ret_normal_z);
+        csx_register_internal_call("Sloth.Internal.Native::Out_Gjk3dfBoxBox_ret_depth", (const void*)icall_out_Gjk3dfBoxBox_ret_depth);
+        csx_register_internal_call("Sloth.Internal.Native::Out_Gjk3dfMeshBox_ret_hit", (const void*)icall_out_Gjk3dfMeshBox_ret_hit);
+        csx_register_internal_call("Sloth.Internal.Native::Out_Gjk3dfMeshBox_ret_normal_x", (const void*)icall_out_Gjk3dfMeshBox_ret_normal_x);
+        csx_register_internal_call("Sloth.Internal.Native::Out_Gjk3dfMeshBox_ret_normal_y", (const void*)icall_out_Gjk3dfMeshBox_ret_normal_y);
+        csx_register_internal_call("Sloth.Internal.Native::Out_Gjk3dfMeshBox_ret_normal_z", (const void*)icall_out_Gjk3dfMeshBox_ret_normal_z);
+        csx_register_internal_call("Sloth.Internal.Native::Out_Gjk3dfMeshBox_ret_depth", (const void*)icall_out_Gjk3dfMeshBox_ret_depth);
         csx_register_internal_call("Sloth.Internal.Native::Release", (const void*)icall_release);
         csx_register_internal_call("Sloth.Internal.Native::DebugLiveCount", (const void*)icall_live_count);
         csx_register_internal_call("Sloth.Internal.Native::DebugDestroyCount", (const void*)icall_destroy_count);

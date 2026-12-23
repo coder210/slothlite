@@ -301,7 +301,7 @@ function effectiveEntry(e) {
   let found = false;
   for (const p of e.params || []) {
     if (p.name === arr) {
-      /* 不能叫 text：sloth_r2d_text_update 已有一个 Jtext 形参叫 text。 */
+      /* 不能叫 text：sloth_r2d_text_update 已有一个形参叫 text。 */
       params.push({ name: 'text_utf8', ctype: 'char*', isConst: true, cpText: true });
       found = true;
     } else if (p.name !== cnt) {

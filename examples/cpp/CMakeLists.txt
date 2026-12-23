@@ -117,7 +117,7 @@ add_custom_command(TARGET example_cpp POST_BUILD
             "${SLOTH_EXAMPLE_ASSETS}" "${SLOTH_EXAMPLE_ASSET_ROOT}"
     COMMENT "Copying shared assets for example_cpp")
 
-# cs 模块已不链接 mono_*（jcsx.c 动态加载），cpp 示例也不需要 CLR 运行时。
+# cs 模块已不链接 mono_*（modules/cs/csx.c 动态加载），cpp 示例也不需要 CLR 运行时。
 
 add_test(NAME example_cpp_smoke COMMAND example_cpp --smoke 180)
 set_tests_properties(example_cpp_smoke PROPERTIES

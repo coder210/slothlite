@@ -1051,8 +1051,8 @@ function buildThunks(entries) {
     const flat = inputParams(e, layouts);
     const kind = hasOutBundle(e) ? 'SLOTH_V_HANDLE' : retKind(e);
     L.push('        { ' + q(e.domain) + ', ' + q(nsOf(e.domain))
-      + ', ' + q(e.class || 'App') + ', ' + q(e.method || methodName(e.name))
-      + ', ' + q(e.name) + ', ' + q(methodName(e.name))
+      + ', ' + q(e.class || 'App') + ', ' + q(e.method || methodName(e))
+      + ', ' + q(e.name) + ', ' + q(methodName(e))
       + ', t_' + e.name + ', ' + flat.length + ', '
       + (flat.length ? 'k_' + e.name : 'NULL') + ', ' + kind + ' },');
   }

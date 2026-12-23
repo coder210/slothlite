@@ -37,9 +37,9 @@ extern "C" {
         } sloth_render_mvp_t;
 
         /* ---------- 光照结构（与 GLSL std140 布局对齐, 同 main888） ---------- */
-        #define JR3D_MAX_LIGHTS 4
-        #define JR3D_LIGHT_DIRECTIONAL 0
-        #define JR3D_LIGHT_POINT 1
+        #define SLOTH_R3D_MAX_LIGHTS 4
+        #define SLOTH_R3D_LIGHT_DIRECTIONAL 0
+        #define SLOTH_R3D_LIGHT_POINT 1
         typedef struct sloth_r3d_shader_light {
                 int    enabled;      /* 0 */
                 int    type;         /* 4 */
@@ -51,7 +51,7 @@ extern "C" {
                 float  color[4];     /* 48 */
         } sloth_r3d_shader_light_t;       /* 64 字节 */
         typedef struct sloth_r3d_light_block {
-                sloth_r3d_shader_light_t lights[JR3D_MAX_LIGHTS];
+                sloth_r3d_shader_light_t lights[SLOTH_R3D_MAX_LIGHTS];
                 float ambient[4];
                 float viewPos[4];
         } sloth_r3d_light_block_t;        /* 288 字节 */
@@ -277,21 +277,21 @@ extern "C" {
 
         /* Parameter types */
         typedef enum {
-                JANIM_PARAM_FLOAT,
-                JANIM_PARAM_INT,
-                JANIM_PARAM_BOOL,
-                JANIM_PARAM_TRIGGER,
+                SLOTH_ANIM_PARAM_FLOAT,
+                SLOTH_ANIM_PARAM_INT,
+                SLOTH_ANIM_PARAM_BOOL,
+                SLOTH_ANIM_PARAM_TRIGGER,
         } sloth_anim_param_type_t;
 
         /* Condition modes */
         typedef enum {
-                JANIM_COND_GREATER,     /* param > threshold */
-                JANIM_COND_LESS,        /* param < threshold */
-                JANIM_COND_EQUALS,      /* param == threshold (float with epsilon) */
-                JANIM_COND_NOT_EQUALS,  /* param != threshold */
-                JANIM_COND_IF_TRUE,     /* bool param == true */
-                JANIM_COND_IF_FALSE,    /* bool param == false */
-                JANIM_COND_TRIGGER,     /* trigger was set */
+                SLOTH_ANIM_COND_GREATER,     /* param > threshold */
+                SLOTH_ANIM_COND_LESS,        /* param < threshold */
+                SLOTH_ANIM_COND_EQUALS,      /* param == threshold (float with epsilon) */
+                SLOTH_ANIM_COND_NOT_EQUALS,  /* param != threshold */
+                SLOTH_ANIM_COND_IF_TRUE,     /* bool param == true */
+                SLOTH_ANIM_COND_IF_FALSE,    /* bool param == false */
+                SLOTH_ANIM_COND_TRIGGER,     /* trigger was set */
         } sloth_anim_cond_mode_t;
 
         /* State enter/exit callback */
@@ -323,7 +323,7 @@ extern "C" {
             int    id;
             char* name;
             char* type;         /* 用户自定义类型 */
-            int    shape;        /* JTILEMAP_SHAPE_* */
+            int    shape;        /* SLOTH_TILEMAP_SHAPE_* */
             float  x, y;
             float  width, height; /* 矩形有效 */
             float  rotation;
@@ -577,14 +577,14 @@ extern "C" {
         typedef const struct sloth_msgpack_object* sloth_msgpack_const_object_p;
 
         typedef enum {
-                JMSGPACK_OBJECT_NIL = 0x00,
-                JMSGPACK_OBJECT_BOOLEAN = 0x01,
-                JMSGPACK_OBJECT_POSITIVE_INTEGER = 0x02,
-                JMSGPACK_OBJECT_NEGATIVE_INTEGER = 0x03,
-                JMSGPACK_OBJECT_FLOAT64 = 0x04,
-                JMSGPACK_OBJECT_STR = 0x05,
-                JMSGPACK_OBJECT_ARRAY = 0x06,
-                JMSGPACK_OBJECT_MAP = 0x07,
+                SLOTH_MSGPACK_OBJECT_NIL = 0x00,
+                SLOTH_MSGPACK_OBJECT_BOOLEAN = 0x01,
+                SLOTH_MSGPACK_OBJECT_POSITIVE_INTEGER = 0x02,
+                SLOTH_MSGPACK_OBJECT_NEGATIVE_INTEGER = 0x03,
+                SLOTH_MSGPACK_OBJECT_FLOAT64 = 0x04,
+                SLOTH_MSGPACK_OBJECT_STR = 0x05,
+                SLOTH_MSGPACK_OBJECT_ARRAY = 0x06,
+                SLOTH_MSGPACK_OBJECT_MAP = 0x07,
         } sloth_msgpack_object_type_t;
 
         /* sloth_msgpack_object_t 为不透明句柄（opaque）。
