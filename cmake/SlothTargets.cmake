@@ -254,7 +254,7 @@ function(sloth_ide_source_groups)
 endfunction()
 
 # ------------------------------------------------------------ Windows 可执行文件图标
-# 把仓根的 logo-icon.ico 编进 PE 的 .rsrc 段：资源管理器、任务栏、文件属性
+# 把仓根的 logo.ico 编进 PE 的 .rsrc 段：资源管理器、任务栏、文件属性
 # 面板才会显示 logo。SDL_SetWindowIcon 只管窗口，改不了 exe 自身。
 #
 # 只对 Windows 可执行文件生效：Android 出的是 libmain.so（图标走 APK 的
@@ -270,7 +270,7 @@ function(sloth_attach_executable_icon _target)
     if(NOT _root)
         set(_root "${SLOTH_ROOT}")
     endif()
-    set(_ico "${_root}/logo-icon.ico")
+    set(_ico "${_root}/logo.ico")
     if(NOT EXISTS "${_ico}")
         message(WARNING "sloth_attach_executable_icon: 缺图标 ${_ico}")
         return()

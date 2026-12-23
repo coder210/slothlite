@@ -96,7 +96,7 @@ jobs:
           cat > _site/index.html <<'HTML'
           <!doctype html>
           <meta charset="utf-8">
-          <link rel="icon" href="logo-icon.ico" sizes="any">
+          <link rel="icon" href="logo.ico" sizes="any">
           <link rel="icon" type="image/png" href="logo.png">
           <title>SlothLite examples</title>
           <p><img src="logo.png" alt="slothlite" width="96" height="96"></p>
@@ -109,7 +109,7 @@ jobs:
           <p>Web 只提供 C++ / Lua / JavaScript 三个后端；C# 后端是桌面 / Android
              上的嵌入 MonoVM 宿主，不在 Web 构建范围内。</p>
           HTML
-          cp logo-icon.ico logo.png _site/
+          cp logo.ico logo.png _site/
           find _site -type l -delete
           for b in cpp lua js; do
             test -f "_site/$b/index.html"
