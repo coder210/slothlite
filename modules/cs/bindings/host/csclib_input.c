@@ -35,6 +35,9 @@ void csx_input_wheel(float dy) { sloth_core_input_feed_wheel(dy); }
  * 合成事件，按键轮询看不到，只能走这条每帧清空的文字缓冲。 */
 void csx_input_text(const char* utf8) { sloth_core_input_feed_text(utf8); }
 
+/* IME 组合态：桌面输入法拼写中传非空 preedit，上屏/取消后传空串。 */
+void csx_input_editing(const char* utf8) { sloth_core_input_feed_composition(utf8); }
+
 void csx_input_end_frame(void) { sloth_core_input_end_frame(); }
 
 /* ---------------- C# 调用 ---------------- */
@@ -53,6 +56,7 @@ static float w_mouse_x(void) { return sloth_core_input_get_mouse_x(); }
 static float w_mouse_y(void) { return sloth_core_input_get_mouse_y(); }
 
 static const char* w_text_input(void) { return sloth_core_input_get_text(); }
+static bool w_text_composing(void) { return sloth_core_input_is_composing(); }
 static void w_start_text_input(void) { sloth_core_input_start_text_input(); }
 static void w_stop_text_input(void) { sloth_core_input_stop_text_input(); }
 
@@ -63,6 +67,7 @@ void csopen_input(void)
         csx_register_internal_call("Sloth.Input::mouse_x", (const void*)w_mouse_x);
         csx_register_internal_call("Sloth.Input::mouse_y", (const void*)w_mouse_y);
         csx_register_internal_call("Sloth.Input::text_input", (const void*)w_text_input);
+        csx_register_internal_call("Sloth.Input::text_composing", (const void*)w_text_composing);
         csx_register_internal_call("Sloth.Input::start_text_input", (const void*)w_start_text_input);
         csx_register_internal_call("Sloth.Input::stop_text_input", (const void*)w_stop_text_input);
 }

@@ -13253,6 +13253,126 @@ static void shim_sloth_r2d_button_set_owns_images(void* _jv_ctx, Button btn, boo
         return;
 }
 
+static void shim_sloth_r2d_inputbox_set_color_u32(void* _jv_ctx, Inputbox ti, int slot, uint32_t rgba)
+{
+        sloth_value_t _jv_args[3];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(ti.h);
+        _jv_args[1] = sloth_v_i32(slot);
+        _jv_args[2] = sloth_v_u32(rgba);
+        _jv_r = sloth_api_call("sloth_r2d_inputbox_set_color_u32", _jv_args, 3, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_inputbox_set_image(void* _jv_ctx, Inputbox ti, Image image)
+{
+        sloth_value_t _jv_args[2];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(ti.h);
+        _jv_args[1] = sloth_v_handle(image.h);
+        _jv_r = sloth_api_call("sloth_r2d_inputbox_set_image", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_inputbox_set_image_slice(void* _jv_ctx, Inputbox ti, float left, float top, float right, float bottom)
+{
+        sloth_value_t _jv_args[5];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(ti.h);
+        _jv_args[1] = sloth_v_f64(left);
+        _jv_args[2] = sloth_v_f64(top);
+        _jv_args[3] = sloth_v_f64(right);
+        _jv_args[4] = sloth_v_f64(bottom);
+        _jv_r = sloth_api_call("sloth_r2d_inputbox_set_image_slice", _jv_args, 5, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_inputbox_set_image_tint(void* _jv_ctx, Inputbox ti, bool enabled)
+{
+        sloth_value_t _jv_args[2];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(ti.h);
+        _jv_args[1] = sloth_v_bool(enabled);
+        _jv_r = sloth_api_call("sloth_r2d_inputbox_set_image_tint", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_combobox_input_set_color_u32(void* _jv_ctx, ComboboxInput ci, int slot, uint32_t rgba)
+{
+        sloth_value_t _jv_args[3];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(ci.h);
+        _jv_args[1] = sloth_v_i32(slot);
+        _jv_args[2] = sloth_v_u32(rgba);
+        _jv_r = sloth_api_call("sloth_r2d_combobox_input_set_color_u32", _jv_args, 3, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_combobox_input_set_image(void* _jv_ctx, ComboboxInput ci, Image image)
+{
+        sloth_value_t _jv_args[2];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(ci.h);
+        _jv_args[1] = sloth_v_handle(image.h);
+        _jv_r = sloth_api_call("sloth_r2d_combobox_input_set_image", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_combobox_input_set_image_slice(void* _jv_ctx, ComboboxInput ci, float left, float top, float right, float bottom)
+{
+        sloth_value_t _jv_args[5];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(ci.h);
+        _jv_args[1] = sloth_v_f64(left);
+        _jv_args[2] = sloth_v_f64(top);
+        _jv_args[3] = sloth_v_f64(right);
+        _jv_args[4] = sloth_v_f64(bottom);
+        _jv_r = sloth_api_call("sloth_r2d_combobox_input_set_image_slice", _jv_args, 5, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_combobox_input_set_image_tint(void* _jv_ctx, ComboboxInput ci, bool enabled)
+{
+        sloth_value_t _jv_args[2];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(ci.h);
+        _jv_args[1] = sloth_v_bool(enabled);
+        _jv_r = sloth_api_call("sloth_r2d_combobox_input_set_image_tint", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 int sloth_api_vtable_init(SlothApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -14308,6 +14428,14 @@ int sloth_api_vtable_init(SlothApi* api, void* ctx)
         api->ButtonSetImageSlice = shim_sloth_r2d_button_set_image_slice;
         api->ButtonSetImageTint = shim_sloth_r2d_button_set_image_tint;
         api->ButtonSetOwnsImages = shim_sloth_r2d_button_set_owns_images;
+        api->InputboxSetColorU32 = shim_sloth_r2d_inputbox_set_color_u32;
+        api->InputboxSetImage = shim_sloth_r2d_inputbox_set_image;
+        api->InputboxSetImageSlice = shim_sloth_r2d_inputbox_set_image_slice;
+        api->InputboxSetImageTint = shim_sloth_r2d_inputbox_set_image_tint;
+        api->ComboboxInputSetColorU32 = shim_sloth_r2d_combobox_input_set_color_u32;
+        api->ComboboxInputSetImage = shim_sloth_r2d_combobox_input_set_image;
+        api->ComboboxInputSetImageSlice = shim_sloth_r2d_combobox_input_set_image_slice;
+        api->ComboboxInputSetImageTint = shim_sloth_r2d_combobox_input_set_image_tint;
         return 0;
 }
 

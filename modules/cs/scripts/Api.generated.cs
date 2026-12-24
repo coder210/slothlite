@@ -1220,6 +1220,14 @@ namespace Sloth.Internal
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void> s_ButtonSetImageSlice;
         private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_ButtonSetImageTint;
         private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_ButtonSetOwnsImages;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint, void> s_InputboxSetColorU32;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_InputboxSetImage;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void> s_InputboxSetImageSlice;
+        private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_InputboxSetImageTint;
+        private static delegate* unmanaged[Cdecl]<ulong, int, uint, void> s_ComboboxInputSetColorU32;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_ComboboxInputSetImage;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void> s_ComboboxInputSetImageSlice;
+        private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_ComboboxInputSetImageTint;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -2879,6 +2887,14 @@ namespace Sloth.Internal
             s_ButtonSetImageSlice = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ButtonSetImageSlice");
             s_ButtonSetImageTint = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ButtonSetImageTint");
             s_ButtonSetOwnsImages = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ButtonSetOwnsImages");
+            s_InputboxSetColorU32 = (delegate* unmanaged[Cdecl]<ulong, int, uint, void>)NativeFuncs.Lookup("Sloth.Internal.Native::InputboxSetColorU32");
+            s_InputboxSetImage = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Sloth.Internal.Native::InputboxSetImage");
+            s_InputboxSetImageSlice = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void>)NativeFuncs.Lookup("Sloth.Internal.Native::InputboxSetImageSlice");
+            s_InputboxSetImageTint = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Sloth.Internal.Native::InputboxSetImageTint");
+            s_ComboboxInputSetColorU32 = (delegate* unmanaged[Cdecl]<ulong, int, uint, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ComboboxInputSetColorU32");
+            s_ComboboxInputSetImage = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ComboboxInputSetImage");
+            s_ComboboxInputSetImageSlice = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ComboboxInputSetImageSlice");
+            s_ComboboxInputSetImageTint = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ComboboxInputSetImageTint");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Sloth.Internal.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Sloth.Internal.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Sloth.Internal.Native::DebugDestroyCount");
@@ -9850,6 +9866,46 @@ namespace Sloth.Internal
             s_ButtonSetOwnsImages(btn, (byte)(owns ? 1 : 0));
         }
 
+        internal static void InputboxSetColorU32(ulong ti, int slot, uint rgba)
+        {
+            s_InputboxSetColorU32(ti, slot, rgba);
+        }
+
+        internal static void InputboxSetImage(ulong ti, ulong image)
+        {
+            s_InputboxSetImage(ti, image);
+        }
+
+        internal static void InputboxSetImageSlice(ulong ti, float left, float top, float right, float bottom)
+        {
+            s_InputboxSetImageSlice(ti, left, top, right, bottom);
+        }
+
+        internal static void InputboxSetImageTint(ulong ti, bool enabled)
+        {
+            s_InputboxSetImageTint(ti, (byte)(enabled ? 1 : 0));
+        }
+
+        internal static void ComboboxInputSetColorU32(ulong ci, int slot, uint rgba)
+        {
+            s_ComboboxInputSetColorU32(ci, slot, rgba);
+        }
+
+        internal static void ComboboxInputSetImage(ulong ci, ulong image)
+        {
+            s_ComboboxInputSetImage(ci, image);
+        }
+
+        internal static void ComboboxInputSetImageSlice(ulong ci, float left, float top, float right, float bottom)
+        {
+            s_ComboboxInputSetImageSlice(ci, left, top, right, bottom);
+        }
+
+        internal static void ComboboxInputSetImageTint(ulong ci, bool enabled)
+        {
+            s_ComboboxInputSetImageTint(ci, (byte)(enabled ? 1 : 0));
+        }
+
         internal static void Release(ulong handle)
         {
             s_Release(handle);
@@ -16742,6 +16798,27 @@ namespace Sloth.R2d
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             Native.ComboboxInputBackspace(ci.Handle);
         }
+        public static void SetColorU32(ComboboxInput ci, int slot, uint rgba)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            Native.ComboboxInputSetColorU32(ci.Handle, slot, rgba);
+        }
+        public static void SetImage(ComboboxInput ci, Image image)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            Native.ComboboxInputSetImage(ci.Handle, image.Handle);
+        }
+        public static void SetImageSlice(ComboboxInput ci, float left, float top, float right, float bottom)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            Native.ComboboxInputSetImageSlice(ci.Handle, left, top, right, bottom);
+        }
+        public static void SetImageTint(ComboboxInput ci, bool enabled)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            Native.ComboboxInputSetImageTint(ci.Handle, enabled);
+        }
     }
 
     public sealed class Datagrid
@@ -17111,6 +17188,27 @@ namespace Sloth.R2d
             if (ti == null) throw new ArgumentNullException(nameof(ti));
             if (@event == null) throw new ArgumentNullException(nameof(@event));
             Native.InputboxProcessEvent(ti.Handle, @event.Handle);
+        }
+        public static void SetColorU32(Inputbox ti, int slot, uint rgba)
+        {
+            if (ti == null) throw new ArgumentNullException(nameof(ti));
+            Native.InputboxSetColorU32(ti.Handle, slot, rgba);
+        }
+        public static void SetImage(Inputbox ti, Image image)
+        {
+            if (ti == null) throw new ArgumentNullException(nameof(ti));
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            Native.InputboxSetImage(ti.Handle, image.Handle);
+        }
+        public static void SetImageSlice(Inputbox ti, float left, float top, float right, float bottom)
+        {
+            if (ti == null) throw new ArgumentNullException(nameof(ti));
+            Native.InputboxSetImageSlice(ti.Handle, left, top, right, bottom);
+        }
+        public static void SetImageTint(Inputbox ti, bool enabled)
+        {
+            if (ti == null) throw new ArgumentNullException(nameof(ti));
+            Native.InputboxSetImageTint(ti.Handle, enabled);
         }
     }
 

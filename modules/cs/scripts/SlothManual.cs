@@ -89,6 +89,7 @@ namespace Sloth
         private static delegate* unmanaged[Cdecl]<float> s_mouse_x;
         private static delegate* unmanaged[Cdecl]<float> s_mouse_y;
         private static delegate* unmanaged[Cdecl]<byte*> s_text_input;
+        private static delegate* unmanaged[Cdecl]<byte> s_text_composing;
         private static delegate* unmanaged[Cdecl]<void> s_start_text_input;
         private static delegate* unmanaged[Cdecl]<void> s_stop_text_input;
 
@@ -99,6 +100,7 @@ namespace Sloth
             s_mouse_x = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Sloth.Input::mouse_x");
             s_mouse_y = (delegate* unmanaged[Cdecl]<float>)NativeFuncs.Lookup("Sloth.Input::mouse_y");
             s_text_input = (delegate* unmanaged[Cdecl]<byte*>)NativeFuncs.Lookup("Sloth.Input::text_input");
+            s_text_composing = (delegate* unmanaged[Cdecl]<byte>)NativeFuncs.Lookup("Sloth.Input::text_composing");
             s_start_text_input = (delegate* unmanaged[Cdecl]<void>)NativeFuncs.Lookup("Sloth.Input::start_text_input");
             s_stop_text_input = (delegate* unmanaged[Cdecl]<void>)NativeFuncs.Lookup("Sloth.Input::stop_text_input");
         }
@@ -114,6 +116,9 @@ namespace Sloth
             byte* p = s_text_input();
             return p == null ? string.Empty : (Marshal.PtrToStringUTF8((IntPtr)p) ?? string.Empty);
         }
+
+        /// <summary>输入法组合态：桌面 IME 正在拼写（有 preedit 未上屏）时为 true。</summary>
+        public static bool text_composing() => s_text_composing() != 0;
 
         /// <summary>拉起软键盘 / IME（Android 必须调用才会弹出输入法）。</summary>
         public static void start_text_input() => s_start_text_input();

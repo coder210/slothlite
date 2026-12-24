@@ -16333,6 +16333,126 @@ static void icall_ButtonSetOwnsImages(uint64_t p0, int32_t p1)
         return;
 }
 
+static void icall_InputboxSetColorU32(uint64_t p0, int32_t p1, uint32_t p2)
+{
+        sloth_status_t st = SLOTH_OK;
+        sloth_value_t args[3];
+        args[0] = sloth_v_handle((uint64_t)p0);
+        args[1] = sloth_v_i32((int32_t)p1);
+        args[2] = sloth_v_u32((uint32_t)p2);
+        (void)sloth_api_call("sloth_r2d_inputbox_set_color_u32", args, 3, &st);
+        if (st != SLOTH_OK) {
+                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\n", "sloth_r2d_inputbox_set_color_u32", sloth_status_name(st), sloth_last_error_where());
+                return;
+        }
+        return;
+}
+
+static void icall_InputboxSetImage(uint64_t p0, uint64_t p1)
+{
+        sloth_status_t st = SLOTH_OK;
+        sloth_value_t args[2];
+        args[0] = sloth_v_handle((uint64_t)p0);
+        args[1] = sloth_v_handle((uint64_t)p1);
+        (void)sloth_api_call("sloth_r2d_inputbox_set_image", args, 2, &st);
+        if (st != SLOTH_OK) {
+                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\n", "sloth_r2d_inputbox_set_image", sloth_status_name(st), sloth_last_error_where());
+                return;
+        }
+        return;
+}
+
+static void icall_InputboxSetImageSlice(uint64_t p0, float p1, float p2, float p3, float p4)
+{
+        sloth_status_t st = SLOTH_OK;
+        sloth_value_t args[5];
+        args[0] = sloth_v_handle((uint64_t)p0);
+        args[1] = sloth_v_f64((double)p1);
+        args[2] = sloth_v_f64((double)p2);
+        args[3] = sloth_v_f64((double)p3);
+        args[4] = sloth_v_f64((double)p4);
+        (void)sloth_api_call("sloth_r2d_inputbox_set_image_slice", args, 5, &st);
+        if (st != SLOTH_OK) {
+                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\n", "sloth_r2d_inputbox_set_image_slice", sloth_status_name(st), sloth_last_error_where());
+                return;
+        }
+        return;
+}
+
+static void icall_InputboxSetImageTint(uint64_t p0, int32_t p1)
+{
+        sloth_status_t st = SLOTH_OK;
+        sloth_value_t args[2];
+        args[0] = sloth_v_handle((uint64_t)p0);
+        args[1] = sloth_v_bool((int32_t)p1);
+        (void)sloth_api_call("sloth_r2d_inputbox_set_image_tint", args, 2, &st);
+        if (st != SLOTH_OK) {
+                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\n", "sloth_r2d_inputbox_set_image_tint", sloth_status_name(st), sloth_last_error_where());
+                return;
+        }
+        return;
+}
+
+static void icall_ComboboxInputSetColorU32(uint64_t p0, int32_t p1, uint32_t p2)
+{
+        sloth_status_t st = SLOTH_OK;
+        sloth_value_t args[3];
+        args[0] = sloth_v_handle((uint64_t)p0);
+        args[1] = sloth_v_i32((int32_t)p1);
+        args[2] = sloth_v_u32((uint32_t)p2);
+        (void)sloth_api_call("sloth_r2d_combobox_input_set_color_u32", args, 3, &st);
+        if (st != SLOTH_OK) {
+                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\n", "sloth_r2d_combobox_input_set_color_u32", sloth_status_name(st), sloth_last_error_where());
+                return;
+        }
+        return;
+}
+
+static void icall_ComboboxInputSetImage(uint64_t p0, uint64_t p1)
+{
+        sloth_status_t st = SLOTH_OK;
+        sloth_value_t args[2];
+        args[0] = sloth_v_handle((uint64_t)p0);
+        args[1] = sloth_v_handle((uint64_t)p1);
+        (void)sloth_api_call("sloth_r2d_combobox_input_set_image", args, 2, &st);
+        if (st != SLOTH_OK) {
+                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\n", "sloth_r2d_combobox_input_set_image", sloth_status_name(st), sloth_last_error_where());
+                return;
+        }
+        return;
+}
+
+static void icall_ComboboxInputSetImageSlice(uint64_t p0, float p1, float p2, float p3, float p4)
+{
+        sloth_status_t st = SLOTH_OK;
+        sloth_value_t args[5];
+        args[0] = sloth_v_handle((uint64_t)p0);
+        args[1] = sloth_v_f64((double)p1);
+        args[2] = sloth_v_f64((double)p2);
+        args[3] = sloth_v_f64((double)p3);
+        args[4] = sloth_v_f64((double)p4);
+        (void)sloth_api_call("sloth_r2d_combobox_input_set_image_slice", args, 5, &st);
+        if (st != SLOTH_OK) {
+                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\n", "sloth_r2d_combobox_input_set_image_slice", sloth_status_name(st), sloth_last_error_where());
+                return;
+        }
+        return;
+}
+
+static void icall_ComboboxInputSetImageTint(uint64_t p0, int32_t p1)
+{
+        sloth_status_t st = SLOTH_OK;
+        sloth_value_t args[2];
+        args[0] = sloth_v_handle((uint64_t)p0);
+        args[1] = sloth_v_bool((int32_t)p1);
+        (void)sloth_api_call("sloth_r2d_combobox_input_set_image_tint", args, 2, &st);
+        if (st != SLOTH_OK) {
+                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\n", "sloth_r2d_combobox_input_set_image_tint", sloth_status_name(st), sloth_last_error_where());
+                return;
+        }
+        return;
+}
+
 static int32_t icall_out_UtilsRandomGetState_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
@@ -22611,6 +22731,14 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::ButtonSetImageSlice", (const void*)icall_ButtonSetImageSlice);
         csx_register_internal_call("Sloth.Internal.Native::ButtonSetImageTint", (const void*)icall_ButtonSetImageTint);
         csx_register_internal_call("Sloth.Internal.Native::ButtonSetOwnsImages", (const void*)icall_ButtonSetOwnsImages);
+        csx_register_internal_call("Sloth.Internal.Native::InputboxSetColorU32", (const void*)icall_InputboxSetColorU32);
+        csx_register_internal_call("Sloth.Internal.Native::InputboxSetImage", (const void*)icall_InputboxSetImage);
+        csx_register_internal_call("Sloth.Internal.Native::InputboxSetImageSlice", (const void*)icall_InputboxSetImageSlice);
+        csx_register_internal_call("Sloth.Internal.Native::InputboxSetImageTint", (const void*)icall_InputboxSetImageTint);
+        csx_register_internal_call("Sloth.Internal.Native::ComboboxInputSetColorU32", (const void*)icall_ComboboxInputSetColorU32);
+        csx_register_internal_call("Sloth.Internal.Native::ComboboxInputSetImage", (const void*)icall_ComboboxInputSetImage);
+        csx_register_internal_call("Sloth.Internal.Native::ComboboxInputSetImageSlice", (const void*)icall_ComboboxInputSetImageSlice);
+        csx_register_internal_call("Sloth.Internal.Native::ComboboxInputSetImageTint", (const void*)icall_ComboboxInputSetImageTint);
         csx_register_internal_call("Sloth.Internal.Native::Out_UtilsRandomGetState_ret", (const void*)icall_out_UtilsRandomGetState_ret);
         csx_register_internal_call("Sloth.Internal.Native::Out_UtilsRandomGetState_o1", (const void*)icall_out_UtilsRandomGetState_o1);
         csx_register_internal_call("Sloth.Internal.Native::Out_UtilsRandomGetState_n1", (const void*)icall_out_UtilsRandomGetState_n1);

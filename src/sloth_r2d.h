@@ -817,6 +817,21 @@ extern "C" {
          * 贴图来自共享缓存时设 false，避免按钮销毁误释放共享句柄。 */
         SLOTH_API void sloth_r2d_button_set_owns_images(sloth_button_p btn, bool owns);
 
+        /* 输入框 / 下拉框美化：颜色槽位（0xRRGGBBAA）
+         * Inputbox:      0=bg, 1=border, 2=text, 3=cursor, 4=sel, 5=focus_border
+         * ComboboxInput: 0=bg, 1=border, 2=text, 3=cursor, 4=sel, 5=focus_border,
+         *                6=dropdown_bg, 7=dropdown_border, 8=dropdown_hl, 9=dropdown_sep
+         * 贴图为九宫格底图（slice 逻辑像素，0 表示整图拉伸），image_tint 时用
+         * bg_color / focus_border_color 着色；贴图来自共享缓存，不随控件销毁。 */
+        SLOTH_API void sloth_r2d_inputbox_set_color_u32(sloth_inputbox_p ti, int slot, uint32_t rgba);
+        SLOTH_API void sloth_r2d_inputbox_set_image(sloth_inputbox_p ti, sloth_image_p image);
+        SLOTH_API void sloth_r2d_inputbox_set_image_slice(sloth_inputbox_p ti, float left, float top, float right, float bottom);
+        SLOTH_API void sloth_r2d_inputbox_set_image_tint(sloth_inputbox_p ti, bool enabled);
+        SLOTH_API void sloth_r2d_combobox_input_set_color_u32(sloth_combobox_input_p ci, int slot, uint32_t rgba);
+        SLOTH_API void sloth_r2d_combobox_input_set_image(sloth_combobox_input_p ci, sloth_image_p image);
+        SLOTH_API void sloth_r2d_combobox_input_set_image_slice(sloth_combobox_input_p ci, float left, float top, float right, float bottom);
+        SLOTH_API void sloth_r2d_combobox_input_set_image_tint(sloth_combobox_input_p ci, bool enabled);
+
 #ifdef __cplusplus
 }
 #endif

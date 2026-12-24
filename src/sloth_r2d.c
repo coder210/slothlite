@@ -440,10 +440,11 @@ draw_polygon_filled(sloth_r2d_p r2d,
         for (int i = 0; i < vertex_count; i++) {
                 vertices[i].position.x = points[i].x;
                 vertices[i].position.y = points[i].y;
-                vertices[i].color.r = color.r;
-                vertices[i].color.g = color.g;
-                vertices[i].color.b = color.b;
-                vertices[i].color.a = color.a;
+                /* SDL_Vertex.color 是 SDL_FColor(0..1)，而 sloth_color_t 是 0..255，需归一化。 */
+                vertices[i].color.r = color.r / 255.0f;
+                vertices[i].color.g = color.g / 255.0f;
+                vertices[i].color.b = color.b / 255.0f;
+                vertices[i].color.a = color.a / 255.0f;
                 vertices[i].tex_coord.x = 0.0f;
                 vertices[i].tex_coord.y = 0.0f;
         }
@@ -2947,8 +2948,11 @@ struct sloth_inputbox {
         sloth_color_t text_color;         // 文字色
         sloth_color_t cursor_color;       // 光标色
         sloth_color_t sel_color;          // 选中背景色
-        sloth_color_t focus_border_color; // 聚焦时边框色
+        sloth_color_t focus_border_color; // 聚焦时边框色 / 贴图着色模式的聚焦底色
         sloth_font_p font;                  // 字体
+        sloth_image_p image;              // 九宫格底图（NULL 时沿用纯色矩形）
+        float slice_l, slice_t, slice_r, slice_b;
+        bool image_tint;                  // 贴图按 bg_color / focus_border_color 着色
         char* buffer;                 // 文本缓冲区
         int buf_len;                  // 缓冲区大小
         int text_len;                 // 当前文本长度
@@ -3618,8 +3622,15 @@ struct sloth_combobox_input {
         sloth_color_t text_color;        // 文字色
         sloth_color_t cursor_color;      // 光标色
         sloth_color_t sel_color;         // 选中背景色
-        sloth_color_t focus_border_color; // 聚焦时边框色
+        sloth_color_t focus_border_color; // 聚焦时边框色 / 贴图着色模式的聚焦底色
         sloth_font_p font;
+        sloth_image_p image;            // 九宫格底图（NULL 时沿用纯色矩形）
+        float slice_l, slice_t, slice_r, slice_b;
+        bool image_tint;                // 贴图按 bg_color / focus_border_color 着色
+        sloth_color_t dropdown_bg;      // 下拉列表背景色
+        sloth_color_t dropdown_border;  // 下拉列表边框色
+        sloth_color_t dropdown_hl;      // 下拉列表选中高亮色
+        sloth_color_t dropdown_sep;     // 下拉列表分隔线色
 
         // 文本输入
         char* buffer;
@@ -3694,6 +3705,11 @@ sloth_combobox_input_p sloth_r2d_combobox_input_create(sloth_r2d_p r2d, float fx
         ci->cursor_color = (sloth_color_t){ 0, 0, 0, 255 };
         ci->sel_color = (sloth_color_t){ 100, 150, 255, 100 };
         ci->focus_border_color = (sloth_color_t){ 50, 100, 200, 255 };
+        /* 下拉列表配色默认与旧硬编码一致 */
+        ci->dropdown_bg = (sloth_color_t){ 255, 255, 255, 255 };
+        ci->dropdown_border = (sloth_color_t){ 0, 0, 0, 255 };
+        ci->dropdown_hl = (sloth_color_t){ 200, 220, 255, 255 };
+        ci->dropdown_sep = (sloth_color_t){ 220, 220, 220, 255 };
         return ci;
 }
 
@@ -3877,6 +3893,35 @@ void sloth_r2d_combobox_input_backspace(sloth_combobox_input_p ci)
         ci_backspace(ci);
 }
 
+/* 输入框/下拉框的公共底图绘制：有九宫格底图时按贴图着色（聚焦用 focus_border 作底色），
+ * 否则沿用旧纯色填充 + 边框。贴图来自共享缓存，不在此处释放。 */
+static void field_draw_bg(sloth_r2d_p r, sloth_rect_t rect,
+                          sloth_image_p image, float sl, float st, float sr, float sb, bool image_tint,
+                          sloth_color_t bg, sloth_color_t border, sloth_color_t focus_border, bool focused)
+{
+        if (image && image->texture) {
+                bool tinted = false;
+                if (image_tint) {
+                        sloth_color_t tint = focused ? focus_border : bg;
+                        SDL_SetTextureColorMod(image->texture, tint.r, tint.g, tint.b);
+                        tinted = true;
+                }
+                if (sl > 0.0f || st > 0.0f || sr > 0.0f || sb > 0.0f)
+                        sloth_r2d_image_draw_sliced(image, 0.0f, 0.0f, 0.0f, 0.0f,
+                                rect.x, rect.y, rect.w, rect.h, sl, st, sr, sb);
+                else
+                        sloth_r2d_image_draw1(image, NULL, &rect);
+                if (tinted) SDL_SetTextureColorMod(image->texture, 255, 255, 255);
+        }
+        else {
+                sloth_r2d_set_color(r, bg.r, bg.g, bg.b, bg.a);
+                sloth_r2d_shape_draw_rectangle(r, "fill", rect);
+                sloth_color_t b = focused ? focus_border : border;
+                sloth_r2d_set_color(r, b.r, b.g, b.b, b.a);
+                sloth_r2d_shape_draw_rectangle(r, "line", rect);
+        }
+}
+
 void sloth_r2d_combobox_input_draw(sloth_combobox_input_p ci)
 {
         if (!ci) return;
@@ -3889,14 +3934,12 @@ void sloth_r2d_combobox_input_draw(sloth_combobox_input_p ci)
         r2d_logical_size(r, &lw, &lh);
         const float s = (lw > 0) ? ((float)lw / 480.0f) : 1.0f;
 
-        // 背景
-        sloth_r2d_set_color(r, ci->bg_color.r, ci->bg_color.g, ci->bg_color.b, ci->bg_color.a);
-        sloth_r2d_shape_draw_rectangle(r, "fill", rect);
+        // 背景（九宫格底图或纯色）
+        field_draw_bg(r, rect, ci->image, ci->slice_l, ci->slice_t, ci->slice_r, ci->slice_b,
+                      ci->image_tint, ci->bg_color, ci->border_color, ci->focus_border_color, ci->focused);
 
-        // 边框（聚焦时高亮）
-        sloth_color_t border = ci->focused ? ci->focus_border_color : ci->border_color;
-        sloth_r2d_set_color(r, border.r, border.g, border.b, border.a);
-        sloth_r2d_shape_draw_rectangle(r, "line", rect);
+        // 有九宫格底图时，文字左边距让开圆角边框（slice + 2px），避免压到内框线。
+        float text_pad = (ci->image && ci->slice_l > 0.0f) ? (ci->slice_l + 2.0f * s) : 4.0f * s;
 
         // 裁剪区域（文字区域，排除箭头按钮）
         SDL_Renderer* sdl_r = (SDL_Renderer*)sloth_r2d_unwrap(r);
@@ -3910,7 +3953,7 @@ void sloth_r2d_combobox_input_draw(sloth_combobox_input_p ci)
 
         // 文字
         if (ci->text_len > 0 && ci->font) {
-                float text_x = rect.x + 4.0f * s;
+                float text_x = rect.x + text_pad;
                 float text_y = rect.y + (rect.h - (float)sloth_r2d_font_get_size(ci->font)) / 2.0f;
                 float ox = text_x - (float)ci->scroll_offset;
                 sloth_r2d_text_printx(r, ci->font, ci->buffer, ci->text_len, ci->text_color, ox, text_y);
@@ -3930,7 +3973,7 @@ void sloth_r2d_combobox_input_draw(sloth_combobox_input_p ci)
                         ci->cursor_timer = now;
                 }
                 if (ci->cursor_visible) {
-                        int cx = ci_cursor_x(ci) - ci->scroll_offset + (int)rect.x + (int)(4.0f * s);
+                        int cx = ci_cursor_x(ci) - ci->scroll_offset + (int)rect.x + (int)text_pad;
                         // 光标右边界 = 文字区右缘（总宽 - 箭头按钮区），原来写死 22
                         if (cx >= rect.x + 2 && cx <= rect.x + rect.w - (int)(ci->arrow_rect.w + 4.0f)) {
                                 float cy = rect.y + 3.0f * s;
@@ -3989,11 +4032,10 @@ void sloth_r2d_combobox_input_draw_dropdown(sloth_combobox_input_p ci)
             rect.w, (float)(ci->item_count * ci->item_height)
         };
         // 背景
-        sloth_color_t drop_bg = { 255, 255, 255, 255 };
-        sloth_r2d_set_color(r, drop_bg.r, drop_bg.g, drop_bg.b, drop_bg.a);
+        sloth_r2d_set_color(r, ci->dropdown_bg.r, ci->dropdown_bg.g, ci->dropdown_bg.b, ci->dropdown_bg.a);
         sloth_r2d_shape_draw_rectangle(r, "fill", drop_rect);
         // 边框
-        sloth_r2d_set_color(r, 0, 0, 0, 255);
+        sloth_r2d_set_color(r, ci->dropdown_border.r, ci->dropdown_border.g, ci->dropdown_border.b, ci->dropdown_border.a);
         sloth_r2d_shape_draw_rectangle(r, "line", drop_rect);
 
         for (int i = 0; i < ci->item_count; i++) {
@@ -4003,12 +4045,11 @@ void sloth_r2d_combobox_input_draw_dropdown(sloth_combobox_input_p ci)
                 };
                 // 选中项高亮
                 if (i == ci->selected_index) {
-                        sloth_color_t hl = { 200, 220, 255, 255 };
-                        sloth_r2d_set_color(r, hl.r, hl.g, hl.b, hl.a);
+                        sloth_r2d_set_color(r, ci->dropdown_hl.r, ci->dropdown_hl.g, ci->dropdown_hl.b, ci->dropdown_hl.a);
                         sloth_r2d_shape_draw_rectangle(r, "fill", item_rect);
                 }
                 // 分隔线
-                sloth_r2d_set_color(r, 220, 220, 220, 255);
+                sloth_r2d_set_color(r, ci->dropdown_sep.r, ci->dropdown_sep.g, ci->dropdown_sep.b, ci->dropdown_sep.a);
                 sloth_r2d_shape_draw_line(r, item_rect.x, item_rect.y + item_rect.h,
                         item_rect.x + item_rect.w, item_rect.y + item_rect.h);
                 // 文字：垂直居中 + 左边距按分辨率换算
@@ -5558,14 +5599,15 @@ void sloth_r2d_inputbox_draw(sloth_inputbox_p ti)
         sloth_r2d_p r = ti->r2d;
         sloth_rect_t rect = ti->rect;
 
-        /* 背景 */
-        sloth_r2d_set_color(r, ti->bg_color.r, ti->bg_color.g, ti->bg_color.b, ti->bg_color.a);
-        sloth_r2d_shape_draw_rectangle(r, "fill", rect);
+        /* 背景（九宫格底图或纯色） */
+        field_draw_bg(r, rect, ti->image, ti->slice_l, ti->slice_t, ti->slice_r, ti->slice_b,
+                      ti->image_tint, ti->bg_color, ti->border_color, ti->focus_border_color, ti->focused);
 
-        /* 边框（聚焦时高亮） */
-        sloth_color_t border = ti->focused ? ti->focus_border_color : ti->border_color;
-        sloth_r2d_set_color(r, border.r, border.g, border.b, border.a);
-        sloth_r2d_shape_draw_rectangle(r, "line", rect);
+        /* 有九宫格底图时，文字左边距让开圆角边框（slice + 2px），避免压到内框线。 */
+        int lw = 0, lh = 0;
+        r2d_logical_size(r, &lw, &lh);
+        const float s = (lw > 0) ? ((float)lw / 480.0f) : 1.0f;
+        float text_pad = (ti->image && ti->slice_l > 0.0f) ? (ti->slice_l + 2.0f * s) : 4.0f;
 
         /* 设置裁剪区域，防止文字绘制到 inputbox 矩形之外 */
         SDL_Renderer* sdl_r = (SDL_Renderer*)sloth_r2d_unwrap(r);
@@ -5584,7 +5626,7 @@ void sloth_r2d_inputbox_draw(sloth_inputbox_p ti)
                 sloth_text_p ta = sloth_r2d_text_createx(r, ti->font, ti->buffer, a, c);
                 sloth_text_p tb = sloth_r2d_text_createx(r, ti->font, ti->buffer + a, b - a, c);
                 if (ta && tb) {
-                        float sx = rect.x + 4 + (float)(sloth_r2d_text_get_width(ta) - ti->scroll_offset);
+                        float sx = rect.x + text_pad + (float)(sloth_r2d_text_get_width(ta) - ti->scroll_offset);
                         float sw = (float)sloth_r2d_text_get_width(tb);
                         sloth_rect_t sel_rect = { sx, rect.y + 1, sw, rect.h - 2 };
                         sloth_r2d_set_color(r, ti->sel_color.r, ti->sel_color.g, ti->sel_color.b, ti->sel_color.a);
@@ -5596,7 +5638,7 @@ void sloth_r2d_inputbox_draw(sloth_inputbox_p ti)
 
         /* 文字 */
         if (ti->text_len > 0 && ti->font) {
-                float text_x = rect.x + 4;
+                float text_x = rect.x + text_pad;
                 float text_y = rect.y + (rect.h - (float)sloth_r2d_font_get_size(ti->font)) / 2.0f;
                 float ox = text_x - (float)ti->scroll_offset;
 
@@ -5637,7 +5679,7 @@ void sloth_r2d_inputbox_draw(sloth_inputbox_p ti)
                         ti->cursor_timer = now;
                 }
                 if (ti->cursor_visible) {
-                        int cx = inputbox_cursor_x(ti) - ti->scroll_offset + (int)rect.x + 4;
+                        int cx = inputbox_cursor_x(ti) - ti->scroll_offset + (int)rect.x + (int)text_pad;
                         if (cx >= rect.x + 2 && cx <= rect.x + rect.w - 2) {
                                 float cy = rect.y + 3;
                                 float ch = rect.h - 6;
@@ -7358,4 +7400,88 @@ void sloth_r2d_image_draw_ex_scalar(sloth_image_p image,
         sloth_vec2_t scl = { scale_x, scale_y };
         sloth_vec2_t org = { ox, oy };
         sloth_r2d_image_draw_ex(image, &src, pos, rotation, scl, org);
+}
+
+/* ===== 输入框 / 下拉框美化扩展 =====
+ * 颜色槽位（0xRRGGBBAA）：
+ *   Inputbox:       0=bg, 1=border, 2=text, 3=cursor, 4=sel, 5=focus_border
+ *   ComboboxInput:  0=bg, 1=border, 2=text, 3=cursor, 4=sel, 5=focus_border,
+ *                   6=dropdown_bg, 7=dropdown_border, 8=dropdown_hl, 9=dropdown_sep
+ * 贴图走共享缓存，控件销毁时不释放 image。 */
+static sloth_color_t field_rgba(uint32_t rgba)
+{
+        sloth_color_t c;
+        c.r = (uint8_t)((rgba >> 24) & 0xFF);
+        c.g = (uint8_t)((rgba >> 16) & 0xFF);
+        c.b = (uint8_t)((rgba >> 8) & 0xFF);
+        c.a = (uint8_t)(rgba & 0xFF);
+        return c;
+}
+
+void sloth_r2d_inputbox_set_color_u32(sloth_inputbox_p ti, int slot, uint32_t rgba)
+{
+        sloth_color_t* c;
+        if (!ti) return;
+        switch (slot) {
+        case 0: c = &ti->bg_color; break;
+        case 1: c = &ti->border_color; break;
+        case 2: c = &ti->text_color; break;
+        case 3: c = &ti->cursor_color; break;
+        case 4: c = &ti->sel_color; break;
+        case 5: c = &ti->focus_border_color; break;
+        default: return;
+        }
+        *c = field_rgba(rgba);
+}
+
+void sloth_r2d_combobox_input_set_color_u32(sloth_combobox_input_p ci, int slot, uint32_t rgba)
+{
+        sloth_color_t* c;
+        if (!ci) return;
+        switch (slot) {
+        case 0: c = &ci->bg_color; break;
+        case 1: c = &ci->border_color; break;
+        case 2: c = &ci->text_color; break;
+        case 3: c = &ci->cursor_color; break;
+        case 4: c = &ci->sel_color; break;
+        case 5: c = &ci->focus_border_color; break;
+        case 6: c = &ci->dropdown_bg; break;
+        case 7: c = &ci->dropdown_border; break;
+        case 8: c = &ci->dropdown_hl; break;
+        case 9: c = &ci->dropdown_sep; break;
+        default: return;
+        }
+        *c = field_rgba(rgba);
+}
+
+void sloth_r2d_inputbox_set_image(sloth_inputbox_p ti, sloth_image_p image)
+{
+        if (ti) ti->image = image;
+}
+
+void sloth_r2d_inputbox_set_image_slice(sloth_inputbox_p ti, float left, float top, float right, float bottom)
+{
+        if (!ti) return;
+        ti->slice_l = left; ti->slice_t = top; ti->slice_r = right; ti->slice_b = bottom;
+}
+
+void sloth_r2d_inputbox_set_image_tint(sloth_inputbox_p ti, bool enabled)
+{
+        if (ti) ti->image_tint = enabled;
+}
+
+void sloth_r2d_combobox_input_set_image(sloth_combobox_input_p ci, sloth_image_p image)
+{
+        if (ci) ci->image = image;
+}
+
+void sloth_r2d_combobox_input_set_image_slice(sloth_combobox_input_p ci, float left, float top, float right, float bottom)
+{
+        if (!ci) return;
+        ci->slice_l = left; ci->slice_t = top; ci->slice_r = right; ci->slice_b = bottom;
+}
+
+void sloth_r2d_combobox_input_set_image_tint(sloth_combobox_input_p ci, bool enabled)
+{
+        if (ci) ci->image_tint = enabled;
 }

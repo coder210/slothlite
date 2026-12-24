@@ -183,6 +183,10 @@ extern "C" {
          * 编辑文本时必须读这里。 */
         SLOTH_API void  sloth_core_input_feed_text(const char* utf8);
         SLOTH_API const char* sloth_core_input_get_text(void);
+        /* IME 组合态：桌面输入法拼写中（有未上屏 preedit）为 true。
+         * 组合期间消费方不应再用按键兜底插入字符。 */
+        SLOTH_API void  sloth_core_input_feed_composition(const char* utf8);
+        SLOTH_API bool  sloth_core_input_is_composing(void);
         /* 显式拉起 / 收起软键盘（Android 不调用就不会弹输入法） */
         SLOTH_API void  sloth_core_input_start_text_input(void);
         SLOTH_API void  sloth_core_input_stop_text_input(void);

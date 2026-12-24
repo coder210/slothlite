@@ -1646,6 +1646,9 @@ static float s_wheel;
 #define SLOTH_INPUT_TEXT_CAP 1024
 static char s_text_utf8[SLOTH_INPUT_TEXT_CAP];
 static int  s_text_len;
+/* IME 组合态：桌面输入法正在拼写（有 preedit 未上屏）时为 true，
+ * 此时普通按键不应再走 scancode 文本兜底，否则会把拼音字母插进输入框。 */
+static bool s_composing;
 
 void sloth_core_input_feed_key(int scancode, bool down)
 {
@@ -1694,6 +1697,16 @@ const char* sloth_core_input_get_text(void)
 	return s_text_utf8;
 }
 
+void sloth_core_input_feed_composition(const char* utf8)
+{
+	s_composing = (utf8 && utf8[0]);
+}
+
+bool sloth_core_input_is_composing(void)
+{
+	return s_composing;
+}
+
 /* 软键盘 / IME：Android 上没有实体键盘，不显式 StartTextInput 就不会弹输入法
  * （SDL 也就不会创建 InputConnection，连合成按键事件都没有）。
  * 优先用键盘焦点窗口，没有时退回进程内第一个窗口（slothlite 是单窗口模型）。 */
@@ -1716,6 +1729,7 @@ void sloth_core_input_start_text_input(void)
 
 void sloth_core_input_stop_text_input(void)
 {
+	s_composing = false;
 	SDL_Window* win = input_text_window();
 	if (win) SDL_StopTextInput(win);
 }
@@ -1742,6 +1756,7 @@ void sloth_core_input_reset(void)
 	s_wheel = 0.0f;
 	s_text_len = 0;
 	s_text_utf8[0] = '\0';
+	s_composing = false;
 }
 
 bool sloth_core_input_is_key_down(int scancode)
