@@ -1215,6 +1215,11 @@ namespace Sloth.Internal
         private static delegate* unmanaged[Cdecl]<ulong, byte*, void> s_ComboboxInputInsert;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_ComboboxInputBackspace;
         private static delegate* unmanaged[Cdecl]<long, int> s_FixedFloorToInt;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, float, float, float, float, float, void> s_ImageDrawSliced;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_ButtonSetHoverImage;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void> s_ButtonSetImageSlice;
+        private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_ButtonSetImageTint;
+        private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_ButtonSetOwnsImages;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -2869,6 +2874,11 @@ namespace Sloth.Internal
             s_ComboboxInputInsert = (delegate* unmanaged[Cdecl]<ulong, byte*, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ComboboxInputInsert");
             s_ComboboxInputBackspace = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ComboboxInputBackspace");
             s_FixedFloorToInt = (delegate* unmanaged[Cdecl]<long, int>)NativeFuncs.Lookup("Sloth.Internal.Native::FixedFloorToInt");
+            s_ImageDrawSliced = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, float, float, float, float, float, float, float, float, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ImageDrawSliced");
+            s_ButtonSetHoverImage = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ButtonSetHoverImage");
+            s_ButtonSetImageSlice = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ButtonSetImageSlice");
+            s_ButtonSetImageTint = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ButtonSetImageTint");
+            s_ButtonSetOwnsImages = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ButtonSetOwnsImages");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Sloth.Internal.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Sloth.Internal.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Sloth.Internal.Native::DebugDestroyCount");
@@ -9815,6 +9825,31 @@ namespace Sloth.Internal
             return s_FixedFloorToInt(value);
         }
 
+        internal static void ImageDrawSliced(ulong image, float sx, float sy, float sw, float sh, float px, float py, float pw, float ph, float left, float top, float right, float bottom)
+        {
+            s_ImageDrawSliced(image, sx, sy, sw, sh, px, py, pw, ph, left, top, right, bottom);
+        }
+
+        internal static void ButtonSetHoverImage(ulong btn, ulong image)
+        {
+            s_ButtonSetHoverImage(btn, image);
+        }
+
+        internal static void ButtonSetImageSlice(ulong btn, float left, float top, float right, float bottom)
+        {
+            s_ButtonSetImageSlice(btn, left, top, right, bottom);
+        }
+
+        internal static void ButtonSetImageTint(ulong btn, bool enabled)
+        {
+            s_ButtonSetImageTint(btn, (byte)(enabled ? 1 : 0));
+        }
+
+        internal static void ButtonSetOwnsImages(ulong btn, bool owns)
+        {
+            s_ButtonSetOwnsImages(btn, (byte)(owns ? 1 : 0));
+        }
+
         internal static void Release(ulong handle)
         {
             s_Release(handle);
@@ -16411,6 +16446,27 @@ namespace Sloth.R2d
             if (btn == null) throw new ArgumentNullException(nameof(btn));
             Native.ButtonClearImages(btn.Handle);
         }
+        public static void SetHoverImage(Button btn, Image image)
+        {
+            if (btn == null) throw new ArgumentNullException(nameof(btn));
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            Native.ButtonSetHoverImage(btn.Handle, image.Handle);
+        }
+        public static void SetImageSlice(Button btn, float left, float top, float right, float bottom)
+        {
+            if (btn == null) throw new ArgumentNullException(nameof(btn));
+            Native.ButtonSetImageSlice(btn.Handle, left, top, right, bottom);
+        }
+        public static void SetImageTint(Button btn, bool enabled)
+        {
+            if (btn == null) throw new ArgumentNullException(nameof(btn));
+            Native.ButtonSetImageTint(btn.Handle, enabled);
+        }
+        public static void SetOwnsImages(Button btn, bool owns)
+        {
+            if (btn == null) throw new ArgumentNullException(nameof(btn));
+            Native.ButtonSetOwnsImages(btn.Handle, owns);
+        }
     }
 
     public sealed class Checkbox
@@ -16898,6 +16954,11 @@ namespace Sloth.R2d
             if (r2d == null) throw new ArgumentNullException(nameof(r2d));
             if (image == null) throw new ArgumentNullException(nameof(image));
             Native.ImageDrawRect(r2d.Handle, image.Handle, x, y, w, h);
+        }
+        public static void DrawSliced(Image image, float sx, float sy, float sw, float sh, float px, float py, float pw, float ph, float left, float top, float right, float bottom)
+        {
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            Native.ImageDrawSliced(image.Handle, sx, sy, sw, sh, px, py, pw, ph, left, top, right, bottom);
         }
     }
 

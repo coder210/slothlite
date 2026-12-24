@@ -13169,6 +13169,90 @@ static int32_t shim_sloth_math_fp_floor_to_int(void* _jv_ctx, int64_t value)
         return (int32_t)sloth_math_fp_floor_to_int(value);
 }
 
+static void shim_sloth_r2d_image_draw_sliced(void* _jv_ctx, Image image, float sx, float sy, float sw, float sh, float px, float py, float pw, float ph, float left, float top, float right, float bottom)
+{
+        sloth_value_t _jv_args[13];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(image.h);
+        _jv_args[1] = sloth_v_f64(sx);
+        _jv_args[2] = sloth_v_f64(sy);
+        _jv_args[3] = sloth_v_f64(sw);
+        _jv_args[4] = sloth_v_f64(sh);
+        _jv_args[5] = sloth_v_f64(px);
+        _jv_args[6] = sloth_v_f64(py);
+        _jv_args[7] = sloth_v_f64(pw);
+        _jv_args[8] = sloth_v_f64(ph);
+        _jv_args[9] = sloth_v_f64(left);
+        _jv_args[10] = sloth_v_f64(top);
+        _jv_args[11] = sloth_v_f64(right);
+        _jv_args[12] = sloth_v_f64(bottom);
+        _jv_r = sloth_api_call("sloth_r2d_image_draw_sliced", _jv_args, 13, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_button_set_hover_image(void* _jv_ctx, Button btn, Image image)
+{
+        sloth_value_t _jv_args[2];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(btn.h);
+        _jv_args[1] = sloth_v_handle(image.h);
+        _jv_r = sloth_api_call("sloth_r2d_button_set_hover_image", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_button_set_image_slice(void* _jv_ctx, Button btn, float left, float top, float right, float bottom)
+{
+        sloth_value_t _jv_args[5];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(btn.h);
+        _jv_args[1] = sloth_v_f64(left);
+        _jv_args[2] = sloth_v_f64(top);
+        _jv_args[3] = sloth_v_f64(right);
+        _jv_args[4] = sloth_v_f64(bottom);
+        _jv_r = sloth_api_call("sloth_r2d_button_set_image_slice", _jv_args, 5, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_button_set_image_tint(void* _jv_ctx, Button btn, bool enabled)
+{
+        sloth_value_t _jv_args[2];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(btn.h);
+        _jv_args[1] = sloth_v_bool(enabled);
+        _jv_r = sloth_api_call("sloth_r2d_button_set_image_tint", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_button_set_owns_images(void* _jv_ctx, Button btn, bool owns)
+{
+        sloth_value_t _jv_args[2];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(btn.h);
+        _jv_args[1] = sloth_v_bool(owns);
+        _jv_r = sloth_api_call("sloth_r2d_button_set_owns_images", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 int sloth_api_vtable_init(SlothApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -14219,6 +14303,11 @@ int sloth_api_vtable_init(SlothApi* api, void* ctx)
         api->ComboboxInputInsert = shim_sloth_r2d_combobox_input_insert;
         api->ComboboxInputBackspace = shim_sloth_r2d_combobox_input_backspace;
         api->FixedFloorToInt = shim_sloth_math_fp_floor_to_int;
+        api->ImageDrawSliced = shim_sloth_r2d_image_draw_sliced;
+        api->ButtonSetHoverImage = shim_sloth_r2d_button_set_hover_image;
+        api->ButtonSetImageSlice = shim_sloth_r2d_button_set_image_slice;
+        api->ButtonSetImageTint = shim_sloth_r2d_button_set_image_tint;
+        api->ButtonSetOwnsImages = shim_sloth_r2d_button_set_owns_images;
         return 0;
 }
 

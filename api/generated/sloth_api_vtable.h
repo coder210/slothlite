@@ -1239,6 +1239,11 @@ typedef struct SlothApi {
         void (*ComboboxInputInsert)(void* _jv_ctx, ComboboxInput ci, const char* s);
         void (*ComboboxInputBackspace)(void* _jv_ctx, ComboboxInput ci);
         int32_t (*FixedFloorToInt)(void* _jv_ctx, int64_t value);
+        void (*ImageDrawSliced)(void* _jv_ctx, Image image, float sx, float sy, float sw, float sh, float px, float py, float pw, float ph, float left, float top, float right, float bottom);
+        void (*ButtonSetHoverImage)(void* _jv_ctx, Button btn, Image image);
+        void (*ButtonSetImageSlice)(void* _jv_ctx, Button btn, float left, float top, float right, float bottom);
+        void (*ButtonSetImageTint)(void* _jv_ctx, Button btn, bool enabled);
+        void (*ButtonSetOwnsImages)(void* _jv_ctx, Button btn, bool owns);
 } SlothApi;
 
 /* 宿主侧填表；返回 0 成功。DLL 侧只需校验 abi_version / size。 */

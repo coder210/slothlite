@@ -1141,11 +1141,73 @@ void sloth_r2d_image_draw1_f(sloth_r2d_p r2d, sloth_image_p image, const sloth_r
  * 坐标是【像素】，不经过 sloth_r2d_frect（那是归一化比例 → 乘窗口宽高），
  * 与 ShapeDrawRectangle / ShapeDrawLine 的像素语义一致。
  * 参数全是标量 + 强句柄，sloth.idl 判为 L1，thunk / vtable / cs 可自动生成。 */
-void sloth_r2d_image_draw_rect(sloth_r2d_p r2d, sloth_image_p image, float x, float y, float w, float h)
+void sloth_r2d_image_draw_rect(sloth_r2d_p r2d, sloth_image_p image, 	       float x, float y, float w, float h)
 {
         (void)r2d;
         sloth_rect_t dest = { x, y, w, h };
         sloth_r2d_image_draw1(image, NULL, &dest);
+}
+
+static void image_draw_slice(sloth_image_p image,
+        float sx, float sy, float sw, float sh,
+        float dx, float dy, float dw, float dh)
+{
+        if (sw <= 0.0f || sh <= 0.0f || dw <= 0.0f || dh <= 0.0f) return;
+        sloth_rect_t src = { sx, sy, sw, sh };
+        sloth_rect_t dst = { dx, dy, dw, dh };
+        sloth_r2d_image_draw1(image, &src, &dst);
+}
+
+/* 九宫格绘制：把源矩形按四边内缩切成 3x3 块，四角保持原像素尺寸，
+ * 四边与中心拉伸铺满目标矩形。内缩量以源图像素计，目标侧边框保持同
+ * 尺寸；源或目标放不下时等比收窄，保证九块不重叠、不越界。 */
+void sloth_r2d_image_draw_sliced(sloth_image_p image,
+        float sx, float sy, float sw, float sh,
+        float px, float py, float pw, float ph,
+        float left, float top, float right, float bottom)
+{
+        if (!image || !image->texture) return;
+        if (sw <= 0.0f) { sx = 0.0f; sw = (float)image->texture->w; }
+        if (sh <= 0.0f) { sy = 0.0f; sh = (float)image->texture->h; }
+        if (sw <= 0.0f || sh <= 0.0f || pw <= 0.0f || ph <= 0.0f) return;
+
+        if (left < 0.0f) left = 0.0f;
+        if (right < 0.0f) right = 0.0f;
+        if (top < 0.0f) top = 0.0f;
+        if (bottom < 0.0f) bottom = 0.0f;
+        if (left + right > sw) {
+                float k = sw / (left + right);
+                left *= k; right *= k;
+        }
+        if (top + bottom > sh) {
+                float k = sh / (top + bottom);
+                top *= k; bottom *= k;
+        }
+        if (left + right > pw) {
+                float k = pw / (left + right);
+                left *= k; right *= k;
+        }
+        if (top + bottom > ph) {
+                float k = ph / (top + bottom);
+                top *= k; bottom *= k;
+        }
+
+        float src_x[3] = { sx, sx + left, sx + sw - right };
+        float src_w[3] = { left, sw - left - right, right };
+        float dst_x[3] = { px, px + left, px + pw - right };
+        float dst_w[3] = { left, pw - left - right, right };
+        float src_y[3] = { sy, sy + top, sy + sh - bottom };
+        float src_h[3] = { top, sh - top - bottom, bottom };
+        float dst_y[3] = { py, py + top, py + ph - bottom };
+        float dst_h[3] = { top, ph - top - bottom, bottom };
+
+        for (int row = 0; row < 3; row++) {
+                for (int col = 0; col < 3; col++) {
+                        image_draw_slice(image,
+                                src_x[col], src_y[row], src_w[col], src_h[row],
+                                dst_x[col], dst_y[row], dst_w[col], dst_h[row]);
+                }
+        }
 }
 
 void sloth_r2d_text_printf(sloth_r2d_p r2d, sloth_font_p font, const char* str, int len, sloth_color_t color,
@@ -2781,7 +2843,11 @@ struct sloth_button {
         sloth_color_t display_color;  // 实际渲染颜色（平滑过渡用）
         sloth_vec2_t text_pos;      // 文本相对位置
         sloth_image_p image;            // 按钮正常纹理（可选）
+        sloth_image_p hover_image;      // 按钮悬停纹理（可选）
         sloth_image_p pressed_image;    // 按钮按下纹理（可选）
+        float slice_l, slice_t, slice_r, slice_b; // 九宫格内缩（>0 生效；默认 0 整张拉伸）
+        bool image_tint;                // 贴图是否按 display_color 着色（默认 false 保持旧行为）
+        bool owns_images;               // destroy 时是否释放 image/hover_image/pressed_image（默认 true；共享贴图须设 false）
         sloth_text_p text;      // 按钮文件纹理
         bool is_hovered;          // 内部状态：由 is_hovered() / is_pressed() 设置
         bool is_pressed;
@@ -3050,7 +3116,11 @@ sloth_r2d_button_create(sloth_r2d_p r2d, float cx, float cy, float wf, float hf)
         btn->pressed_color = (sloth_color_t){ 50, 50, 150, 255 };
         btn->text_pos = (sloth_vec2_t){ 0, 0 };
         btn->image = NULL;
+        btn->hover_image = NULL;
         btn->pressed_image = NULL;
+        btn->slice_l = btn->slice_t = btn->slice_r = btn->slice_b = 0.0f;
+        btn->image_tint = false;
+        btn->owns_images = true;
         btn->text = NULL;
         btn->is_hovered = btn->is_pressed = false;
         btn->display_color = btn->normal_color;
@@ -3061,6 +3131,9 @@ void sloth_r2d_button_set_normal_color(sloth_button_p btn, sloth_color_t color)
 {
         if (!btn) return;
         btn->normal_color = color;
+        // 同步当前显示色：否则按钮首帧会从默认蓝色开始向目标色过渡，
+        // 贴图着色模式（SetImageTint）下会闪出蓝调。
+        btn->display_color = color;
 }
 
 void sloth_r2d_button_set_hover_color(sloth_button_p btn, sloth_color_t color)
@@ -3087,10 +3160,38 @@ void sloth_r2d_button_set_pressed_image(sloth_button_p btn, sloth_image_p image)
         btn->pressed_image = image;
 }
 
+void sloth_r2d_button_set_hover_image(sloth_button_p btn, sloth_image_p image)
+{
+        if (!btn) return;
+        btn->hover_image = image;
+}
+
+void sloth_r2d_button_set_image_slice(sloth_button_p btn, float left, float top, float right, float bottom)
+{
+        if (!btn) return;
+        btn->slice_l = left > 0.0f ? left : 0.0f;
+        btn->slice_t = top > 0.0f ? top : 0.0f;
+        btn->slice_r = right > 0.0f ? right : 0.0f;
+        btn->slice_b = bottom > 0.0f ? bottom : 0.0f;
+}
+
+void sloth_r2d_button_set_image_tint(sloth_button_p btn, bool enabled)
+{
+        if (!btn) return;
+        btn->image_tint = enabled;
+}
+
+void sloth_r2d_button_set_owns_images(sloth_button_p btn, bool owns)
+{
+        if (!btn) return;
+        btn->owns_images = owns;
+}
+
 void sloth_r2d_button_clear_images(sloth_button_p btn)
 {
         if (!btn) return;
         btn->image = NULL;
+        btn->hover_image = NULL;
         btn->pressed_image = NULL;
 }
 
@@ -3187,8 +3288,17 @@ void sloth_r2d_button_destroy(sloth_button_p btn)
 {
         if (!btn) return;
         if (btn->text) sloth_r2d_text_destroy(btn->text);
-        if (btn->image) sloth_r2d_image_destroy(btn->image);
-        if (btn->pressed_image) sloth_r2d_image_destroy(btn->pressed_image);
+        if (btn->owns_images) {
+                // 同一张图可能同时挂到多个状态槽，去重避免重复释放。
+                sloth_image_p imgs[3] = { btn->image, btn->hover_image, btn->pressed_image };
+                for (int i = 0; i < 3; i++) {
+                        if (!imgs[i]) continue;
+                        bool dup = false;
+                        for (int j = 0; j < i; j++)
+                                if (imgs[j] == imgs[i]) dup = true;
+                        if (!dup) sloth_r2d_image_destroy(imgs[i]);
+                }
+        }
         free(btn);
 }
 
@@ -3226,7 +3336,9 @@ void sloth_r2d_button_draw(sloth_button_p btn)
 
         /* 有贴图时只画贴图：贴图按钮（圆形摇杆旁攻击/暂停键）自带外形与透明边，
          * 再叠白底 + 黑色方框会露出矩形描边。纯文字按钮仍走矩形底色 + 边框。 */
-        bool has_image = (btn->is_pressed && btn->pressed_image) || btn->image;
+        bool has_image = (btn->is_pressed && btn->pressed_image)
+                || (btn->is_hovered && btn->hover_image)
+                || btn->image;
         if (!has_image) {
                 sloth_r2d_set_color(r2d, btn->display_color.r, btn->display_color.g, btn->display_color.b, btn->display_color.a);
                 sloth_r2d_shape_draw_rectangle(r2d, "fill", rect);
@@ -3243,11 +3355,31 @@ void sloth_r2d_button_draw(sloth_button_p btn)
                 }
         }
 
-        if (btn->is_pressed && btn->pressed_image) {
-                sloth_r2d_image_draw1(btn->pressed_image, NULL, &rect);
+        sloth_image_p state_image = NULL;
+        if (btn->is_pressed && btn->pressed_image) state_image = btn->pressed_image;
+        else if (btn->is_hovered && btn->hover_image) state_image = btn->hover_image;
+        else state_image = btn->image;
+
+        bool tinted = false;
+        if (state_image && btn->image_tint && state_image->texture) {
+                SDL_SetTextureColorMod(state_image->texture,
+                        btn->display_color.r, btn->display_color.g, btn->display_color.b);
+                tinted = true;
         }
-        else if (btn->image) {
-                sloth_r2d_image_draw1(btn->image, NULL, &rect);
+        if (state_image) {
+                bool sliced = btn->slice_l > 0.0f || btn->slice_t > 0.0f
+                        || btn->slice_r > 0.0f || btn->slice_b > 0.0f;
+                if (sliced) {
+                        sloth_r2d_image_draw_sliced(state_image, 0.0f, 0.0f, 0.0f, 0.0f,
+                                rect.x, rect.y, rect.w, rect.h,
+                                btn->slice_l, btn->slice_t, btn->slice_r, btn->slice_b);
+                }
+                else {
+                        sloth_r2d_image_draw1(state_image, NULL, &rect);
+                }
+        }
+        if (tinted) {
+                SDL_SetTextureColorMod(state_image->texture, 255, 255, 255);
         }
 
         if (btn->text) {

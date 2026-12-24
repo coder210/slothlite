@@ -795,6 +795,28 @@ extern "C" {
         SLOTH_API void sloth_r2d_combobox_input_insert(sloth_combobox_input_p ci, const char* s, int len);
         SLOTH_API void sloth_r2d_combobox_input_backspace(sloth_combobox_input_p ci);
 
+        /* ============ 九宫格贴图绘制 + 按钮贴图扩展 ============
+         * 声明追加在文件末尾：新增条目不移动既有条目的行号，sloth.idl 的
+         * source 行号保持稳定。 */
+
+        /* 九宫格绘制：源矩形 (sx,sy,sw,sh) 按四边内缩 (left,top,right,bottom)
+         * 切成 3x3 块 —— 四角按原像素尺寸、四边与中心拉伸 —— 画到目标矩形
+         * (px,py,pw,ph)。内缩量按源图像素给出，目标侧边框同尺寸；内缩超过
+         * 源/目标一半时等比收窄。sw/sh <= 0 表示用整张图尺寸。全是标量 +
+         * 强句柄，脚本端可自动生成。 */
+        SLOTH_API void sloth_r2d_image_draw_sliced(sloth_image_p image,
+                float sx, float sy, float sw, float sh,
+                float px, float py, float pw, float ph,
+                float left, float top, float right, float bottom);
+
+        /* 按钮贴图扩展：悬停贴图、九宫格边距、贴图状态着色（默认关闭）。 */
+        SLOTH_API void sloth_r2d_button_set_hover_image(sloth_button_p btn, sloth_image_p image);
+        SLOTH_API void sloth_r2d_button_set_image_slice(sloth_button_p btn, float left, float top, float right, float bottom);
+        SLOTH_API void sloth_r2d_button_set_image_tint(sloth_button_p btn, bool enabled);
+        /* 贴图所有权：默认 true（destroy 时一并释放 image/hover/pressed）；
+         * 贴图来自共享缓存时设 false，避免按钮销毁误释放共享句柄。 */
+        SLOTH_API void sloth_r2d_button_set_owns_images(sloth_button_p btn, bool owns);
+
 #ifdef __cplusplus
 }
 #endif

@@ -22192,6 +22192,119 @@ static sloth_value_t t_sloth_math_fp_floor_to_int(sloth_value_t* a, int n, sloth
         return sloth_v_i32((int32_t)_r);
 }
 
+static sloth_value_t t_sloth_r2d_image_draw_sliced(sloth_value_t* a, int n, sloth_status_t* st)
+{
+        sloth_image_p p0;
+        float p1;
+        float p2;
+        float p3;
+        float p4;
+        float p5;
+        float p6;
+        float p7;
+        float p8;
+        float p9;
+        float p10;
+        float p11;
+        float p12;
+        if (n != 13) return sloth_v_err(st, SLOTH_ERR_ARGC, "sloth_r2d_image_draw_sliced");
+        if (a[0].kind != SLOTH_V_HANDLE) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg0");
+        if (a[1].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg1");
+        if (a[2].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg2");
+        if (a[3].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg3");
+        if (a[4].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg4");
+        if (a[5].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg5");
+        if (a[6].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg6");
+        if (a[7].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg7");
+        if (a[8].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg8");
+        if (a[9].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg9");
+        if (a[10].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg10");
+        if (a[11].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg11");
+        if (a[12].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_image_draw_sliced.arg12");
+        p0 = (sloth_image_p)sloth_obj_deref(a[0].as.handle, "sloth_image_p", st);
+        if (!p0) return sloth_v_err(st, *st, "sloth_r2d_image_draw_sliced.arg0");
+        p1 = (float)a[1].as.f64;
+        p2 = (float)a[2].as.f64;
+        p3 = (float)a[3].as.f64;
+        p4 = (float)a[4].as.f64;
+        p5 = (float)a[5].as.f64;
+        p6 = (float)a[6].as.f64;
+        p7 = (float)a[7].as.f64;
+        p8 = (float)a[8].as.f64;
+        p9 = (float)a[9].as.f64;
+        p10 = (float)a[10].as.f64;
+        p11 = (float)a[11].as.f64;
+        p12 = (float)a[12].as.f64;
+        sloth_r2d_image_draw_sliced(p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12);
+        return sloth_v_null();
+}
+
+static sloth_value_t t_sloth_r2d_button_set_hover_image(sloth_value_t* a, int n, sloth_status_t* st)
+{
+        sloth_button_p p0;
+        sloth_image_p p1;
+        if (n != 2) return sloth_v_err(st, SLOTH_ERR_ARGC, "sloth_r2d_button_set_hover_image");
+        if (a[0].kind != SLOTH_V_HANDLE) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_button_set_hover_image.arg0");
+        if (a[1].kind != SLOTH_V_HANDLE) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_button_set_hover_image.arg1");
+        p0 = (sloth_button_p)sloth_obj_deref(a[0].as.handle, "sloth_button_p", st);
+        if (!p0) return sloth_v_err(st, *st, "sloth_r2d_button_set_hover_image.arg0");
+        p1 = (sloth_image_p)sloth_obj_deref(a[1].as.handle, "sloth_image_p", st);
+        if (!p1) return sloth_v_err(st, *st, "sloth_r2d_button_set_hover_image.arg1");
+        sloth_r2d_button_set_hover_image(p0, p1);
+        return sloth_v_null();
+}
+
+static sloth_value_t t_sloth_r2d_button_set_image_slice(sloth_value_t* a, int n, sloth_status_t* st)
+{
+        sloth_button_p p0;
+        float p1;
+        float p2;
+        float p3;
+        float p4;
+        if (n != 5) return sloth_v_err(st, SLOTH_ERR_ARGC, "sloth_r2d_button_set_image_slice");
+        if (a[0].kind != SLOTH_V_HANDLE) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_button_set_image_slice.arg0");
+        if (a[1].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_button_set_image_slice.arg1");
+        if (a[2].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_button_set_image_slice.arg2");
+        if (a[3].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_button_set_image_slice.arg3");
+        if (a[4].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_button_set_image_slice.arg4");
+        p0 = (sloth_button_p)sloth_obj_deref(a[0].as.handle, "sloth_button_p", st);
+        if (!p0) return sloth_v_err(st, *st, "sloth_r2d_button_set_image_slice.arg0");
+        p1 = (float)a[1].as.f64;
+        p2 = (float)a[2].as.f64;
+        p3 = (float)a[3].as.f64;
+        p4 = (float)a[4].as.f64;
+        sloth_r2d_button_set_image_slice(p0, p1, p2, p3, p4);
+        return sloth_v_null();
+}
+
+static sloth_value_t t_sloth_r2d_button_set_image_tint(sloth_value_t* a, int n, sloth_status_t* st)
+{
+        sloth_button_p p0;
+        bool p1;
+        if (n != 2) return sloth_v_err(st, SLOTH_ERR_ARGC, "sloth_r2d_button_set_image_tint");
+        if (a[0].kind != SLOTH_V_HANDLE) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_button_set_image_tint.arg0");
+        if (a[1].kind != SLOTH_V_BOOL) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_button_set_image_tint.arg1");
+        p0 = (sloth_button_p)sloth_obj_deref(a[0].as.handle, "sloth_button_p", st);
+        if (!p0) return sloth_v_err(st, *st, "sloth_r2d_button_set_image_tint.arg0");
+        p1 = (bool)a[1].as.b;
+        sloth_r2d_button_set_image_tint(p0, p1);
+        return sloth_v_null();
+}
+
+static sloth_value_t t_sloth_r2d_button_set_owns_images(sloth_value_t* a, int n, sloth_status_t* st)
+{
+        sloth_button_p p0;
+        bool p1;
+        if (n != 2) return sloth_v_err(st, SLOTH_ERR_ARGC, "sloth_r2d_button_set_owns_images");
+        if (a[0].kind != SLOTH_V_HANDLE) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_button_set_owns_images.arg0");
+        if (a[1].kind != SLOTH_V_BOOL) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_button_set_owns_images.arg1");
+        p0 = (sloth_button_p)sloth_obj_deref(a[0].as.handle, "sloth_button_p", st);
+        if (!p0) return sloth_v_err(st, *st, "sloth_r2d_button_set_owns_images.arg0");
+        p1 = (bool)a[1].as.b;
+        sloth_r2d_button_set_owns_images(p0, p1);
+        return sloth_v_null();
+}
+
 static const sloth_value_kind k_sloth_core_utils_random_create[] = { SLOTH_V_U32 };
 static const sloth_value_kind k_sloth_core_utils_random_destroy[] = { SLOTH_V_HANDLE };
 static const sloth_value_kind k_sloth_core_utils_random_next[] = { SLOTH_V_HANDLE };
@@ -23340,6 +23453,11 @@ static const sloth_value_kind k_sloth_r2d_combobox_input_is_focused[] = { SLOTH_
 static const sloth_value_kind k_sloth_r2d_combobox_input_insert[] = { SLOTH_V_HANDLE, SLOTH_V_STR };
 static const sloth_value_kind k_sloth_r2d_combobox_input_backspace[] = { SLOTH_V_HANDLE };
 static const sloth_value_kind k_sloth_math_fp_floor_to_int[] = { SLOTH_V_I64 };
+static const sloth_value_kind k_sloth_r2d_image_draw_sliced[] = { SLOTH_V_HANDLE, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64 };
+static const sloth_value_kind k_sloth_r2d_button_set_hover_image[] = { SLOTH_V_HANDLE, SLOTH_V_HANDLE };
+static const sloth_value_kind k_sloth_r2d_button_set_image_slice[] = { SLOTH_V_HANDLE, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64 };
+static const sloth_value_kind k_sloth_r2d_button_set_image_tint[] = { SLOTH_V_HANDLE, SLOTH_V_BOOL };
+static const sloth_value_kind k_sloth_r2d_button_set_owns_images[] = { SLOTH_V_HANDLE, SLOTH_V_BOOL };
 
 static const sloth_thunk_entry s_thunks[] = {
         { "core", "Core", "Utils", "RandomCreate", "sloth_core_utils_random_create", "UtilsRandomCreate", t_sloth_core_utils_random_create, 1, k_sloth_core_utils_random_create, SLOTH_V_HANDLE },
@@ -24537,6 +24655,11 @@ static const sloth_thunk_entry s_thunks[] = {
         { "r2d", "R2d", "ComboboxInput", "Insert", "sloth_r2d_combobox_input_insert", "ComboboxInputInsert", t_sloth_r2d_combobox_input_insert, 2, k_sloth_r2d_combobox_input_insert, SLOTH_V_NULL },
         { "r2d", "R2d", "ComboboxInput", "Backspace", "sloth_r2d_combobox_input_backspace", "ComboboxInputBackspace", t_sloth_r2d_combobox_input_backspace, 1, k_sloth_r2d_combobox_input_backspace, SLOTH_V_NULL },
         { "math", "Math", "Fixed", "FloorToInt", "sloth_math_fp_floor_to_int", "FixedFloorToInt", t_sloth_math_fp_floor_to_int, 1, k_sloth_math_fp_floor_to_int, SLOTH_V_I32 },
+        { "r2d", "R2d", "Image", "DrawSliced", "sloth_r2d_image_draw_sliced", "ImageDrawSliced", t_sloth_r2d_image_draw_sliced, 13, k_sloth_r2d_image_draw_sliced, SLOTH_V_NULL },
+        { "r2d", "R2d", "Button", "SetHoverImage", "sloth_r2d_button_set_hover_image", "ButtonSetHoverImage", t_sloth_r2d_button_set_hover_image, 2, k_sloth_r2d_button_set_hover_image, SLOTH_V_NULL },
+        { "r2d", "R2d", "Button", "SetImageSlice", "sloth_r2d_button_set_image_slice", "ButtonSetImageSlice", t_sloth_r2d_button_set_image_slice, 5, k_sloth_r2d_button_set_image_slice, SLOTH_V_NULL },
+        { "r2d", "R2d", "Button", "SetImageTint", "sloth_r2d_button_set_image_tint", "ButtonSetImageTint", t_sloth_r2d_button_set_image_tint, 2, k_sloth_r2d_button_set_image_tint, SLOTH_V_NULL },
+        { "r2d", "R2d", "Button", "SetOwnsImages", "sloth_r2d_button_set_owns_images", "ButtonSetOwnsImages", t_sloth_r2d_button_set_owns_images, 2, k_sloth_r2d_button_set_owns_images, SLOTH_V_NULL },
 };
 
 const sloth_thunk_entry* sloth_thunks_table(int* count)
@@ -28142,6 +28265,21 @@ const char* sloth_api_selftest(void)
         st = SLOTH_OK;
         sloth_api_call("sloth_math_fp_floor_to_int", NULL, 2, &st);
         if (st != SLOTH_ERR_ARGC) return "registry/sloth_math_fp_floor_to_int";
+        st = SLOTH_OK;
+        sloth_api_call("sloth_r2d_image_draw_sliced", NULL, 14, &st);
+        if (st != SLOTH_ERR_ARGC) return "registry/sloth_r2d_image_draw_sliced";
+        st = SLOTH_OK;
+        sloth_api_call("sloth_r2d_button_set_hover_image", NULL, 3, &st);
+        if (st != SLOTH_ERR_ARGC) return "registry/sloth_r2d_button_set_hover_image";
+        st = SLOTH_OK;
+        sloth_api_call("sloth_r2d_button_set_image_slice", NULL, 6, &st);
+        if (st != SLOTH_ERR_ARGC) return "registry/sloth_r2d_button_set_image_slice";
+        st = SLOTH_OK;
+        sloth_api_call("sloth_r2d_button_set_image_tint", NULL, 3, &st);
+        if (st != SLOTH_ERR_ARGC) return "registry/sloth_r2d_button_set_image_tint";
+        st = SLOTH_OK;
+        sloth_api_call("sloth_r2d_button_set_owns_images", NULL, 3, &st);
+        if (st != SLOTH_ERR_ARGC) return "registry/sloth_r2d_button_set_owns_images";
 
         /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，
          * thunk 在类型校验处返回，不会执行任何 slothlite 业务函数。 */
