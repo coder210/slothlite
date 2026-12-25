@@ -16453,6 +16453,51 @@ static void icall_ComboboxInputSetImageTint(uint64_t p0, int32_t p1)
         return;
 }
 
+static void icall_ComboboxInputSetDropdownImage(uint64_t p0, uint64_t p1)
+{
+        sloth_status_t st = SLOTH_OK;
+        sloth_value_t args[2];
+        args[0] = sloth_v_handle((uint64_t)p0);
+        args[1] = sloth_v_handle((uint64_t)p1);
+        (void)sloth_api_call("sloth_r2d_combobox_input_set_dropdown_image", args, 2, &st);
+        if (st != SLOTH_OK) {
+                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\n", "sloth_r2d_combobox_input_set_dropdown_image", sloth_status_name(st), sloth_last_error_where());
+                return;
+        }
+        return;
+}
+
+static void icall_ComboboxInputSetDropdownImageSlice(uint64_t p0, float p1, float p2, float p3, float p4)
+{
+        sloth_status_t st = SLOTH_OK;
+        sloth_value_t args[5];
+        args[0] = sloth_v_handle((uint64_t)p0);
+        args[1] = sloth_v_f64((double)p1);
+        args[2] = sloth_v_f64((double)p2);
+        args[3] = sloth_v_f64((double)p3);
+        args[4] = sloth_v_f64((double)p4);
+        (void)sloth_api_call("sloth_r2d_combobox_input_set_dropdown_image_slice", args, 5, &st);
+        if (st != SLOTH_OK) {
+                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\n", "sloth_r2d_combobox_input_set_dropdown_image_slice", sloth_status_name(st), sloth_last_error_where());
+                return;
+        }
+        return;
+}
+
+static void icall_ComboboxInputSetDropdownImageTint(uint64_t p0, int32_t p1)
+{
+        sloth_status_t st = SLOTH_OK;
+        sloth_value_t args[2];
+        args[0] = sloth_v_handle((uint64_t)p0);
+        args[1] = sloth_v_bool((int32_t)p1);
+        (void)sloth_api_call("sloth_r2d_combobox_input_set_dropdown_image_tint", args, 2, &st);
+        if (st != SLOTH_OK) {
+                fprintf(stderr, "[Sloth.api] %s failed: %s at %s\n", "sloth_r2d_combobox_input_set_dropdown_image_tint", sloth_status_name(st), sloth_last_error_where());
+                return;
+        }
+        return;
+}
+
 static int32_t icall_out_UtilsRandomGetState_ret(uint64_t h)
 {
         sloth_status_t st = SLOTH_OK;
@@ -22739,6 +22784,9 @@ void csopen_api(void)
         csx_register_internal_call("Sloth.Internal.Native::ComboboxInputSetImage", (const void*)icall_ComboboxInputSetImage);
         csx_register_internal_call("Sloth.Internal.Native::ComboboxInputSetImageSlice", (const void*)icall_ComboboxInputSetImageSlice);
         csx_register_internal_call("Sloth.Internal.Native::ComboboxInputSetImageTint", (const void*)icall_ComboboxInputSetImageTint);
+        csx_register_internal_call("Sloth.Internal.Native::ComboboxInputSetDropdownImage", (const void*)icall_ComboboxInputSetDropdownImage);
+        csx_register_internal_call("Sloth.Internal.Native::ComboboxInputSetDropdownImageSlice", (const void*)icall_ComboboxInputSetDropdownImageSlice);
+        csx_register_internal_call("Sloth.Internal.Native::ComboboxInputSetDropdownImageTint", (const void*)icall_ComboboxInputSetDropdownImageTint);
         csx_register_internal_call("Sloth.Internal.Native::Out_UtilsRandomGetState_ret", (const void*)icall_out_UtilsRandomGetState_ret);
         csx_register_internal_call("Sloth.Internal.Native::Out_UtilsRandomGetState_o1", (const void*)icall_out_UtilsRandomGetState_o1);
         csx_register_internal_call("Sloth.Internal.Native::Out_UtilsRandomGetState_n1", (const void*)icall_out_UtilsRandomGetState_n1);

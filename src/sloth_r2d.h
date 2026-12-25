@@ -831,6 +831,10 @@ extern "C" {
         SLOTH_API void sloth_r2d_combobox_input_set_image(sloth_combobox_input_p ci, sloth_image_p image);
         SLOTH_API void sloth_r2d_combobox_input_set_image_slice(sloth_combobox_input_p ci, float left, float top, float right, float bottom);
         SLOTH_API void sloth_r2d_combobox_input_set_image_tint(sloth_combobox_input_p ci, bool enabled);
+        /* 下拉列表独立九宫格底图（未设置时沿用输入框 image）；tint 时按 dropdown_bg 着色。 */
+        SLOTH_API void sloth_r2d_combobox_input_set_dropdown_image(sloth_combobox_input_p ci, sloth_image_p image);
+        SLOTH_API void sloth_r2d_combobox_input_set_dropdown_image_slice(sloth_combobox_input_p ci, float left, float top, float right, float bottom);
+        SLOTH_API void sloth_r2d_combobox_input_set_dropdown_image_tint(sloth_combobox_input_p ci, bool enabled);
 
 #ifdef __cplusplus
 }

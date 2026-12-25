@@ -1228,6 +1228,9 @@ namespace Sloth.Internal
         private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_ComboboxInputSetImage;
         private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void> s_ComboboxInputSetImageSlice;
         private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_ComboboxInputSetImageTint;
+        private static delegate* unmanaged[Cdecl]<ulong, ulong, void> s_ComboboxInputSetDropdownImage;
+        private static delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void> s_ComboboxInputSetDropdownImageSlice;
+        private static delegate* unmanaged[Cdecl]<ulong, byte, void> s_ComboboxInputSetDropdownImageTint;
         private static delegate* unmanaged[Cdecl]<ulong, void> s_Release;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugLiveCount;
         private static delegate* unmanaged[Cdecl]<uint> s_DebugDestroyCount;
@@ -2895,6 +2898,9 @@ namespace Sloth.Internal
             s_ComboboxInputSetImage = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ComboboxInputSetImage");
             s_ComboboxInputSetImageSlice = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ComboboxInputSetImageSlice");
             s_ComboboxInputSetImageTint = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ComboboxInputSetImageTint");
+            s_ComboboxInputSetDropdownImage = (delegate* unmanaged[Cdecl]<ulong, ulong, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ComboboxInputSetDropdownImage");
+            s_ComboboxInputSetDropdownImageSlice = (delegate* unmanaged[Cdecl]<ulong, float, float, float, float, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ComboboxInputSetDropdownImageSlice");
+            s_ComboboxInputSetDropdownImageTint = (delegate* unmanaged[Cdecl]<ulong, byte, void>)NativeFuncs.Lookup("Sloth.Internal.Native::ComboboxInputSetDropdownImageTint");
             s_Release = (delegate* unmanaged[Cdecl]<ulong, void>)NativeFuncs.Lookup("Sloth.Internal.Native::Release");
             s_DebugLiveCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Sloth.Internal.Native::DebugLiveCount");
             s_DebugDestroyCount = (delegate* unmanaged[Cdecl]<uint>)NativeFuncs.Lookup("Sloth.Internal.Native::DebugDestroyCount");
@@ -9906,6 +9912,21 @@ namespace Sloth.Internal
             s_ComboboxInputSetImageTint(ci, (byte)(enabled ? 1 : 0));
         }
 
+        internal static void ComboboxInputSetDropdownImage(ulong ci, ulong image)
+        {
+            s_ComboboxInputSetDropdownImage(ci, image);
+        }
+
+        internal static void ComboboxInputSetDropdownImageSlice(ulong ci, float left, float top, float right, float bottom)
+        {
+            s_ComboboxInputSetDropdownImageSlice(ci, left, top, right, bottom);
+        }
+
+        internal static void ComboboxInputSetDropdownImageTint(ulong ci, bool enabled)
+        {
+            s_ComboboxInputSetDropdownImageTint(ci, (byte)(enabled ? 1 : 0));
+        }
+
         internal static void Release(ulong handle)
         {
             s_Release(handle);
@@ -16818,6 +16839,22 @@ namespace Sloth.R2d
         {
             if (ci == null) throw new ArgumentNullException(nameof(ci));
             Native.ComboboxInputSetImageTint(ci.Handle, enabled);
+        }
+        public static void SetDropdownImage(ComboboxInput ci, Image image)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            if (image == null) throw new ArgumentNullException(nameof(image));
+            Native.ComboboxInputSetDropdownImage(ci.Handle, image.Handle);
+        }
+        public static void SetDropdownImageSlice(ComboboxInput ci, float left, float top, float right, float bottom)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            Native.ComboboxInputSetDropdownImageSlice(ci.Handle, left, top, right, bottom);
+        }
+        public static void SetDropdownImageTint(ComboboxInput ci, bool enabled)
+        {
+            if (ci == null) throw new ArgumentNullException(nameof(ci));
+            Native.ComboboxInputSetDropdownImageTint(ci.Handle, enabled);
         }
     }
 

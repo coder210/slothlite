@@ -13373,6 +13373,51 @@ static void shim_sloth_r2d_combobox_input_set_image_tint(void* _jv_ctx, Combobox
         return;
 }
 
+static void shim_sloth_r2d_combobox_input_set_dropdown_image(void* _jv_ctx, ComboboxInput ci, Image image)
+{
+        sloth_value_t _jv_args[2];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(ci.h);
+        _jv_args[1] = sloth_v_handle(image.h);
+        _jv_r = sloth_api_call("sloth_r2d_combobox_input_set_dropdown_image", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_combobox_input_set_dropdown_image_slice(void* _jv_ctx, ComboboxInput ci, float left, float top, float right, float bottom)
+{
+        sloth_value_t _jv_args[5];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(ci.h);
+        _jv_args[1] = sloth_v_f64(left);
+        _jv_args[2] = sloth_v_f64(top);
+        _jv_args[3] = sloth_v_f64(right);
+        _jv_args[4] = sloth_v_f64(bottom);
+        _jv_r = sloth_api_call("sloth_r2d_combobox_input_set_dropdown_image_slice", _jv_args, 5, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
+static void shim_sloth_r2d_combobox_input_set_dropdown_image_tint(void* _jv_ctx, ComboboxInput ci, bool enabled)
+{
+        sloth_value_t _jv_args[2];
+        sloth_value_t _jv_r;
+        sloth_status_t _jv_st = SLOTH_OK;
+        (void)_jv_ctx;
+        _jv_args[0] = sloth_v_handle(ci.h);
+        _jv_args[1] = sloth_v_bool(enabled);
+        _jv_r = sloth_api_call("sloth_r2d_combobox_input_set_dropdown_image_tint", _jv_args, 2, &_jv_st);
+        (void)_jv_r;
+        (void)_jv_st;
+        return;
+}
+
 int sloth_api_vtable_init(SlothApi* api, void* ctx)
 {
         if (!api) return -1;
@@ -14436,6 +14481,9 @@ int sloth_api_vtable_init(SlothApi* api, void* ctx)
         api->ComboboxInputSetImage = shim_sloth_r2d_combobox_input_set_image;
         api->ComboboxInputSetImageSlice = shim_sloth_r2d_combobox_input_set_image_slice;
         api->ComboboxInputSetImageTint = shim_sloth_r2d_combobox_input_set_image_tint;
+        api->ComboboxInputSetDropdownImage = shim_sloth_r2d_combobox_input_set_dropdown_image;
+        api->ComboboxInputSetDropdownImageSlice = shim_sloth_r2d_combobox_input_set_dropdown_image_slice;
+        api->ComboboxInputSetDropdownImageTint = shim_sloth_r2d_combobox_input_set_dropdown_image_tint;
         return 0;
 }
 

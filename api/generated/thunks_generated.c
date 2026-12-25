@@ -22443,6 +22443,58 @@ static sloth_value_t t_sloth_r2d_combobox_input_set_image_tint(sloth_value_t* a,
         return sloth_v_null();
 }
 
+static sloth_value_t t_sloth_r2d_combobox_input_set_dropdown_image(sloth_value_t* a, int n, sloth_status_t* st)
+{
+        sloth_combobox_input_p p0;
+        sloth_image_p p1;
+        if (n != 2) return sloth_v_err(st, SLOTH_ERR_ARGC, "sloth_r2d_combobox_input_set_dropdown_image");
+        if (a[0].kind != SLOTH_V_HANDLE) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_combobox_input_set_dropdown_image.arg0");
+        if (a[1].kind != SLOTH_V_HANDLE) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_combobox_input_set_dropdown_image.arg1");
+        p0 = (sloth_combobox_input_p)sloth_obj_deref(a[0].as.handle, "sloth_combobox_input_p", st);
+        if (!p0) return sloth_v_err(st, *st, "sloth_r2d_combobox_input_set_dropdown_image.arg0");
+        p1 = (sloth_image_p)sloth_obj_deref(a[1].as.handle, "sloth_image_p", st);
+        if (!p1) return sloth_v_err(st, *st, "sloth_r2d_combobox_input_set_dropdown_image.arg1");
+        sloth_r2d_combobox_input_set_dropdown_image(p0, p1);
+        return sloth_v_null();
+}
+
+static sloth_value_t t_sloth_r2d_combobox_input_set_dropdown_image_slice(sloth_value_t* a, int n, sloth_status_t* st)
+{
+        sloth_combobox_input_p p0;
+        float p1;
+        float p2;
+        float p3;
+        float p4;
+        if (n != 5) return sloth_v_err(st, SLOTH_ERR_ARGC, "sloth_r2d_combobox_input_set_dropdown_image_slice");
+        if (a[0].kind != SLOTH_V_HANDLE) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_combobox_input_set_dropdown_image_slice.arg0");
+        if (a[1].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_combobox_input_set_dropdown_image_slice.arg1");
+        if (a[2].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_combobox_input_set_dropdown_image_slice.arg2");
+        if (a[3].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_combobox_input_set_dropdown_image_slice.arg3");
+        if (a[4].kind != SLOTH_V_F64) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_combobox_input_set_dropdown_image_slice.arg4");
+        p0 = (sloth_combobox_input_p)sloth_obj_deref(a[0].as.handle, "sloth_combobox_input_p", st);
+        if (!p0) return sloth_v_err(st, *st, "sloth_r2d_combobox_input_set_dropdown_image_slice.arg0");
+        p1 = (float)a[1].as.f64;
+        p2 = (float)a[2].as.f64;
+        p3 = (float)a[3].as.f64;
+        p4 = (float)a[4].as.f64;
+        sloth_r2d_combobox_input_set_dropdown_image_slice(p0, p1, p2, p3, p4);
+        return sloth_v_null();
+}
+
+static sloth_value_t t_sloth_r2d_combobox_input_set_dropdown_image_tint(sloth_value_t* a, int n, sloth_status_t* st)
+{
+        sloth_combobox_input_p p0;
+        bool p1;
+        if (n != 2) return sloth_v_err(st, SLOTH_ERR_ARGC, "sloth_r2d_combobox_input_set_dropdown_image_tint");
+        if (a[0].kind != SLOTH_V_HANDLE) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_combobox_input_set_dropdown_image_tint.arg0");
+        if (a[1].kind != SLOTH_V_BOOL) return sloth_v_err(st, SLOTH_ERR_TYPE, "sloth_r2d_combobox_input_set_dropdown_image_tint.arg1");
+        p0 = (sloth_combobox_input_p)sloth_obj_deref(a[0].as.handle, "sloth_combobox_input_p", st);
+        if (!p0) return sloth_v_err(st, *st, "sloth_r2d_combobox_input_set_dropdown_image_tint.arg0");
+        p1 = (bool)a[1].as.b;
+        sloth_r2d_combobox_input_set_dropdown_image_tint(p0, p1);
+        return sloth_v_null();
+}
+
 static const sloth_value_kind k_sloth_core_utils_random_create[] = { SLOTH_V_U32 };
 static const sloth_value_kind k_sloth_core_utils_random_destroy[] = { SLOTH_V_HANDLE };
 static const sloth_value_kind k_sloth_core_utils_random_next[] = { SLOTH_V_HANDLE };
@@ -23604,6 +23656,9 @@ static const sloth_value_kind k_sloth_r2d_combobox_input_set_color_u32[] = { SLO
 static const sloth_value_kind k_sloth_r2d_combobox_input_set_image[] = { SLOTH_V_HANDLE, SLOTH_V_HANDLE };
 static const sloth_value_kind k_sloth_r2d_combobox_input_set_image_slice[] = { SLOTH_V_HANDLE, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64 };
 static const sloth_value_kind k_sloth_r2d_combobox_input_set_image_tint[] = { SLOTH_V_HANDLE, SLOTH_V_BOOL };
+static const sloth_value_kind k_sloth_r2d_combobox_input_set_dropdown_image[] = { SLOTH_V_HANDLE, SLOTH_V_HANDLE };
+static const sloth_value_kind k_sloth_r2d_combobox_input_set_dropdown_image_slice[] = { SLOTH_V_HANDLE, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64, SLOTH_V_F64 };
+static const sloth_value_kind k_sloth_r2d_combobox_input_set_dropdown_image_tint[] = { SLOTH_V_HANDLE, SLOTH_V_BOOL };
 
 static const sloth_thunk_entry s_thunks[] = {
         { "core", "Core", "Utils", "RandomCreate", "sloth_core_utils_random_create", "UtilsRandomCreate", t_sloth_core_utils_random_create, 1, k_sloth_core_utils_random_create, SLOTH_V_HANDLE },
@@ -24814,6 +24869,9 @@ static const sloth_thunk_entry s_thunks[] = {
         { "r2d", "R2d", "ComboboxInput", "SetImage", "sloth_r2d_combobox_input_set_image", "ComboboxInputSetImage", t_sloth_r2d_combobox_input_set_image, 2, k_sloth_r2d_combobox_input_set_image, SLOTH_V_NULL },
         { "r2d", "R2d", "ComboboxInput", "SetImageSlice", "sloth_r2d_combobox_input_set_image_slice", "ComboboxInputSetImageSlice", t_sloth_r2d_combobox_input_set_image_slice, 5, k_sloth_r2d_combobox_input_set_image_slice, SLOTH_V_NULL },
         { "r2d", "R2d", "ComboboxInput", "SetImageTint", "sloth_r2d_combobox_input_set_image_tint", "ComboboxInputSetImageTint", t_sloth_r2d_combobox_input_set_image_tint, 2, k_sloth_r2d_combobox_input_set_image_tint, SLOTH_V_NULL },
+        { "r2d", "R2d", "ComboboxInput", "SetDropdownImage", "sloth_r2d_combobox_input_set_dropdown_image", "ComboboxInputSetDropdownImage", t_sloth_r2d_combobox_input_set_dropdown_image, 2, k_sloth_r2d_combobox_input_set_dropdown_image, SLOTH_V_NULL },
+        { "r2d", "R2d", "ComboboxInput", "SetDropdownImageSlice", "sloth_r2d_combobox_input_set_dropdown_image_slice", "ComboboxInputSetDropdownImageSlice", t_sloth_r2d_combobox_input_set_dropdown_image_slice, 5, k_sloth_r2d_combobox_input_set_dropdown_image_slice, SLOTH_V_NULL },
+        { "r2d", "R2d", "ComboboxInput", "SetDropdownImageTint", "sloth_r2d_combobox_input_set_dropdown_image_tint", "ComboboxInputSetDropdownImageTint", t_sloth_r2d_combobox_input_set_dropdown_image_tint, 2, k_sloth_r2d_combobox_input_set_dropdown_image_tint, SLOTH_V_NULL },
 };
 
 const sloth_thunk_entry* sloth_thunks_table(int* count)
@@ -28458,6 +28516,15 @@ const char* sloth_api_selftest(void)
         st = SLOTH_OK;
         sloth_api_call("sloth_r2d_combobox_input_set_image_tint", NULL, 3, &st);
         if (st != SLOTH_ERR_ARGC) return "registry/sloth_r2d_combobox_input_set_image_tint";
+        st = SLOTH_OK;
+        sloth_api_call("sloth_r2d_combobox_input_set_dropdown_image", NULL, 3, &st);
+        if (st != SLOTH_ERR_ARGC) return "registry/sloth_r2d_combobox_input_set_dropdown_image";
+        st = SLOTH_OK;
+        sloth_api_call("sloth_r2d_combobox_input_set_dropdown_image_slice", NULL, 6, &st);
+        if (st != SLOTH_ERR_ARGC) return "registry/sloth_r2d_combobox_input_set_dropdown_image_slice";
+        st = SLOTH_OK;
+        sloth_api_call("sloth_r2d_combobox_input_set_dropdown_image_tint", NULL, 3, &st);
+        if (st != SLOTH_ERR_ARGC) return "registry/sloth_r2d_combobox_input_set_dropdown_image_tint";
 
         /* L2 试点：用展开后的参数个数调用，args 全为 NULL 值，
          * thunk 在类型校验处返回，不会执行任何 slothlite 业务函数。 */
